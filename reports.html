@@ -1,138 +1,176 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>レポートリンク集｜WCM日報</title>
+<title>レポートリンク集</title>
 <style>
-body{margin:0;background:linear-gradient(160deg,#fdf6ec 0%,#fdeef4 48%,#eef4fd 100%);color:#243346;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.8;}
-main{max-width:880px;margin:0 auto;padding:34px 22px 60px;}
-h1{font-size:28px;color:#142b46;margin:6px 0 4px;}
-.sub{color:#66758a;font-size:14px;margin-bottom:26px;}
-a.back{color:#265a86;text-decoration:none;font-size:14px;}
-.card{display:block;background:#fff;border:1px solid #dce4ed;border-radius:14px;padding:22px 24px;margin:16px 0;text-decoration:none;color:#243346;box-shadow:0 3px 12px rgba(90,110,140,.10);}
-.card:hover{border-color:#265a86;}
-.card .ttl{font-size:20px;font-weight:700;color:#142b46;line-height:1.5;}
-.card .meta{font-size:13.5px;color:#66758a;margin-top:8px;}
-.card .desc{font-size:14.5px;margin-top:8px;}
-.tag{display:inline-block;background:#e9eff6;color:#265a86;border-radius:4px;padding:1px 9px;font-size:12px;margin-right:8px;}
-.note{font-size:13px;color:#66758a;margin-top:30px;}
-.toprow{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;}
-a.backbtn{display:block;line-height:0;}
-a.backbtn img{width:46px;height:46px;display:block;}
-.langflags{display:flex;gap:18px;align-items:center;}
-.langflags button{width:46px;height:46px;border-radius:50%;border:2.5px solid transparent;padding:0;background:none;cursor:pointer;line-height:0;opacity:.55;position:relative;box-shadow:0 5px 10px rgba(70,90,120,.35);}
-.langflags button img{width:100%;height:100%;border-radius:50%;display:block;}
-.langflags button::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),rgba(255,255,255,.28) 42%,rgba(255,255,255,0) 62%),radial-gradient(circle at 50% 118%,rgba(20,40,70,.30),rgba(20,40,70,0) 55%);box-shadow:inset 0 -5px 8px rgba(20,40,70,.20),inset 0 3px 5px rgba(255,255,255,.35);pointer-events:none;}
-.langflags button.on{opacity:1;border-color:#265a86;}
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    background: linear-gradient(160deg, #101d2e 0%, #16283f 55%, #1d3552 100%);
+    color:#eef3f9; min-height:100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 34px 18px 60px; }
+  .backrow { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 22px; }
+  .back {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:46px; height:46px; border-radius:50%;
+    background: linear-gradient(145deg,#3f6ea6,#274b73);
+    box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 1px 2px rgba(255,255,255,.35);
+    text-decoration:none; flex:0 0 auto;
+  }
+  .back svg { width:22px; height:22px; display:block; }
+  .langs { display:flex; gap:14px; align-items:center; }
+  .flag {
+    width:40px; height:40px; border-radius:50%; border:2px solid transparent;
+    padding:0; cursor:pointer; overflow:hidden; flex:0 0 auto;
+    box-shadow: 0 3px 8px rgba(0,0,0,.4), inset 0 -3px 6px rgba(0,0,0,.25);
+    background:#fff;
+  }
+  .flag img { width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
+  .flag.on { border-color:#f2c14e; box-shadow: 0 0 0 3px rgba(242,193,78,.35), 0 3px 8px rgba(0,0,0,.4); }
+  h1 { font-size: 30px; margin: 4px 0 8px; letter-spacing: .04em; }
+  .sub { color:#b9c9dc; font-size: 15px; margin-bottom: 26px; line-height:1.7; }
+  .card {
+    display:block; text-decoration:none; color:inherit;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .card:active { background: rgba(255,255,255,.10); }
+  .card .ttl { font-size: 20px; font-weight: 700; line-height:1.5; margin-bottom: 8px; }
+  .card .meta { font-size: 13px; color:#9fb4cc; margin-bottom: 10px; }
+  .card .tag {
+    display:inline-block; background:#f2c14e; color:#20344d; font-weight:700;
+    border-radius: 999px; padding: 1px 10px; margin-right: 8px; font-size: 12px;
+  }
+  .card .desc { font-size: 14.5px; line-height: 1.8; color:#dbe6f2; }
+  .note { margin-top: 26px; font-size: 12.5px; color:#8fa5bd; line-height:1.8; }
 </style>
 </head>
 <body>
-<main>
-<div class="toprow">
-  <a class="backbtn" href="index.html" id="backLink" title="WCM日報トップへ戻る"><img src="icons/icon-back.webp" alt="戻る"></a>
-  <div class="langflags">
-    <button type="button" data-lang="zh" title="中文" onclick="setLang('zh')"><img src="icons/flag-cn.svg" alt="中文"></button>
-    <button type="button" data-lang="ja" title="日本語" onclick="setLang('ja')"><img src="icons/flag-jp.svg" alt="日本語"></button>
-    <button type="button" data-lang="en" title="English" onclick="setLang('en')"><img src="icons/flag-gb.svg" alt="English"></button>
+<div class="wrap">
+  <div class="backrow">
+    <a class="back" href="./" aria-label="back">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="langs">
+      <button class="flag" data-lang="zh" aria-label="中文"><img src="https://hatscripts.github.io/circle-flags/flags/cn.svg" alt="中文"></button>
+      <button class="flag" data-lang="ja" aria-label="日本語"><img src="https://hatscripts.github.io/circle-flags/flags/jp.svg" alt="日本語"></button>
+      <button class="flag" data-lang="en" aria-label="English"><img src="https://hatscripts.github.io/circle-flags/flags/gb.svg" alt="English"></button>
+    </div>
   </div>
+
+  <h1 id="pageTitle">レポートリンク集</h1>
+  <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
+
+  <a class="card" id="card1" href="reports/zappallas-report-2026-11-29.html">
+    <div class="ttl" id="r1ttl">ザッパラス（ZAPPALLAS）ビジネスモデル分析：日本の占いサイトを収益事業にするには</div>
+    <div class="meta" id="r1meta"><span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）</div>
+    <div class="desc" id="r1desc">日本の占い大手ザッパラス（cocoloni）の収益構造を分析したリサーチレポート。無料コンテンツでの集客、月額課金と単発課金の階層設計、占い師ブランドによる信頼構築、買収による事業拡大までを整理し、AIで低コスト化できる工程と、MLucky が採るべき三層モデル・料金設計・90日計画を提案する。</div>
+  </a>
+
+  <a class="card" id="card2" href="reports/nebula-obrio-report-2026-11-29.html">
+    <div class="ttl" id="r2ttl">Nebula／OBRIO 成功経験と複製可能性レポート</div>
+    <div class="meta" id="r2meta"><span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）</div>
+    <div class="desc" id="r2desc">ウクライナ発の占星プロダクト Nebula（OBRIO）の成長メカニズムを検証したリサーチレポート。パーソナライズされた集客、コンテンツと真人相談の階層設計、公表数字の口径の吟味、そして2026年のFTC訴訟が示す購読コンプライアンスの境界までを整理し、小規模チームが複製できる点とできない点を切り分けた。</div>
+  </a>
+
+  <a class="card" id="card3" href="reports/chatgpt-wcm-report-2026-11-25.html">
+    <div class="ttl" id="r3ttl">WCM 世界成長株厳選ファンド 評価レポート</div>
+    <div class="meta" id="r3meta"><span class="tag">レポート</span>日付：2025年11月25日　｜　作成者：ChatGPT（GPT-5.1 Thinking）　｜　日本語版</div>
+    <div class="desc" id="r3desc">WCM 世界成長株厳選ファンド（予想分配金提示型）の評価レポート。直近の基準価額低下を「ファンドの失敗」ではなく、集中投資型グローバル株式ファンドの想定内の変動として捉え、中立・観察のスタンスを提示。基準価額の水準に応じた分配方針の考え方と、調整可能なシナリオ計算機つき。</div>
+  </a>
+
+  <p class="note" id="pageNote">※収録レポートは各作成者の見解であり、内容の正確性を保証するものではありません。投資判断はご自身の責任でお願いします。</p>
 </div>
-<h1 id="pageTitle">レポートリンク集</h1>
-<p class="sub" id="pageSub">外部レポートや調査資料を、タイトル・日付・作成者つきで保管するページです。新しいレポートはここへ追加していきます。</p>
-
-<a class="card" id="card1" href="reports/chatgpt-wcm-report-2026-11-25.html">
-  <div class="ttl" id="c1ttl">WCM世界成長株ファンド｜投資デューデリジェンス・価格シナリオリポート</div>
-  <div class="meta" id="c1meta"><span class="tag">レポート</span>日付：2026年11月25日　｜　作成者：ChatGPT（AI）　｜　日本語訳版（中国語原稿より翻訳）</div>
-  <div class="desc" id="c1desc">WCM 世界成長株厳選ファンド（予想分配金提示型）の投資手法、ポートフォリオ・リスク、パフォーマンス検証、費用、6か月価格シナリオと分配金の判断条件を、エビデンスの確度を区別しながら整理した独立研究レポート。調整可能なシナリオ計算機つき。</div>
-</a>
-
-<a class="card" id="card2" href="reports/nebula-obrio-report-2026-11-29.html">
-  <div class="ttl" id="c2ttl">Nebula／OBRIO 成功経験と複製可能性レポート</div>
-  <div class="meta" id="c2meta"><span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）</div>
-  <div class="desc" id="c2desc">ウクライナ発の占星プロダクト Nebula（OBRIO）の成長メカニズムを検証したリサーチレポート。パーソナライズされた集客、コンテンツと真人相談の階層設計、公表数字の口径の吟味、そして2026年のFTC訴訟が示す購読コンプライアンスの境界までを整理し、小規模チームが複製できる点とできない点を切り分けた。</div>
-</a>
-
-<p class="note" id="pageNote">※各レポートは作成者（AI等）による独立研究であり、運用会社の公式見解ではありません。投資判断は最新の公式情報をあわせてご確認ください。</p>
-</main>
 
 <script>
 var I18N = {
   ja: {
-    htmlLang: "ja",
-    docTitle: "レポートリンク集｜WCM日報",
-    back: "← WCM日報トップへ戻る",
-    title: "レポートリンク集",
-    sub: "外部レポートや調査資料を、タイトル・日付・作成者つきで保管するページです。新しいレポートはここへ追加していきます。",
-    c1href: "reports/chatgpt-wcm-report-2026-11-25.html",
-    c1ttl: "WCM世界成長株ファンド｜投資デューデリジェンス・価格シナリオリポート",
-    c1meta: '<span class="tag">レポート</span>日付：2026年11月25日　｜　作成者：ChatGPT（AI）　｜　日本語訳版（中国語原稿より翻訳）',
-    c1desc: "WCM 世界成長株厳選ファンド（予想分配金提示型）の投資手法、ポートフォリオ・リスク、パフォーマンス検証、費用、6か月価格シナリオと分配金の判断条件を、エビデンスの確度を区別しながら整理した独立研究レポート。調整可能なシナリオ計算機つき。",
-    c2href: "reports/nebula-obrio-report-2026-11-29.html",
-    c2ttl: "Nebula／OBRIO 成功経験と複製可能性レポート",
-    c2meta: '<span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）',
-    c2desc: "ウクライナ発の占星プロダクト Nebula（OBRIO）の成長メカニズムを検証したリサーチレポート。パーソナライズされた集客、コンテンツと真人相談の階層設計、公表数字の口径の吟味、そして2026年のFTC訴訟が示す購読コンプライアンスの境界までを整理し、小規模チームが複製できる点とできない点を切り分けた。",
-    note: "※各レポートは作成者（AI等）による独立研究であり、運用会社の公式見解ではありません。投資判断は最新の公式情報をあわせてご確認ください。"
+    docTitle: "レポートリンク集",
+    pageTitle: "レポートリンク集",
+    sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+    r1href: "reports/zappallas-report-2026-11-29.html",
+    r1ttl: "ザッパラス（ZAPPALLAS）ビジネスモデル分析：日本の占いサイトを収益事業にするには",
+    r1meta: '<span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）',
+    r1desc: "日本の占い大手ザッパラス（cocoloni）の収益構造を分析したリサーチレポート。無料コンテンツでの集客、月額課金と単発課金の階層設計、占い師ブランドによる信頼構築、買収による事業拡大までを整理し、AIで低コスト化できる工程と、MLucky が採るべき三層モデル・料金設計・90日計画を提案する。",
+    r2href: "reports/nebula-obrio-report-2026-11-29.html",
+    r2ttl: "Nebula／OBRIO 成功経験と複製可能性レポート",
+    r2meta: '<span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート（ユーザー提供）　｜　日本語訳版（中国語原稿より翻訳）',
+    r2desc: "ウクライナ発の占星プロダクト Nebula（OBRIO）の成長メカニズムを検証したリサーチレポート。パーソナライズされた集客、コンテンツと真人相談の階層設計、公表数字の口径の吟味、そして2026年のFTC訴訟が示す購読コンプライアンスの境界までを整理し、小規模チームが複製できる点とできない点を切り分けた。",
+    r3href: "reports/chatgpt-wcm-report-2026-11-25.html",
+    r3ttl: "WCM 世界成長株厳選ファンド 評価レポート",
+    r3meta: '<span class="tag">レポート</span>日付：2025年11月25日　｜　作成者：ChatGPT（GPT-5.1 Thinking）　｜　日本語版',
+    r3desc: "WCM 世界成長株厳選ファンド（予想分配金提示型）の評価レポート。直近の基準価額低下を「ファンドの失敗」ではなく、集中投資型グローバル株式ファンドの想定内の変動として捉え、中立・観察のスタンスを提示。基準価額の水準に応じた分配方針の考え方と、調整可能なシナリオ計算機つき。",
+    note: "※収録レポートは各作成者の見解であり、内容の正確性を保証するものではありません。投資判断はご自身の責任でお願いします。"
   },
   zh: {
-    htmlLang: "zh-CN",
-    docTitle: "报告链接集｜WCM日报",
-    back: "← 返回WCM日报首页",
-    title: "报告链接集",
-    sub: "这里集中存放外部报告与研究资料，每份都标注标题、日期与撰写人。新的报告会陆续添加到这里。",
-    c1href: "reports/chatgpt-wcm-report-2026-11-25.zh.html",
-    c1ttl: "WCM全球成长基金｜投资尽调与价格情景报告",
-    c1meta: '<span class="tag">报告</span>日期：2026年11月25日　｜　撰写人：ChatGPT（AI）　｜　中文原稿',
-    c1desc: "围绕 WCM 世界成长精选基金（预期分配型）的投资方法、组合风险、业绩检验、费用、六个月价格情景与分配判断条件展开的独立研究报告，明确区分证据强度，并附可调参数的情景计算器。",
-    c2href: "reports/nebula-obrio-report-2026-11-29.zh.html",
-    c2ttl: "Nebula／OBRIO 成功经验与可复制性报告",
-    c2meta: '<span class="tag">报告</span>日期：2026年11月29日　｜　撰写人：AI 研究报告（用户提供）　｜　中文原稿',
-    c2desc: "一份核查乌克兰占星产品 Nebula（OBRIO）经营机制的研究报告：从个性化获客、内容与真人咨询的分层设计，到公开收入数字的口径辨析，再到 2026 年 FTC 诉讼划出的订阅合规边界，并逐项区分哪些经验小团队可以复制、哪些不能照搬。",
-    note: "※每份报告均为撰写人（AI等）的独立研究，不代表基金管理人的官方观点。投资判断请结合最新官方信息确认。"
+    docTitle: "报告链接集",
+    pageTitle: "报告链接集",
+    sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+    r1href: "reports/zappallas-report-2026-11-29.zh.html",
+    r1ttl: "ザッパラス（ZAPPALLAS）商业模式分析：如何把日本占卜网站做成盈利业务",
+    r1meta: '<span class="tag">报告</span>日期：2026年11月29日　｜　撰写人：AI 研究报告（用户提供）　｜　中文原稿',
+    r1desc: "一份分析日本占卜企业ザッパラス（cocoloni）如何赚钱的研究报告：免费内容获客、月费订阅与单次付费的分层收费、占卜师品牌信任、并购扩张，以及哪些环节能被 AI 大幅降本；并据此给 MLucky 提出三层产品结构、四档定价与 90 天实施计划。",
+    r2href: "reports/nebula-obrio-report-2026-11-29.zh.html",
+    r2ttl: "Nebula／OBRIO 成功经验与可复制性报告",
+    r2meta: '<span class="tag">报告</span>日期：2026年11月29日　｜　撰写人：AI 研究报告（用户提供）　｜　中文原稿',
+    r2desc: "一份核查乌克兰占星产品 Nebula（OBRIO）经营机制的研究报告：从个性化获客、内容与真人咨询的分层设计，到公开收入数字的口径辨析，再到 2026 年 FTC 诉讼划出的订阅合规边界，并逐项区分哪些经验小团队可以复制、哪些不能照搬。",
+    r3href: "reports/chatgpt-wcm-report-2026-11-25.zh.html",
+    r3ttl: "WCM 世界成长股精选基金评估报告",
+    r3meta: '<span class="tag">报告</span>日期：2025年11月25日　｜　撰写人：ChatGPT（GPT-5.1 Thinking）　｜　中文版（原稿）',
+    r3desc: "一份关于 WCM 世界成长股精选基金（预期分配金提示型）的评估报告。报告将近期净值回落界定为集中型全球股票基金的正常波动而非基金失败，给出「中立・观察」的立场，并按净值水平梳理分配方针的思路，并附可调参数的情景计算器。",
+    note: "※所收录报告均为各撰写方的观点，不保证内容准确。投资决策请自行负责。"
   },
   en: {
-    htmlLang: "en",
-    docTitle: "Report Index | WCM Daily Report",
-    back: "&larr; Back to the WCM daily report home",
-    title: "Report Index",
-    sub: "External reports and research materials, each filed with its title, date and author. New reports will be added here.",
-    c1href: "reports/chatgpt-wcm-report-2026-11-25.en.html",
-    c1ttl: "WCM Global Growth Fund | Investment Due Diligence & Price Scenario Report",
-    c1meta: '<span class="tag">Report</span>Date: November 25, 2026 &nbsp;|&nbsp; Author: ChatGPT (AI) &nbsp;|&nbsp; English edition (translated from the Chinese original)',
-    c1desc: "An independent research report on the WCM Global Growth Equity Fund (Projected-Distribution Type): investment method, portfolio risk, performance verification, fees, six-month price scenarios and the conditions behind distribution judgments — with the strength of evidence kept clearly separate, and an adjustable scenario calculator.",
-    c2href: "reports/nebula-obrio-report-2026-11-29.en.html",
-    c2ttl: "Nebula / OBRIO: Success Experience and Replicability Report",
-    c2meta: '<span class="tag">Report</span>Date: November 29, 2026 | Author: AI research report (provided by the user) | English edition (translated from the Chinese original)',
-    c2desc: "A research report examining how Nebula (OBRIO), the Ukrainian astrology product, actually grew: personalized acquisition, layered content and human-consultation design, a careful audit of its public revenue figures, and the subscription-compliance line drawn by the 2026 FTC case — with a point-by-point split of what a small team can and cannot copy.",
-    note: "*Each report is independent research by its author (AI or other) and is not the fund manager's official view. Please confirm investment decisions against the latest official information."
+    docTitle: "Report Index",
+    pageTitle: "Report Index",
+    sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+    r1href: "reports/zappallas-report-2026-11-29.en.html",
+    r1ttl: "Zappallas: A Business Model Analysis — How to Turn a Japanese Fortune-Telling Site into a Profitable Business",
+    r1meta: '<span class="tag">Report</span>Date: November 29, 2026 | Author: AI research report (provided by the user) | English edition (translated from the Chinese original)',
+    r1desc: "A research report on how Zappallas (cocoloni), Japan's fortune-telling major, actually makes money: free content as the acquisition engine, layered monthly subscriptions and one-off paid readings, fortune-teller brands as trust infrastructure, and growth by acquisition — plus which parts AI can make radically cheaper, and a three-tier model, pricing ladder and 90-day plan proposed for MLucky.",
+    r2href: "reports/nebula-obrio-report-2026-11-29.en.html",
+    r2ttl: "Nebula / OBRIO: Success Experience and Replicability Report",
+    r2meta: '<span class="tag">Report</span>Date: November 29, 2026 | Author: AI research report (provided by the user) | English edition (translated from the Chinese original)',
+    r2desc: "A research report examining how Nebula (OBRIO), the Ukrainian astrology product, actually grew: personalized acquisition, layered content and human-consultation design, a careful audit of its public revenue figures, and the subscription-compliance line drawn by the 2026 FTC case — with a point-by-point split of what a small team can and cannot copy.",
+    r3href: "reports/chatgpt-wcm-report-2026-11-25.en.html",
+    r3ttl: "WCM Global Growth Equity Fund — Assessment Report",
+    r3meta: '<span class="tag">Report</span>Date: November 25, 2025 | Author: ChatGPT (GPT-5.1 Thinking) | English edition',
+    r3desc: "An assessment of the WCM Global Growth Equity Fund (distribution-forecast type). It frames the recent NAV decline as expected volatility for a concentrated global equity fund rather than a fund failure, takes a neutral, watch-and-observe stance, sets out how distributions should be thought about at different NAV levels, and includes an adjustable scenario calculator.",
+    note: "Reports archived here are the views of their respective authors; accuracy is not guaranteed. Investment decisions are your own responsibility."
   }
 };
-function setLang(l){
-  var t = I18N[l]; if(!t) return;
-  document.documentElement.lang = t.htmlLang;
+function setLang(lang) {
+  var t = I18N[lang] || I18N.ja;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.title = t.docTitle;
-  var bl = document.getElementById("backLink"); if(bl) bl.title = t.back.replace(/^(←|&larr;)\s*/,"");
-  document.getElementById("pageTitle").textContent = t.title;
+  document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  var card = document.getElementById("card1");
-  card.href = t.c1href;
-  document.getElementById("c1ttl").textContent = t.c1ttl;
-  document.getElementById("c1meta").innerHTML = t.c1meta;
-  document.getElementById("c1desc").textContent = t.c1desc;
-  var card2 = document.getElementById("card2");
-  card2.href = t.c2href;
-  document.getElementById("c2ttl").textContent = t.c2ttl;
-  document.getElementById("c2meta").innerHTML = t.c2meta;
-  document.getElementById("c2desc").textContent = t.c2desc;
+  ["r1", "r2", "r3"].forEach(function (k, i) {
+    var card = document.getElementById("card" + (i + 1));
+    card.href = t[k + "href"];
+    document.getElementById(k + "ttl").textContent = t[k + "ttl"];
+    document.getElementById(k + "meta").innerHTML = t[k + "meta"];
+    document.getElementById(k + "desc").textContent = t[k + "desc"];
+  });
   document.getElementById("pageNote").textContent = t.note;
-  var btns = document.querySelectorAll(".langflags button");
-  for(var i=0;i<btns.length;i++){ btns[i].classList.toggle("on", btns[i].getAttribute("data-lang")===l); }
-  try{ localStorage.setItem("pdld_reports_lang", l); }catch(e){}
+  var btns = document.querySelectorAll(".flag");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("on", btns[i].getAttribute("data-lang") === lang);
+  }
+  try { localStorage.setItem("pdld_reports_lang", lang); } catch (e) {}
 }
-(function(){
-  var saved = null;
-  try{ saved = localStorage.getItem("pdld_reports_lang"); }catch(e){}
-  setLang(saved && I18N[saved] ? saved : "ja");
-})();
+document.querySelectorAll(".flag").forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+});
+var saved = "ja";
+try { saved = localStorage.getItem("pdld_reports_lang") || "ja"; } catch (e) {}
+setLang(I18N[saved] ? saved : "ja");
 </script>
 </body>
 </html>
