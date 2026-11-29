@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zappallas: A Business Model Analysis — How to Turn a Japanese Fortune-Telling Site into a Profitable Business</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.8;}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px;}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.35;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:16px}
+.meta{margin-top:22px;font-size:13px;color:#d7e4ef}
+.content{padding:28px 46px 46px}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+pre{padding:15px 18px;background:#162c43;color:#e9f1f8;font-family:Consolas,monospace;
+  overflow-x:auto;border-radius:6px;line-height:1.6;font-size:13.5px}
+code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{padding:22px 46px 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media(max-width:640px){header{padding:34px 22px}.content{padding:20px 22px 34px}footer{padding:18px 22px 28px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>Zappallas: A Business Model Analysis — How to Turn a Japanese Fortune-Telling Site into a Profitable Business</h1>
+  <div class="subtitle">An analysis of the revenue structure and pricing system of Zappallas (cocoloni), Japan's fortune-telling company, and how AI can replicate the model at low cost</div>
+  <div class="meta">Date: November 29, 2026 | Author: AI research report (provided by the user) | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<p>Subject of this study: Zappallas, Inc. (株式会社ザッパラス), cocoloni (ココロニ) and their fortune-telling business in Japan | Analytical perspective: a replicable business model, traffic acquisition, product design, pricing system and path to profitability</p>
+<p>My core judgment is:</p>
+<p><strong>What is most worth learning from Zappallas is not the fortune-telling content itself, but how it turned fortune-telling into a digital content business that continuously acquires users, builds trust, converts them into paying customers and generates repeat consumption.</strong></p>
+<p>If you are building a fortune-telling website in Japan, I do not recommend copying a large fortune-telling portal from the start. Instead, learn its business logic, use AI to lower the cost of content production and services, and first build a lightweight, sustainably profitable fortune-telling platform.</p>
+<p>I will focus the research on five questions:</p>
+<ol>
+<li>What does it actually make money from?</li>
+<li>How does it acquire large numbers of free users?</li>
+<li>How does it convert free users into paying users?</li>
+<li>Which parts of its operation can AI make dramatically cheaper?</li>
+<li>How should your new website be designed to close the profit loop?</li>
+</ol>
+<h2><strong>1. Why Has Zappallas Succeeded?</strong></h2>
+<h3><strong>1. It Is Not Merely a Fortune-Telling Website Company</strong></h3>
+<p><a href="https://images.openai.com/static-rsc-4/cEQwRnkOVBfr1sd04Z9OY-k2Rp_QJKtm8zJxRTS_7-1E3dQMjX-N5SJ5s5CP50aJU87P6y8Lh7qupAOcPMbTpbBQM55PM-zxJzdFJ7z8tY-yNdWYjrTUrgX6-jmXVl7PVy8fYPbZ-LgYO2NAwvxx3-VIwU5uyKc3dgNGZggeFIc?purpose=inline">cocoloni Uranai-kan − cocoloni URANAIkan</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/JU9i84wjECYe6xfaN5zVUgMfSSvJMySv8s9DKhlmNmShzBavoOrSYS0TqpAwNOYPmllat4KQf1CPhJo5lJDnbjPGVFm9u52Tc7q7wnCrok19oYOrgb5IAGYEFmxqEDvKgeiL2KKXfbd2aqJpugA4maSjrF8BN2zTzJyIqkmhP6Y?purpose=inline">Daily Free Fortune-Telling – cocoloni Uranai-kan Sun</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/WuNIYGamAVsRhfqWVIduvLwVZYwb7J_oo11lHWN7xpFxdABkjs9ODcSYutaeYdI93D0P28lxZw7Bj22cgsJPzVeBTK07I1-yYqDNlG-KcrNLv96gAaHtUC6ylj5QgsZsh7G_UiiW31R9IlkW_HWbUF1-Ur-_EvptcW6-Z35agyQ?purpose=inline">Real-time chat consultation fortune-telling app "Chapli" now available on the web — "Chapli web" beta launched! | Zappallas, Inc. press release</a></p>
+<p>15</p>
+<p>Zappallas began operating its digital content business in 2000, launched 22 new fortune-telling content websites in a concentrated push in 2004, and gradually grew into a major player in Japan's fortune-telling digital content field. It listed on the stock exchange in 2005, and later expanded through acquisitions and subsidiary consolidation.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://www.zappallas.com\&amp;sz=32">image</a></p>
+<p>Zappallas, Inc. | ZAPPALLAS+1</p>
+<p>Its business model can be broken down into four parts:</p>
+<p><strong>① Free fortune-telling and content entry points</strong></p>
+<p>Capturing search traffic and social media traffic, and giving users a reason to come back every day.</p>
+<p><strong>② Monthly subscription fortune-telling</strong></p>
+<p>Users pay continuously for content supervised by professional fortune tellers.</p>
+<p><strong>③ One-off paid fortune-telling</strong></p>
+<p>Raising the spend per user through phone consultations, chat and in-depth reports.</p>
+<p><strong>④ Corporate services and channel partnerships</strong></p>
+<p>Supplying fortune-telling content and related services to other websites and companies.</p>
+<p>These four revenue streams can coexist, rather than relying on a single source of advertising income.</p>
+<h3><strong>2. The Five Business Strategies Most Worth Learning</strong></h3>
+<p><strong>Strategy A: One fortune-telling theme, multiple niche products</strong></p>
+<p>Zappallas does not operate just one general-purpose fortune-telling website.</p>
+<p>It covers different users through different brands and products:</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Main commercial positioning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cocoloni占い館</td>
+<td>Comprehensive fortune-telling portal</td>
+</tr>
+<tr>
+<td>星ひとみ 幸せの天星術</td>
+<td>Personal brand of a well-known fortune teller</td>
+</tr>
+<tr>
+<td>ロバミミ</td>
+<td>Phone consultation</td>
+</tr>
+<tr>
+<td>Chapli</td>
+<td>Online chat consultation</td>
+</tr>
+<tr>
+<td>シェリール</td>
+<td>Phone fortune-telling</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.google.com/s2/favicons?domain=https://assets.minkabu.jp\&amp;sz=32">image</a></p>
+<p>Minkabu Assets+1</p>
+<p><strong>Replicable lesson:</strong></p>
+<p>Do not let your website have only a single "today's fortune" feature.</p>
+<p>You can build different entry points around different user needs:</p>
+<ul>
+<li>Today's fortune: attracts daily visits.</li>
+<li>Love fortune-telling: attracts users with emotional needs.</li>
+<li>Work fortune: attracts working professionals.</li>
+<li>Money fortune: attracts users focused on wealth.</li>
+<li>Tarot: adds interactivity.</li>
+<li>Birthday chart: adds personalized value.</li>
+<li>AI fortune teller: enables a higher average spend per customer.</li>
+</ul>
+<p>In effect, this turns one website into a collection of multiple niche products.</p>
+<p><strong>Strategy B: Tiering free users and core paying users</strong></p>
+<p>An important product in Zappallas's past business model was operating multiple monthly-fee websites supervised by famous fortune tellers.</p>
+<p>Business materials disclosed in 2025 show that its typical monthly fee was ¥396 (tax included), collected through channels such as mobile carrier billing.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://f.irbank.net\&amp;sz=32">image</a></p>
+<p>f.irbank.net+1</p>
+<p>This shows it was not merely selling a one-time fortune-telling result, but selling ongoing access to professional content.</p>
+<p>You can replicate this structure:</p>
+<ul>
+<li>Free: daily fortune, lucky color, lucky number.</li>
+<li>Light paid tier: detailed fortune, love analysis.</li>
+<li>Premium paid tier: in-depth AI readings, personal birth chart.</li>
+<li>High-ticket tier: consultations with human fortune tellers.</li>
+</ul>
+<p><strong>Strategy C: Building trust through fortune-teller brands</strong></p>
+<p>The Japanese fortune-telling market places great importance on a fortune teller's name recognition.</p>
+<p>Exposure through TV programs, publications and social media, for example, helps users become familiar with a fortune teller.</p>
+<p>In its official materials and management interviews, Zappallas has emphasized the value of famous fortune tellers' content, and expanding its customer base through video, social media and media promotion.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://regfis.com\&amp;sz=32">image</a></p>
+<p>Securities Report Full-Text Search+1</p>
+<p>For you, there is no need to spend heavily on celebrity fortune tellers at the beginning.</p>
+<p>You can first build a distinctive AI fortune-teller brand, with a fixed persona, language style and visual identity.</p>
+<p><strong>Strategy D: Operating not just websites, but different consumption scenarios</strong></p>
+<p>From monthly-fee websites to phone, chat and physical stores, Zappallas gradually expanded the ways users can consume its services.</p>
+<p>It opened its first physical fortune-telling store in 2024, and has continued to operate offline businesses since then.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://regfis.com\&amp;sz=32">image</a></p>
+<p>Securities Report Full-Text Search+1</p>
+<p>The logic behind this is:</p>
+<p>A user may first check today's fortune for free, then buy a detailed report, and finally purchase a consultation with a human fortune teller when facing an important question.</p>
+<p>In other words, the depth of a user's consumption can increase step by step.</p>
+<p><strong>Strategy E: Expanding the product and user base through acquisitions</strong></p>
+<p>Zappallas acquired Concourse in 2019, and later took over other fortune-telling businesses, expanding its combination of phone, chat and content services.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://www.zappallas.com\&amp;sz=32">image</a></p>
+<p>Zappallas, Inc. | ZAPPALLAS+1</p>
+<p>You do not need to think about acquisitions now, but you can learn its product-integration thinking:</p>
+<p>Build one core website well first, then gradually connect different fortune-telling content, fortune tellers and services.</p>
+<h2><strong>2. What Do Its Real Operating Figures Tell Us?</strong></h2>
+<p>One point deserves special attention here: a successful company does not mean every one of its businesses makes money.</p>
+<p>The following are historical financial figures disclosed by Zappallas in 2025, and should not be treated as its current operating performance in 2026.</p>
+<p>Group revenue for the fiscal year ended April 2025</p>
+<h1><strong>¥4.317 billion</strong></h1>
+<p>Japanese yen</p>
+<p>Group operating profit</p>
+<h1><strong>¥300 million</strong></h1>
+<p>Japanese yen</p>
+<p>Fortune-telling mobile services revenue</p>
+<h1><strong>¥3.884 billion</strong></h1>
+<p>Japanese yen</p>
+<p>Fortune-telling mobile services operating profit</p>
+<h1><strong>¥581 million</strong></h1>
+<p>Japanese yen</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://f.irbank.net\&amp;sz=32">image</a></p>
+<p>f.irbank.net+1</p>
+<p>There is an important finding here:</p>
+<ul>
+<li>Fortune-telling mobile services revenue accounts for about 90% of group revenue.</li>
+<li>The operating margin of this business segment is about 15%.</li>
+<li>The group-wide operating margin is about 7%.</li>
+</ul>
+<p>This shows that fortune-telling content is its core business, but operations, administration and other businesses also affect the final profit.</p>
+<p>There is also a case worth being wary of: it once operated a fortune-telling business in the United States, but later transferred that business in March 2025 and exited the overseas market. The success of the Japanese model does not mean the same model will succeed in every market.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://www.zappallas.com\&amp;sz=32">image</a></p>
+<p>Zappallas, Inc. | ZAPPALLAS+1</p>
+<p><strong>My conclusion: you should prioritize learning its Japanese localization, its productization of content and its repeat-purchase system, rather than copying its company scale.</strong></p>
+<h2><strong>3. The Business Model I Recommend You Copy: MLucky</strong></h2>
+<p>For the Japanese fortune-telling website you are currently developing, MLucky, I do not recommend simply making a smaller version of cocoloni.</p>
+<p>You should adopt:</p>
+<p><strong>cocoloni's business model + the low-cost production capacity of AI fortune-telling + free traffic from social media.</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/-17g4QTzxIyYtDDaar-TM7fFrHpsQB-jvQSiWiqPWdjmF0GjxmjyD4tUEuPPi7W-4Ws3kWtjw_nFVqnAbqpZbuDde70EWFyKqhUfReN6Eny-lViJcmcIyGBWNJ94GQ8ddFzf-Wvt-fEJTOh_dzkKFTlh4sU3XXYUoz0vfcb1vjI?purpose=inline">Shukuyo Astrology Free Reading — Precisely determine your honmei-shuku, compatibility and personality across the 27 lunar mansions | Stellica</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/RMHconVVk7eBuA5PfCVdSfQeGS94fYdEvZAi4zCoX9C7DaRpjhcKyhhbu4hMN-rL1GhVIq6R--JBqd1y6rEL2NYEH7eVhtscK5nvWnhBYti3QcNKwZLDQKnK5Nga3L2uD2QwUOaqeEEAaIWT9g8_FfWGY6ReDMqFT_h2jxiwD3-A?purpose=inline">Login — Stella Tarot | Stella Tarot</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/66vOQzAGMBPZVXr7lX_KqVJWuvdag3i17j2jXZxcCK-s6pxgBs226o3Cgo25rtA24hcpN9y8y4LyNJnxDf3-os_x3PyC4Mjh9ssgJVHXxu9kIc640cGWe-p921opQjBpZuwKV5myXH3YPVpgZYhkwiROwlad6E-mLgKvteP3Tis?purpose=inline">Mystical Webpage design 💜 by Memoona Khan on Dribbble</a></p>
+<p>16</p>
+<h3><strong>1. Website Product Architecture</strong></h3>
+<p>I recommend dividing MLucky into three tiers.</p>
+<p><strong>Tier 1: Free traffic entry points</strong></p>
+<p>The core of user acquisition</p>
+<p><a href="https://images.openai.com/static-rsc-4/EnzcoCLse73-oQHMbay8x9LzgwuLXkmUIX8hckLQJbcAxhBURyT3yILSJejIN_nEOoV8kRYM9BJ431xNffk3GJ2xSSonkFAUmca8pSSUMFW_Hr3RdR9GCYJLYICLsIyGkx9I5mJSUj-FRQEFMB2E0HVsKN5eQB3sFSf-ifwVqEM?purpose=inline">[Daiki's 12-Sign Horoscope] First Half of 2025: Fortune Opens Through "Individuality" and "Dreams"! [Fortunes for the First Half of 2025] | Beauty media VOCE</a></p>
+<p><strong>Today's zodiac horoscope</strong></p>
+<p>Rankings of the 12 zodiac signs, overall fortune</p>
+<p><a href="https://images.openai.com/static-rsc-4/Y2kPX0iW20u0a2pjd9hJ3QRH2qXuzRKr6TfequiwVo0_2nQWVJFjUxe8R40orfYiyxGp_rduqrWxbBCVDvwpvlidKaxBFukUNDXGPuUektgCf5dvyp9NTHrcxgVa2-aj2VnYNtJx0dPJi66ku6LD2GNl8VrigLimuPKfDsfgPvk?purpose=inline">[Supervised by fortune teller Ivrulde Haruka] In 2025, wear lucky colors in knitwear and make your wishes come true! "Happy Color Knit" released by Re-J&amp;SUPURE, the plus-size brand of Paremo | Paremo Holdings press release</a></p>
+<p><strong>Lucky colors and numbers</strong></p>
+<p>Daily sharing, social spread</p>
+<p><a href="https://images.openai.com/static-rsc-4/S-7tzQK-fCKQiaf3RfpBVxqUWbfttQq-SXp3zg9PdMdb6WZ1u3wK_oOPkiNlANSNiIy2FUHwLiy2gahSnd3VV43Rv62xhe8IJdanbT2MMBKNrL0jiDuoFCNeH8PsziJh86IQsWXofwt6RaVfUAitc7E42UfsGH0mWM1OGlUVtAE?purpose=inline">(2/5) Today's Overall Fortune for Each of the 12 Zodiac Signs | Star Reading and Tarot — Fortune-Telling BAR Ao</a></p>
+<p><strong>Daily tarot</strong></p>
+<p>One free card draw per day</p>
+<p><a href="https://images.openai.com/static-rsc-4/BNnY2xdgu-4F8eUREV6LwCszXnZ3Mw5FR6Z-LgzYcTqRFSVNXDZkttdH3fqa3paYMrNzyM2pTPA2KGK1l5G6tpbp9fpdnnpU8GxlIAGhfdVPvX94NnMsxfuS9wZ6YnesHSjGTCvekKWZCYKzXkX1nLI0z0njDFs23BwlcZglpgo?purpose=inline">Moon Sign Leo: Personality | Love Tendencies and Compatibility with the 12 Signs – cocoloni Uranai-kan Sun</a></p>
+<p><strong>Love compatibility</strong></p>
+<p>Compatibility between two people's zodiac signs</p>
+<p><strong>Tier 2: Paid content</strong></p>
+<p>The main source of revenue</p>
+<ul>
+<li>Today's detailed personal fortune</li>
+<li>In-depth love and marriage analysis</li>
+<li>Career and money fortune analysis</li>
+<li>Birthday chart and annual forecast</li>
+<li>Personalized AI fortune-telling conversations</li>
+</ul>
+<p><strong>Tier 3: High-value services</strong></p>
+<p>Later expansion
+- Online consultations with human fortune tellers
+- Personal brand sections for professional fortune tellers
+- Premium birth chart reports
+- Custom fortune-telling content for businesses</p>
+<p>The core role of each of the three tiers is different:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Business goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>Acquire users</td>
+</tr>
+<tr>
+<td>Paid content</td>
+<td>Raise the conversion rate</td>
+</tr>
+<tr>
+<td>High-value services</td>
+<td>Raise the average spend per customer</td>
+</tr>
+</tbody>
+</table>
+<h3><strong>2. Pricing: A Recommended Four-Tier Structure</strong></h3>
+<p>Japanese users already have a certain level of acceptance of paying for small digital content items. Zappallas's ¥396 monthly-fee product is one reference point, but that does not mean this price is optimal for every product.</p>
+<p>I recommend that MLucky initially test the following prices:</p>
+<p><strong>FREE</strong></p>
+<p>Free</p>
+<h1><strong>¥0</strong></h1>
+<ul>
+<li>Today's fortune</li>
+<li>Lucky number and color</li>
+<li>One tarot draw per day</li>
+</ul>
+<p><strong>ONE TIME</strong></p>
+<h1><strong>¥480–980</strong></h1>
+<p>One-off purchase</p>
+<ul>
+<li>Today's detailed report</li>
+<li>In-depth love analysis</li>
+<li>AI reading for a specific question</li>
+</ul>
+<p><strong>PREMIUM</strong></p>
+<p>The recommended main plan</p>
+<h1><strong>¥680/month</strong></h1>
+<ul>
+<li>Daily personalized fortune</li>
+<li>AI tarot and conversation allowance</li>
+<li>Detailed love analysis</li>
+<li>Monthly destiny trend report</li>
+</ul>
+<p><strong>PREMIUM PLUS</strong></p>
+<h1><strong>¥1,480/month</strong></h1>
+<ul>
+<li>All Premium features</li>
+<li>A larger AI fortune-telling allowance</li>
+<li>In-depth birth chart analysis</li>
+<li>Monthly comprehensive report</li>
+</ul>
+<p>The above are suggested test prices, not verified transaction prices in the Japanese market.</p>
+<p><strong>My recommendation is to launch only the free version and the ¥680/month Premium at first.</strong></p>
+<p>Do not add too many paid items at the beginning. First confirm whether users are willing to keep paying.</p>
+<h3><strong>3. The Most Important Revenue: Repeat Consumption by Users</strong></h3>
+<p>I believe this is the part of the whole project most worth investing in.</p>
+<p>The weakness of an ordinary fortune-telling website is:</p>
+<p>A user comes once today, and does not come back tomorrow.</p>
+<p>A product with real business value should turn usage into a daily habit for users.</p>
+<p>Recommended design:</p>
+<ol>
+<li><strong>Morning: today's fortune</strong></li>
+</ol>
+<p>Update each user's zodiac fortune daily.
+2. <strong>Noon: today's lucky action</strong></p>
+<p>Tell users what they are suited to do today.
+3. <strong>Evening: today's review</strong></p>
+<p>Let users record how they felt today, creating a continuous experience.
+4. <strong>Weekly: fortune report</strong></p>
+<p>Provide a weekly analysis of love, work and money fortune.
+5. <strong>Monthly: personal fortune report</strong></p>
+<p>Provide a more complete report based on the user's long-term personal profile.</p>
+<p>This is how a one-off fortune-telling service becomes a subscription-based digital service.</p>
+<h3><strong>4. AI Is Your Advantage Over Traditional Fortune-Telling Companies</strong></h3>
+<p>Traditional companies need large numbers of editors, fortune tellers, content producers and customer support staff.</p>
+<p>MLucky can automate much of this work through AI.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Tasks AI can take on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily content</td>
+<td>Generate horoscopes for the 12 zodiac signs</td>
+</tr>
+<tr>
+<td>Personalized analysis</td>
+<td>Generate personal reports from birthdays</td>
+</tr>
+<tr>
+<td>Tarot</td>
+<td>Card interpretation and conversation</td>
+</tr>
+<tr>
+<td>Love analysis</td>
+<td>Readings of two-person relationships</td>
+</tr>
+<tr>
+<td>Content operations</td>
+<td>Automatically generate social media copy</td>
+</tr>
+<tr>
+<td>Customer support</td>
+<td>Answer basic usage questions</td>
+</tr>
+<tr>
+<td>User analysis</td>
+<td>Analyze popular topics and paid conversion</td>
+</tr>
+</tbody>
+</table>
+<p>But one point needs special care: it cannot just be AI randomly generating a fortune every day.</p>
+<p>I recommend building a fixed fortune-telling content system:</p>
+<ul>
+<li>Zodiac horoscopes have unified scoring and generation rules.</li>
+<li>Tarot has a clear system of card meanings and interpretations.</li>
+<li>Birth chart analysis has fixed calculation logic.</li>
+<li>AI is responsible for interpretation, expression and personalized presentation.</li>
+</ul>
+<p>Only then will the product have consistency, instead of producing a different result every time.</p>
+<h2><strong>4. MLucky's Profit Projection</strong></h2>
+<p>Let us use a very simple model.</p>
+<p>Assumptions:</p>
+<ul>
+<li>Monthly active users: 10,000</li>
+<li>Paid conversion rate: 2%</li>
+<li>Premium: ¥680/month</li>
+<li>Other revenue is not counted for now.</li>
+</ul>
+<p>Simulated monthly subscription revenue</p>
+<h1><strong>¥136,000</strong></h1>
+<p>10,000 × 2% × ¥680</p>
+<h1><strong>200</strong></h1>
+<p>Paying users</p>
+<h1><strong>¥1,632,000</strong></h1>
+<p>Annual subscription revenue (assuming no churn over the year)</p>
+<p>Revenue at different scales:</p>
+<table>
+<thead>
+<tr>
+<th>Monthly active users</th>
+<th>Paid conversion rate</th>
+<th>Monthly subscription revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10,000</td>
+<td>2%</td>
+<td>¥136,000</td>
+</tr>
+<tr>
+<td>30,000</td>
+<td>2%</td>
+<td>¥408,000</td>
+</tr>
+<tr>
+<td>50,000</td>
+<td>2%</td>
+<td>¥680,000</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>2%</td>
+<td>¥1,360,000</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>3%</td>
+<td>¥2,040,000</td>
+</tr>
+</tbody>
+</table>
+<p>This is a simplified revenue simulation, not a profit forecast. Costs such as payment processing fees, AI API charges, marketing, taxes, refunds and user churn have not been deducted.</p>
+<h3><strong>I Believe Three Stage Goals Should Be Set</strong></h3>
+<p>Stage 1</p>
+<p><strong>Validate the product</strong></p>
+<h1><strong>1,000–5,000</strong></h1>
+<p>Monthly active users</p>
+<p>Goal: verify whether users visit every day and are willing to pay.</p>
+<p>Stage 2</p>
+<p><strong>Establish the profit model</strong></p>
+<h1><strong>10,000–30,000</strong></h1>
+<p>Monthly active users</p>
+<p>Goal: form stable subscription revenue that covers operating costs.</p>
+<p>Stage 3</p>
+<p><strong>Expand the business scale</strong></p>
+<h1><strong>100,000+</strong></h1>
+<p>Monthly active users</p>
+<p>Goal: develop multiple fortune-telling categories, human services and partnership channels.</p>
+<p>There is an important business metric here: do not look only at the number of registered users. Also look at:</p>
+<ul>
+<li>DAU: how many people use it each day.</li>
+<li>MAU: how many people use it each month.</li>
+<li>D7: whether users come back after 7 days.</li>
+<li>D30: whether users come back after 30 days.</li>
+<li>Free-to-Paid: the share of free users who pay.</li>
+<li>MRR: monthly recurring subscription revenue.</li>
+<li>Churn: the share of subscribers who cancel each month.</li>
+</ul>
+<p>These metrics say more about whether the website has business value than page views alone.</p>
+<h2><strong>5. Traffic Acquisition: Where I Believe MLucky Should Invest Most</strong></h2>
+<p>Zappallas has clearly stated in its official disclosures that it uses video, social media and media promotion to expand its points of contact with users, and attracts users by continuously releasing new content.</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://regfis.com\&amp;sz=32">image</a></p>
+<p>Securities Report Full-Text Search+1</p>
+<p>I recommend you build the following traffic system:</p>
+<h2><strong>The MLucky Traffic Growth System</strong></h2>
+<p><strong>TikTok / Instagram / YouTube Shorts</strong></p>
+<p>Daily zodiac rankings, tarot short videos, love fortunes</p>
+<p><strong>The MLucky website</strong></p>
+<p>Free today's fortune, daily tarot, personalized analysis</p>
+<p><strong>Saves / shares / email or notifications</strong></p>
+<p>Cultivate users' habit of coming back</p>
+<p><strong>Premium paid membership</strong></p>
+<p>Ongoing subscriptions and in-depth fortune-telling</p>
+<h3><strong>How Exactly Should Social Media Content Be Done?</strong></h3>
+<p>I recommend automatically producing the following content every day:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Content</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TikTok</td>
+<td>Today's ranking of the 12 zodiac signs</td>
+<td>Gain exposure</td>
+</tr>
+<tr>
+<td>Instagram</td>
+<td>Lucky colors, today's fortune graphics</td>
+<td>Saves and shares</td>
+</tr>
+<tr>
+<td>YouTube Shorts</td>
+<td>30-second tarot readings</td>
+<td>Acquire new users</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Today's fortune, zodiac topics</td>
+<td>Build the brand</td>
+</tr>
+<tr>
+<td>Website SEO</td>
+<td>Daily fortune for each zodiac sign</td>
+<td>Search traffic</td>
+</tr>
+</tbody>
+</table>
+<p>One point needs special attention: do not use every video to sell membership directly.</p>
+<p>First make users feel that MLucky provides interesting, valuable content every day, then guide them to visit the website.</p>
+<h2><strong>6. Seven Business Lessons I Recommend Copying Directly</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Zappallas lesson</th>
+<th>MLucky's concrete approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Free content for user acquisition</td>
+<td>Daily zodiac horoscope</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Productization of content</td>
+<td>Separate sections for love, career and money fortune</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Monthly subscription</td>
+<td>¥680 Premium</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Professional fortune-teller brand</td>
+<td>Build a fixed AI fortune-teller character</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Multiple consumption scenarios</td>
+<td>Tarot, reports, chat</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Social media promotion</td>
+<td>Automatically produce short videos and graphics</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CRM user operations</td>
+<td>Saves, personal profiles, continuous fortunes</td>
+</tr>
+</tbody>
+</table>
+<p>Of these, I value items 1, 3, 4 and 7 the most.</p>
+<p>In addition, when charging on the website, the automatic renewal cycle, the amount, the cancellation method and the transaction terms should be displayed clearly; online subscriptions for consumers in Japan also require careful handling of requirements such as the Act on Specified Commercial Transactions. Do not use fear to induce consumption, and do not package entertainment fortune-telling as definitive medical, investment or life outcomes.</p>
+<h2><strong>7. MLucky's Implementation Plan for the Next 90 Days</strong></h2>
+<p>I do not recommend investing in phone fortune-telling, human fortune tellers or a complex membership system at the start.</p>
+<p>First, turn one website into a product that can generate revenue on its own.</p>
+<h2><strong>The 90-Day Execution Roadmap</strong></h2>
+<ol>
+<li><strong>Days 1–15: Complete the website basics</strong></li>
+<li>Today's fortune home page</li>
+<li>Detailed pages for the 12 zodiac signs</li>
+<li>Daily tarot</li>
+<li>Lucky colors and numbers</li>
+<li>Mobile experience optimization</li>
+</ol>
+<p>Goal: ready for official use
+2. <strong>Days 16–30: Add AI features</strong>
+- Personalized AI readings
+- Love compatibility
+- Birthday chart
+- AI tarot conversation</p>
+<p>Goal: create differentiation
+3. <strong>Days 31–45: Payment system</strong>
+- Free and Premium permissions
+- ¥680/month subscription
+- One-off report purchases
+- Membership management and subscription cancellation</p>
+<p>Goal: achieve real transactions
+4. <strong>Days 46–60: Automated social media promotion</strong>
+- Daily 12-sign content
+- Short video generation
+- Instagram/X posting
+- Website share links</p>
+<p>Goal: build traffic entry points
+5. <strong>Days 61–90: Data optimization</strong>
+- Analyze traffic sources
+- Analyze user retention
+- Test pricing
+- Optimize paid conversion
+- Stop features that do not work</p>
+<p>Goal: validate the profit model</p>
+<h2><strong>8. My Final Business Judgment</strong></h2>
+<p>I believe MLucky has a positioning worth trying:</p>
+<p><strong>An AI Personal Fortune Platform for the Japanese market.</strong></p>
+<p>Compared with a traditional fortune-telling portal, you do not need dozens of fortune tellers, editors and customer support staff from the start.</p>
+<p>Your advantages should be:</p>
+<ol>
+<li>AI automatically generates large amounts of personalized content.</li>
+<li>Continuous updates at low cost.</li>
+<li>Every user has their own fortune profile.</li>
+<li>There is a reason to visit every day.</li>
+<li>Recurring revenue through subscriptions.</li>
+<li>Lower customer acquisition cost through social media automation.</li>
+</ol>
+<p>But there is one principle: AI cannot be merely a content generation tool. What is truly valuable is the personalized experience formed after users keep using the service.</p>
+<h3><strong>9. Three Subjects I Recommend Researching Further</strong></h3>
+<p><a href="https://images.openai.com/static-rsc-4/dDCgk4zcougwIpw8QJ3znomUmRvyYwIXs6buTKbxzHhq03mlOZxyxU-oiRh6-e79_VQPxAWtV8Ondf26GTSe_AU6bezFmHmHIym9MDlXRgbgcWVBIxGy39dvXG6uM5ltkPMk8vR7i9VAprvPTG1BGDAbBI25x3LJjyfQm2nXeHQ?purpose=inline">cocoloni / ココロニ (@cocoloni_inc) on X</a></p>
+<p><strong>1. cocoloni占い館</strong></p>
+<p>Study its product categories, free entry points, paid content and user tiering.</p>
+<p><a href="https://honkaku-uranai.jp/?utm_source=chatgpt.com">Visit the official website</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/8CBy1tX6FMdN2n9meNaitPT4SI6unk1Mge0BFw67HrYSqLrb9uDHzdf4LJEDi0Jjyf2upHgAwMTgCPJ1GUCuKvRDY3q5vGHxMzknoN4W4IwbijEaINz5IsdzTphK1guCvRDY3q5vGHrY?purpose=inline">Chat fortune-telling [Chapli] — consult a professional fortune teller app - App Store</a></p>
+<p><strong>2. Chapli</strong></p>
+<p>Study chat fortune-telling, its payment methods and the fortune-teller service flow.</p>
+<p><a href="https://chapli.me/?utm_source=chatgpt.com">Visit the service website</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/UhW9ZFGU-pxIsAOXNECJsNjx3VxlkbsBW5ACpZJZima8SM-iXEpLkKKhxMzknoN4W4IwbijEaINz5IsdzTphKjNUFqqpFcHdmmBJ7SouvxwBHTfoRk1259j89MhZM7zm2DHlbJoj3PVf2upHgAwMTgCPJ1GUCuKvRDY3q5vGHrY?purpose=inline">Yuichi Miyashi | Branding Designer &amp; Art Director – Zappallas CI / Logo Design</a></p>
+<p><strong>3. ザッパラス</strong></p>
+<p>Study its corporate development, business portfolio and operating figures.</p>
+<p><a href="https://www.zappallas.com/?utm_source=chatgpt.com">Company official website</a><a href="https://www.zappallas.com/corporate/history/?utm_source=chatgpt.com">Company history</a></p>
+<h2><strong>10. Next Step: I Recommend Making a Truly Executable Business Plan for MLucky</strong></h2>
+<p>I believe what is most worth doing now is not adding more website features, but first fixing the product positioning and profit structure.</p>
+<p>I recommend setting the next stage of work as:</p>
+<h1><strong>MLucky Business Plan 2027</strong></h1>
+<p><strong>Business plan for a Japanese AI fortune-telling platform</strong></p>
+<p>Five questions need to be solved:</p>
+<ol>
+<li>Competitors in the Japanese fortune-telling market and market positioning.</li>
+<li>The product differences between MLucky and cocoloni.</li>
+<li>The website's complete feature set and its free/paid permissions.</li>
+<li>Revenue and cost models for 10,000, 30,000 and 100,000 monthly active users.</li>
+<li>AI automated operations, social media customer acquisition and the subscription profit system.</li>
+</ol>
+<p>I recommend starting from a 90-day MVP validation, and avoiding premature investment in complex development.</p>
+<p><strong>I have one key recommendation: MLucky should not become another ordinary zodiac horoscope website, but a personal fortune service that users are willing to open every day, willing to share, and willing to pay ¥680 a month for.</strong></p>
+<p>This is the direction I believe is most worth copying from Zappallas, while also using AI to build a competitive advantage.</p>
+</div>
+<footer>
+<p>※This report is the author's independent research, archived as the original manuscript; it does not represent the position of this site. The financial figures in the text are historical data publicly disclosed by the company; the pricing and revenue projections are the author's suggestions and simulations, not verified business results.</p>
+<p><a href="../reports.html">&larr; Back to the Report Index</a></p>
+</footer>
+</main>
+</body>
+</html>
