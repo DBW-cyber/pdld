@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,8 +29,8 @@
   <img class="icon" src="icon-512.png" alt="FunnyKitten">
   <h1>FunnyKitten</h1>
   <p class="sub">Meditation &amp; sleep piano<br>by FunnyKitten</p>
-  <button id="installBtn" style="display:none">📲 主屏幕にインストール</button>
-  <a class="btn" href="https://lit.link/funnykitten">▶ ページを開く</a>
+  <button id="installBtn" style="display:none">📲 安装到主屏幕</button>
+  <a class="btn" href="https://lit.link/funnykitten">▶ 打开 FunnyKitten 页面</a>
   <p id="hint"></p>
 <script>
   // Launched from the home-screen icon -> jump straight to the page.
@@ -56,12 +56,12 @@
   });
   window.addEventListener('appinstalled', function () {
     installBtn.style.display = 'none';
-    hint.textContent = 'インストールできました。ホーム画面のアイコンから開けます。';
+    hint.textContent = '装好了！以后点主屏幕上的小猫图标就能打开。';
   });
   // Fallback guidance when no install prompt is offered (e.g. iOS Safari).
   setTimeout(function () {
     if (!deferredPrompt && installBtn.style.display === 'none') {
-      hint.textContent = 'インストールするには：ブラウザのメニュー（︙）または共有ボタンから「ホーム画面に追加」を選んでください。';
+      hint.textContent = '如果橙色按钮没出现：请点 Chrome 右上角的 ⋮ 菜单，选「安装应用」或「添加到主屏幕」。注意：必须在 Chrome 应用里打开本页，在其他应用内打开是装不了的。';
     }
   }, 2500);
 </script>
