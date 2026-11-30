@@ -1,0 +1,239 @@
+{
+ "artist": "FunnyKitten",
+ "generated": "2026-11-30",
+ "albums": [
+  {
+   "fk": 23,
+   "title": "暖炉のそば",
+   "romaji": "Danro no Soba",
+   "type": "album",
+   "release": "2026-12-01",
+   "spotify": null,
+   "cover": "covers/fk023.jpg",
+   "status": "upcoming",
+   "badge": "Dec 1"
+  },
+  {
+   "fk": 22,
+   "title": "雪の降る夜",
+   "romaji": "Yuki no Furu Yoru",
+   "type": "album",
+   "release": "2026-12-01",
+   "spotify": null,
+   "cover": "covers/fk022.jpg",
+   "status": "upcoming",
+   "badge": "Dec 1"
+  },
+  {
+   "fk": 21,
+   "title": "月夜の静けさ",
+   "romaji": "Tsukiyo no Shizukesa",
+   "type": "album",
+   "release": "2026-11-30",
+   "spotify": "https://open.spotify.com/album/30dzjxNXyv4LRqeXvDfjm1",
+   "cover": "covers/fk021.jpg",
+   "status": "released",
+   "badge": "New"
+  },
+  {
+   "fk": 20,
+   "title": "紅葉の散歩道",
+   "romaji": "Momiji no Sanpomichi",
+   "type": "album",
+   "release": "2026-11-29",
+   "spotify": "https://open.spotify.com/album/7alQ8kp7mXCWe8QVX5OzYM",
+   "cover": "covers/fk020.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 19,
+   "title": "滝の涼しさ",
+   "romaji": "Taki no Suzushisa",
+   "type": "album",
+   "release": "2026-11-28",
+   "spotify": "https://open.spotify.com/album/0usQJhEIMAHCQCmJYhVwnR",
+   "cover": "covers/fk019.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 18,
+   "title": "蛍の夜",
+   "romaji": "Hotaru no Yoru",
+   "type": "album",
+   "release": "2026-11-27",
+   "spotify": "https://open.spotify.com/album/09WHrQ1UvBHHLUoHQpXx6i",
+   "cover": "covers/fk018.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 17,
+   "title": "若葉の庭",
+   "romaji": "Wakaba no Niwa",
+   "type": "album",
+   "release": "2026-11-21",
+   "spotify": "https://open.spotify.com/album/6ien9afohzwjFOMQCAzkfs",
+   "cover": "covers/fk017.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 16,
+   "title": "桜の静けさ",
+   "romaji": "Sakura no Shizukesa",
+   "type": "album",
+   "release": "2026-11-20",
+   "spotify": "https://open.spotify.com/album/1MU0NGedfsshJQfziYFym2",
+   "cover": "covers/fk016.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 15,
+   "title": "光に満ちる時間",
+   "romaji": "Hikari ni Michiru Jikan",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/72boRmoCx1AFxIOpz4mGS4",
+   "cover": "covers/fk015.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 14,
+   "title": "水鏡の静けさ",
+   "romaji": "Mizukagami no Shizukesa",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/4G1MhtjaqjtX6TIIJ9Ws8T",
+   "cover": "covers/fk014.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 13,
+   "title": "雨音ひと休み",
+   "romaji": "Amaoto Hitoyasumi",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/73fK33ljJM8ZTqsxHujwIh",
+   "cover": "covers/fk013.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 12,
+   "title": "ゆらめく灯り",
+   "romaji": "Yurameku Akari",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/1C5Libg8qyfMXCe49C8F5I",
+   "cover": "covers/fk012.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 11,
+   "title": "風がほどく心",
+   "romaji": "Kaze ga Hodoku Kokoro",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/12hTY4MsjNUN74nNdGoubl",
+   "cover": "covers/fk011.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 10,
+   "title": "波音に身をゆだねて",
+   "romaji": "Namioto ni Mi wo Yudanete",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/4BGJwGv1sSa8XCtRsae079",
+   "cover": "covers/fk010.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 9,
+   "title": "星降る夜の静けさ",
+   "romaji": "Hoshi Furu Yoru no Shizukesa",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/2SMkk6S3fq7x4vlILpwLuI",
+   "cover": "covers/fk009.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 8,
+   "title": "雪解けの静寂",
+   "romaji": "Yukidoke no Seijaku",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/2bqoeyJycuRdxPuwIvPn69",
+   "cover": "covers/fk008.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 7,
+   "title": "朝霧に包まれて",
+   "romaji": "Asagiri ni Tsutsumarete",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/64VnzTmeAwqPL6rfmtF7YF",
+   "cover": "covers/fk007.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 6,
+   "title": "浅溪流瞑想曲",
+   "romaji": "",
+   "type": "album",
+   "release": "2026-11",
+   "spotify": "https://open.spotify.com/album/3w6vgj9D1S3Ntj8awovUep",
+   "cover": "covers/fk006.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 5,
+   "title": "チューリップ庭園の静寂",
+   "romaji": "Tulip Teien no Seijaku",
+   "type": "album",
+   "release": "2026",
+   "spotify": "https://open.spotify.com/album/6ik3W0Pu89X3DJWZJD7sv2",
+   "cover": "covers/fk005.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 4,
+   "title": "郁金香の朝霧",
+   "romaji": "",
+   "type": "album",
+   "release": "2026",
+   "spotify": "https://open.spotify.com/album/1YfIaZyLGhQa8eK69BTUqt",
+   "cover": "covers/fk004.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 3,
+   "title": "霧朝のイングリッシュガーデン",
+   "romaji": "Kiri Asa no English Garden",
+   "type": "album",
+   "release": "2026",
+   "spotify": "https://open.spotify.com/album/3M1TbC1WT5NZE7Atozsgkx",
+   "cover": "covers/fk003.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 2,
+   "title": "凍静寂霧中城",
+   "romaji": "",
+   "type": "single",
+   "release": "2026",
+   "spotify": "https://open.spotify.com/album/7ezBn6tGOvSuefFmeYpwzM",
+   "cover": "covers/fk002.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 1,
+   "title": "Nordic Castle Meditation",
+   "romaji": "",
+   "type": "single",
+   "release": "2026",
+   "spotify": "https://open.spotify.com/album/65lewnITKjxDBlpeDyYYmR",
+   "cover": "covers/fk001.jpg",
+   "status": "released"
+  }
+ ]
+}
