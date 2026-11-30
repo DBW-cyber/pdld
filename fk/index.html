@@ -30,12 +30,12 @@
   <h1>FunnyKitten</h1>
   <p class="sub">Meditation &amp; sleep piano<br>by FunnyKitten</p>
   <button id="installBtn" style="display:none">📲 安装到主屏幕</button>
-  <a class="btn" href="https://lit.link/funnykitten">▶ 打开 FunnyKitten 页面</a>
+  <a class="btn" href="https://dbw-cyber.github.io/pdld/funnykitten/">▶ 打开 FunnyKitten 页面</a>
   <p id="hint"></p>
 <script>
   // Launched from the home-screen icon -> jump straight to the page.
   if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-    location.replace('https://lit.link/funnykitten');
+    location.replace('https://dbw-cyber.github.io/pdld/funnykitten/');
   }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
