@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>Outlier In-Depth Research Report</h1>
+  <div class="subtitle">Subject: an individual living in Osaka, Japan, seeking AI-training side work through overseas remote crowdsourcing platforms</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-outlier-report-2026-12-01.zh.html">中文</a> ｜ <a href="chatgpt-outlier-report-2026-12-01.html">日本語</a> ｜ <strong>English</strong></div>
+</div>
+
+<p><strong>Investigation date: December 1, 2026.</strong></p>
+<p><strong>Conclusion first: conditionally recommended.</strong> Residents of Japan fall within the regions Outlier publicly allows to participate, and official postings for Japanese and Traditional Chinese roles list Japan as an application location. However, Outlier should be treated as <strong>a freelance channel with uncertain task supply, not a stable part-time job</strong>. Platform admission, project admission, actually having tasks, and ultimately getting paid are separate gates.(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h2>How to read this report</h2>
+<ul>
+<li><strong>Date convention:</strong> web pages without a separately stated publication date are uniformly based on <strong>public content viewed or retrieved on 2026-12-01</strong>. A page that does not state when it was published does not mean its content was just updated.</li>
+<li><strong>Evidence tiers:</strong> company terms, the official website, and official job pages are used to verify rules; authoritative news is marked with its reporting date; user reviews are treated only as reputation leads.</li>
+<li><strong>Recruitment status:</strong> being able to find an old job page does not mean applications are still open. Pages that exist only in a search index and cannot be reopened for confirmation are explicitly marked "historical public recruitment record / current openness not verified."</li>
+<li><strong>Disclosure of interest:</strong> the product this assistant belongs to is affiliated with Outlier. The conclusions below rest on public evidence; platform promotion and the affiliation are not treated as endorsements of reliability.</li>
+<li>All source citations in the text are clickable; necessary official entry links are also provided.</li>
+</ul>
+<p>—</p>
+<h1>1. The company and its operating entity</h1>
+<h2>1.1 The relationship between Outlier and Scale AI; the contracting entity</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Verified result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature of Outlier</td>
+<td>The official website expressly describes it as <strong>a platform operated by Scale AI</strong>; it cannot be identified as an independent legal entity from its name alone.</td>
+</tr>
+<tr>
+<td>Current public contracting entity</td>
+<td>The opening of the Terms of Use names <strong>Scale AI, Inc., a Delaware corporation, and its affiliates, including Smart Ecosystem Inc., doing business as Outlier AI</strong>, defined collectively as the Company.</td>
+</tr>
+<tr>
+<td>Historical entity</td>
+<td>The 2023 terms named the counterparty as <strong>Smart Ecosystem, Inc., a Delaware corporation</strong>. The old version's entity should not continue to be treated as the sole current counterparty.</td>
+</tr>
+<tr>
+<td>Independent verification at registry level</td>
+<td>This investigation did not obtain either company's registration certificates, registration numbers, or complete affiliate shareholding records: <strong>not verified</strong>. The current conclusion on the entity rests mainly on official legal documents.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date:</strong> the current terms show an effective date of <strong>2026-05-11</strong>; the old terms are dated <strong>2023-05-15</strong>. The footer of the current terms page also shows "Last revised on: March 13, 2026" alongside the date at the top; this report identifies the version by the effective date at the top and does not interpret the difference between the two.(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>What this means for you:</strong> when registering, save the version of the terms you actually accept. If the account presents a separate project agreement or independent contractor agreement, check the contracting party named there rather than relying on the "Outlier" brand name alone.</p>
+<h2>1.2 Scale AI: founding, headquarters, and scale</h2>
+<ul>
+<li><strong>Founded: 2016; headquarters: San Francisco, USA.</strong> Both points are confirmed by Scale's company announcement.</li>
+<li>Its business includes AI training data services, and building, deploying, and overseeing AI applications for enterprises and the public sector.</li>
+<li><strong>2024 revenue of about USD 870 million</strong>: reported by Reuters on <strong>2025-06-13</strong> citing sources — a <strong>media-reported figure, not an audited financial statement obtained in this investigation</strong>.</li>
+<li>Current total headcount, 2026 revenue, and the number of active Outlier contributors: <strong>not verified</strong>. Registration counts or marketing display numbers are not used as a substitute for actual work supply.(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ul>
+<h2>1.3 The 2025 Meta investment and the founder's move</h2>
+<p><strong>Publicly confirmed facts:</strong></p>
+<ol>
+<li>On <strong>2025-06-12</strong>, Scale announced Meta's investment; the transaction valued Scale at <strong>more than USD 29 billion</strong>. The announcement said Meta holds a minority stake and that Scale remains independent.</li>
+<li>CNBC reported in an update on <strong>2025-06-13</strong>: an investment of <strong>USD 14.3 billion</strong> for a <strong>49%</strong> stake, with a Scale spokesperson saying Meta has <strong>no voting rights</strong>.</li>
+<li>Founder and then-CEO <strong>Alexandr Wang joined Meta</strong> while remaining a Scale director; Scale announced the appointment of <strong>Jason Droege as interim CEO</strong>. This describes the events at the time; "interim CEO" is not re-verified here as the current officeholder.(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ol>
+<p><strong>Publicly visible effects on Outlier:</strong></p>
+<ul>
+<li>Reuters reported on <strong>2025-06-13</strong> that customers such as Google planned to reduce or move their Scale business. This is source-based reporting, not statistics on Outlier project supply.(<a href="https://www.streetinsider.com/Reuters/Exclusive-Google%2C+Scale+AIs+largest+customer%2C+plans+split+after+Meta+deal%2C+sources+say/24937042.html">streetinsider.com</a>)</li>
+<li>UPI reported on <strong>2025-07-16</strong> that Scale cut <strong>200 employees</strong> and stopped using <strong>500 contractors</strong>; the explanations cited include GenAI having expanded too quickly and changes in market demand. <strong>The report does not clearly identify all of those contractors as Outlier contributors.</strong>(<a href="https://www.upi.com/Top_News/US/2025/07/16/Scale-AI-lays-off-14-staffs-after-Meta-took-stake/4661752702358">upi.com</a>)</li>
+<li>What specific changes the Meta transaction caused to task volume for Osaka contributors, Japanese project rates, or payment arrangements: <strong>not verified</strong>. Your own side-work opportunities cannot be extrapolated directly from the parent company's customer movements.</li>
+</ul>
+<p>—</p>
+<h1>2. How the work works</h1>
+<h2>2.1 Registration entry and process</h2>
+<p>Official entry points:</p>
+<ul>
+<li><a href="https://outlier.ai/">Outlier official website</a></li>
+<li><a href="https://app.outlier.ai/opportunities">Official opportunities list</a></li>
+<li><a href="https://app.outlier.ai/en/expert/opportunities/4420582005">Example: Japanese writing posting</a></li>
+</ul>
+<p>The public flow is: <strong>build a profile → identity verification → skill verification → project work</strong>. After general platform onboarding, project-specific onboarding may also be required. The website asks you to prepare a valid ID from your country of residence and a mobile phone, a résumé, and a LinkedIn profile showing your education and work history. <strong>Whether your specific combination of Japanese documents will be accepted must be judged from the actual verification screens or confirmed with support; it cannot be inferred from "Japan can participate."</strong>(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>Account rules:</strong> the current terms require one account per person, and the payment account must be in your own name. After an account is suspended or terminated, you may not create another account without express permission. The terms also cover contributor services such as Outlier, Remotasks, and HFC; different brands should not be understood as independent systems you may freely register for multiple times.
+<strong>Information date: terms effective 2026-05-11.</strong>(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+<h2>2.2 Types of work and official examples</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Official description / posting example</th>
+<th>Status and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt and gold-answer writing</td>
+<td>Website description: design challenging questions and write correct answers to test and improve models</td>
+<td>Current website description; does not mean tasks exist in every field.(<a href="https://outlier.ai/">outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Rating, ranking, and improving answers</td>
+<td>The Coding community entry describes review, rate, improve AI responses</td>
+<td>An application and matching entry point; no guarantee of immediately receiving a project.(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>Official software engineering posting: write computer science problems, evaluate and rank AI-generated code; examples include Java, Python, JavaScript/TypeScript, C++</td>
+<td>The posting content is retrievable; some postings carry specific English requirements, to be checked posting by posting.(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Mathematics</td>
+<td>Official Japan mathematics posting: verify mathematics texts, write and answer mathematics problems, evaluate model answers</td>
+<td><strong>Historical public recruitment record; currently open — not verified.</strong>(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>STEM / Biology</td>
+<td>Official Biology posting: verify specialist texts, write biology problems, evaluate answers</td>
+<td><strong>Historical public recruitment record; currently open — not verified.</strong> The page also shows obvious template wording inconsistencies.(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372905005?gh_src=fd1800855us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>Writing, Japanese</td>
+<td>Japanese writing page: rank responses, write short stories on a theme, verify facts</td>
+<td>The page lists Japan as an application location.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Chinese</td>
+<td>Taiwan Traditional Chinese writing page: ranking, short stories, fact-checking</td>
+<td>The page lists Japan; the Traditional Chinese project requirements must be met.(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Other languages / voice</td>
+<td>The current language list includes opportunities such as French, Danish, Chinese, and Cantonese voice work</td>
+<td>Locations differ by posting; for example, a Chinese voice entry is marked Singapore and cannot automatically be used from Japan.(<a href="https://app.outlier.ai/en/expert/opportunities?location=All&amp;type=language">app.outlier.ai</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2.3 Matching and the project-based model</h2>
+<p>Public materials indicate that the platform matches contributors based on their background and skill screening, and contacts them when a suitable project appears; project length varies with client needs. <strong>No fixed assignment volume, waiting-time cap, or guarantee of continuous work is published.</strong>(<a href="https://outlier.ai/about-us">outlier.ai</a>)</p>
+<p>Project end, removal from a project, and account suspension should be understood as distinct events:</p>
+<ul>
+<li><strong>Project end:</strong> the website says there may be opportunities to join subsequent projects; this does not mean automatic renewal.</li>
+<li><strong>Removal from tasks for violations:</strong> the community rules expressly allow removing tasks, disabling accounts, or imposing other restrictions.</li>
+<li>The removal thresholds tied to each project's quality scores, and the time limit for re-matching after a gap: <strong>not published / not verified</strong>.(<a href="https://outlier.ai/about-us">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h1>3. Assessment and admission</h1>
+<h2>3.1 Test rules: what is and is not published</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Verification level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résumé screening</td>
+<td>Official materials state screening against minimum requirements per field.</td>
+</tr>
+<tr>
+<td>Skill screening</td>
+<td>The existence of skill screenings is officially confirmed.</td>
+</tr>
+<tr>
+<td>Project qualification tests</td>
+<td>Official materials state you must read the project rules and complete assessment tasks.</td>
+</tr>
+<tr>
+<td>Unified question formats, counts, and time limits for programming / mathematics / languages</td>
+<td><strong>Not published.</strong> One person's test experience cannot be treated as the platform-wide process.</td>
+</tr>
+<tr>
+<td>Unified pass marks and pass rates</td>
+<td><strong>Not published.</strong></td>
+</tr>
+<tr>
+<td>Retake counts, cooling-off periods, reapplication policy</td>
+<td><strong>Not verified</strong> in the public official materials reviewed this time.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: viewed 2026-12-01; the FAQ shows no update date.</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>A degree is not a platform-wide threshold either: the website generally emphasizes bachelor's-level professional ability, but the FAQ expressly says some projects require no degree, while others require a bachelor's, master's, or doctorate. The qualifications of the specific posting govern.(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h2>3.2 "Native-level" wording: Japanese and Chinese</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Official page</th>
+<th>Actual wording</th>
+<th>Correct reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese writing</td>
+<td>"日本語が堪能な実力のあるライター" (a capable writer proficient in Japanese)</td>
+<td>Emphasizes Japanese proficiency and writing ability; <strong>the page does not directly state that you must be a native Japanese speaker</strong>.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Japanese Android AI evaluation</td>
+<td>"Native-level or highly fluent Japanese"</td>
+<td>Accepts native-level or highly fluent Japanese; it cannot be rewritten as accepting only Japanese nationals.(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Taiwan Traditional Chinese writing</td>
+<td>"具備繁體中文流利程度的優秀作家" (an excellent writer fluent in Traditional Chinese)</td>
+<td>Emphasizes fluency and writing in Traditional Chinese; it does not mean that speaking Mandarin is sufficient.(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>A unified native requirement for Simplified Chinese writing</td>
+<td>No sufficiently verifiable current official text obtained this time</td>
+<td><strong>Not verified.</strong> Third-party reposts must not be used to fill in an official standard.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Additional caution:</strong> the Japanese Android page's header summary mistakenly says "fluent French speakers" while the body requires Japanese — an internal inconsistency on a public page. Ask for clarification before applying rather than choosing the interpretation that suits you.(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h1>4. The income mechanism</h1>
+<h2>4.1 How pay is calculated</h2>
+<ul>
+<li>It is officially confirmed that pay is <strong>hourly or per task</strong>, and that the rate is shown before a project starts.</li>
+<li>Rates are influenced by professional ability, project complexity, location, and similar factors; posting pages also list skill assessment, project needs, and education.</li>
+<li>Public postings generally use a "USD per hour" expression, but the platform does not publish the business share of hourly versus per-task work, so <strong>which form dominates by volume is not published</strong>.</li>
+<li>Whether general onboarding, learning the rules, and all assessment time are fully paid: <strong>not verified</strong>. Do not multiply an advertised hourly rate by all the time you invest.(<a href="https://outlier.ai/faq">outlier.ai</a>)</li>
+</ul>
+<h2>4.2 Officially published rate examples — not platform-wide levels</h2>
+<p>All dollar amounts below are <strong>USD</strong>. The pages show no publication date; except for historical index entries, they are recorded as seen on the investigation date.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field / page</th>
+<th>Published amount and basis</th>
+<th>Date and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese writing</td>
+<td>The page states core projects average <strong>about $31/hour</strong></td>
+<td>Viewed 2026-12-01; this is the posting page's own statement, not a quote you can obtain.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Taiwan Traditional Chinese writing</td>
+<td>The page states core projects average <strong>$22.5/hour</strong></td>
+<td>Retrieved 2026-12-01; locations include Japan; not a unified price for all Chinese projects.(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Programming expert posting</td>
+<td>Core projects <strong>$25–50/hour</strong></td>
+<td>Retrieved 2026-12-01; the published range of that posting only.(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>Japan mathematics expert</td>
+<td>The page states Japan core projects average <strong>$31/hour</strong></td>
+<td>Historical official recruitment index; publication date and current openness <strong>not verified</strong>.(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>Mathematics expert, listing locations such as the US, Canada, and the UK</td>
+<td>Core projects <strong>$30–50/hour</strong></td>
+<td>Historical official recruitment index; not to be used to infer a Japan quote.(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372708005?li_fat_id=99eefa19-41b3-4a50-babd-0830a4080c7b">job-boards.greenhouse.io</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These posting pages also note that non-core work such as early-project onboarding <strong>may be paid at a lower rate</strong>, with specifics governed by the project's payment terms.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>A contradiction that deserves particular caution:</strong> the Japanese Android page shows "up to $31/hour" at the top, while its Payment section states core work is "up to $8/hour." The two cannot be reconciled from the public pages, so that posting's definite applicable rate should be marked <strong>not verified</strong> — do not budget on $31.(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<h2>4.3 Payment, withdrawal, and bonuses</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Public mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment channels</td>
+<td>The FAQ lists <strong>PayPal, AirTM, and ACH bank transfer</strong>; the Japanese / Traditional Chinese postings list PayPal and AirTM.</td>
+</tr>
+<tr>
+<td>Platform payment cycle</td>
+<td><strong>Processed every Tuesday</strong>, covering work from the previous Tuesday to Monday, cut off in UTC.</td>
+</tr>
+<tr>
+<td>Bank arrival time</td>
+<td>Not the same as the platform processing day; depends on the payment service and review.</td>
+</tr>
+<tr>
+<td>Outlier minimum payment / withdrawal amount</td>
+<td><strong>Not published / not verified.</strong></td>
+</tr>
+<tr>
+<td>Bonuses</td>
+<td>Some projects offer incentives; not every project is guaranteed to have them.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: viewed 2026-12-01.</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>The Japanese Android page describes <strong>Missions</strong> as additional incentives similar to surge pricing and displays statistics from the past six months; however, there are no unified task conditions sufficient to prove you can obtain a fixed uplift. <strong>This report does not incorporate such historical statistics into personal income forecasts.</strong>(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h1>5. Feasibility for residents of Japan</h1>
+<h2>5.1 Is Japan within the allowed scope?</h2>
+<p><strong>Yes — regional eligibility at the platform level is confirmed.</strong></p>
+<p>The Flexible Working Guidelines, effective <strong>2026-07-15</strong>, expressly include <strong>Japan</strong> in the list of countries where work is allowed. They also state that clients may set additional country, region, or state restrictions; that your location may be verified at registration and set as your Primary Location; and that you must not use a VPN to disguise being located in a restricted country.(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<p>Therefore:</p>
+<blockquote>
+<p>Japan can participate ≠ every posting can be applied for ≠ passing a test means you will get work.</p>
+</blockquote>
+<p>The Japanese writing and Taiwan Traditional Chinese writing pages both expressly list Japan; some other entry points do not list Japan. An Osaka resident should apply based on <strong>actual place of residence</strong>, not on language, nationality, or the location of the payment account.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<h2>5.2 Getting paid into Japan: the verifiable route</h2>
+<p><strong>The clearest-evidenced route is: Outlier → your own PayPal → your own Japanese bank account.</strong></p>
+<ul>
+<li>Outlier's Japanese postings support PayPal.</li>
+<li>PayPal Japan's help pages confirm that, after registering a Japanese bank account and completing identity verification, you can withdraw your balance.</li>
+<li>PayPal's pages list a minimum withdrawal to a Japanese bank of <strong>JPY 251</strong>, and standard transfers may take <strong>3–6 business days</strong>. These are <strong>PayPal's rules, not Outlier's minimum payment amount</strong>.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</li>
+<li>PayPal Japan's help page for sole-proprietor accounts explains that receiving and withdrawing balances involves identity verification, and that overseas transactions also involve My Number submission requirements; check the process that applies to your account type.(<a href="https://pep.paypal.com/jp/digital-wallet/support/ekyc-soleprop">pep.paypal.com</a>)</li>
+</ul>
+<p>The specific official support route, fees, and success conditions for AirTM into your own Japanese bank account were <strong>not verified</strong> this time. The FAQ's mention of ACH is not sufficient proof of direct transfers into a Japanese bank.(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>Practical advice:</strong> complete the applicable payment verification first, and evaluate whether to keep investing only after the first actual payment arrives. Include foreign-exchange conversion, payment service fees, and unpaid preparation time in your costs, rather than looking only at the USD hourly figure.</p>
+<h2>5.3 Residence status</h2>
+<p>The platform allowing participation from Japan does not mean Japanese immigration law allows you to do the work. Outlier expressly provides no visa sponsorship and requires contributors to ensure their own work authorization in their country of residence.(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>Japan's Immigration Services Agency publicly explains:</p>
+<ul>
+<li>Engaging in remunerated activity outside the scope of your current residence status may require obtaining <strong>permission to engage in activity other than that permitted</strong> in advance.</li>
+<li>Permanent residents, long-term residents, and similar statuses are not subject to the same work-activity restrictions.</li>
+<li>For statuses such as Student and Dependent, permission commonly includes a condition of <strong>no more than 28 hours per week</strong>.</li>
+<li><strong>Sole-proprietor activity, and activity whose working hours are difficult to confirm objectively</strong>, are listed as examples requiring individual permission. Do not decide on your own that "because the tasks are taken online from overseas, a 28-hour permission is necessarily sufficient."(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</li>
+</ul>
+<p><strong>Whether your specific status covers Outlier: not verified.</strong> It is advisable to take the contract, task descriptions, and how time is measured to the immigration office with jurisdiction over Osaka, or to a qualified professional, for confirmation.</p>
+<h2>5.4 Japanese taxation</h2>
+<ul>
+<li>National Tax Agency No. 1900, <strong>legal position as of 2026-04-01</strong>: a salary earner meeting the stated conditions whose income other than salary and retirement income exceeds <strong>JPY 200,000</strong> in total must file an income tax return. This condition is not a uniform tax-free allowance applicable to everyone.(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?cid=main">nta.go.jp</a>)</li>
+<li>Osaka City's filing page, updated <strong>2026-11-27</strong>, states that remuneration under personal service contracts and side-job remuneration may require a municipal/prefectural inhabitant tax filing; <strong>not needing to file for income tax does not mean no inhabitant tax filing is needed</strong>. If you live in another municipality in Osaka Prefecture, check the rules of your actual municipality of residence.(<a href="https://www.city.osaka.lg.jp/zaisei/page/0000668703.html">city.osaka.lg.jp</a>)</li>
+<li>Whether your income is business income or miscellaneous income, and how foreign-currency conversion and necessary expenses should be handled: this report makes no individual determination — <strong>not verified</strong>.</li>
+</ul>
+<p>—</p>
+<h1>6. Reputation and risks</h1>
+<h2>6.1 Third-party reputation — kept separate from official facts</h2>
+<p><strong>Trustpilot:</strong></p>
+<ul>
+<li>On the investigation date, the page found in search displayed <strong>5,833 reviews</strong>.</li>
+<li>The content readable this time did not reliably show the actual TrustScore: <strong>the current score is not verified</strong>.</li>
+<li>Outlier's own homepage displays "4.1/5," but that is the website's own display and is not treated as an independently verified current Trustpilot score.(<a href="https://www.trustpilot.com/review/outlier.ai">trustpilot.com</a>)</li>
+</ul>
+<p>This time, the body of Trustpilot reviews could not be read sufficiently, so <strong>the ranking or proportion of "main complaints" cannot be reliably compiled</strong>. Only locatable Reddit user-post leads are listed below:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lead</th>
+<th>Post date / source</th>
+<th>Verification level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank payment not received</td>
+<td>2025-04-04, user post <em>Haven’t received money into my bank account</em></td>
+<td>Only the existence of that complaint title is verified; arrival status, responsible party, and subsequent resolution <strong>not verified</strong>.(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jrbouh/havent_received_money_into_my_bank_account/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Outlier / AirTM non-payment</td>
+<td>2025-04-21, user post <em>Outlier/AirTM haven’t paid</em></td>
+<td>A user's statement; does not prove platform-wide arrears, and cannot distinguish a platform problem from a payment-service problem.(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1k48y1h/outlierairtm_havent_paid_do_i_continue_working/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Removed from a project</td>
+<td>2025-01-09, user post <em>Absurd Project Removal</em></td>
+<td>A complaint lead exists; the reason for removal and whether it was erroneous are <strong>not verified</strong>.(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1hxohwe/absurd_project_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Cannot find how to contact project management after removal</td>
+<td>2025-04-15, user post <em>How to find QM after removal?</em></td>
+<td>Only a lead about difficulty making contact; insufficient to compile support response speeds.(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jzygwc/how_to_find_qm_after_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Account suspension, support not replying</td>
+<td>No sufficiently verifiable original post text obtained this time</td>
+<td><strong>Not verified</strong>; no incidence rate is fabricated.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are historical individual cases with self-selection bias; <strong>they cannot be used to calculate your probability of suspension or payment success</strong>.</p>
+<h2>6.2 Official terms and privacy risks</h2>
+<p><strong>Information dates: terms and community guidelines effective 2026-05-11; screen monitoring notice effective 2026-08-19.</strong></p>
+<ul>
+<li><strong>Suspension and payment:</strong> the terms allow immediate restriction or termination of an account; during a violation investigation, payment may be delayed or paused, and if a violation is established, part or all of the accumulated amount may not be paid. The terms also contain final-payment provisions for completed tasks, but those cannot be cited on their own to guarantee that any disputed amount will necessarily be paid.(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>Appeals:</strong> the terms provide a dashboard support chatbot; no unified public suspension-appeal process, review deadline, or restoration guarantee was verified this time.(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>Rights in work product and confidentiality:</strong> the global rights in task work product are agreed to be transferred to the company; task materials, content, and work product are subject to confidentiality clauses. Do not use them in a public portfolio or post them to external discussion forums without permission.(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>Screen monitoring:</strong> designated projects, interviews, or courses may enable monitoring; the notice states that screen screenshots are collected, that recording occurs in specific circumstances, and that stopping screen sharing pauses the timer and paid time. Do not assume that all work records only the final submitted text.(<a href="https://app.outlier.ai/legal/screen-monitoring">app.outlier.ai</a>)</li>
+<li><strong>Location compliance:</strong> project regional restrictions and the prohibition on evading them by VPN continue to apply; check the rules before traveling or relocating.(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h1>7. Positioning and conclusions</h1>
+<h2>7.1 The essential difference from TesterWork, TELUS, and DataForce</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Main work objects and deliverables</th>
+<th>Difference from Outlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>Model responses, specialist problems, code, language content; deliverables are evaluations, rankings, gold answers, and improved content</td>
+<td>The focus is on using personal language or professional judgment to improve generative AI.(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>Apps / websites; deliverables are defect reports or executed test cases</td>
+<td>The core is software QA. The official payment policy distinguishes pay for approved bugs from fixed test-case remuneration; for duplicate bugs, only the first approved reporter is paid.(<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS AI Community</strong></td>
+<td>Search results, content quality, and AI technology evaluation; specifics follow project specifications</td>
+<td>Search evaluation roles place more weight on relevance, quality, and research judgment; this does not establish that TELUS only does search evaluation.(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/128800">telusinternational.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>DataForce / TransPerfect</strong></td>
+<td>Voice, image, video, and text collection and labeling; also evaluation and generative AI training</td>
+<td>A broader data-service scope covering both data collection and specialist evaluation; its business overlaps with Outlier's and is not an entirely different arena.(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comparison date: viewed 2026-12-01.</strong> The comparison above concerns the nature of the work, not a ranking of income level or stability.</p>
+<h2>7.2 The three-tier judgment</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Judgment</th>
+<th>Applicable situation</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recommended</strong></td>
+<td>Only as a low-dependence professional practice channel, with work authorization, project eligibility, and payment all confirmed</td>
+<td>You can accept periods with no tasks and do not use it for fixed living expenses.</td>
+</tr>
+<tr>
+<td><strong>Conditionally recommended — this report's overall judgment for you</strong></td>
+<td>Living in Osaka and wanting to try Japanese / Chinese / specialist-field side work</td>
+<td>Japan's regional eligibility and the related postings have a basis; but actual quotes, task supply, assessment, and payment still require account-level verification.</td>
+</tr>
+<tr>
+<td><strong>Not recommended</strong></td>
+<td>You need a stable monthly income, or your residence permission is unclear, or you cannot accept identity / screen verification</td>
+<td>The matching and project model cannot meet stable-income expectations, and Japanese legal eligibility cannot be confirmed by the platform on your behalf.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The above is this report's evaluative opinion, based on the regional rules, the project matching mechanism, and Japanese immigration rules; it is not a platform promise.(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h2>7.3 Who is it suited to?</h2>
+<p>It is better suited to people with real writing, translation, programming, mathematics, or STEM ability, who can understand project rules, verify facts independently, and are willing to work to specific task requirements. The website also emphasizes the English ability needed for platform communication; "no AI work experience required" does not mean no language or professional ability is required.(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h2>7.4 The three pitfalls newcomers fall into most easily</h2>
+<ol>
+<li>
+<p><strong>Treating the advertised rate as your actual effective hourly pay.</strong>
+   Distinguish core tasks, assessment/learning time, task gaps, and payment fees. If the same page shows contradictory rates, confirm first rather than choosing the higher figure yourself.(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>Treating "Japan may participate" as "all projects and my residence status are permitted."</strong>
+   The country list, posting locations, and personal work authorization are three different layers of conditions.(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>Rebuilding an account after a failure, or taking task materials outside to ask for help.</strong>
+   This can touch the one-account and confidentiality rules. Use official support channels, and keep records of agreements, rates, and payments that do not contain confidential task content.(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+</li>
+</ol>
+<p>—</p>
+<h2>Final recommendation: complete the verification first, then decide how much to invest</h2>
+<p>For you, the steadier trial sequence is:</p>
+<p><strong>Confirm residence-based work authorization → choose postings that expressly list Japan → check the actual tests and payment conditions → complete payment verification → observe real tasks and the first payment arriving → then judge whether it is worth continuing.</strong></p>
+<p>What this investigation has verified: the platform relationship, Japan regional support, some language postings, and the payment mechanism. Key items still insufficiently verified include: <strong>the current Trustpilot score and complaint proportions, unified assessment/retake policy, your actual rate and task volume, the specific AirTM-to-Japan payment route, and the handling of your individual residence and tax position.</strong> These gaps mean Outlier can be tried as a supplementary channel, but should not be built into a fixed income budget before verification.</p>
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
