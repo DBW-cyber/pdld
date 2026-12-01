@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWS TrainAI 深度调查报告</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">报告链接集｜收录报告</div>
+  <h1>RWS TrainAI 深度调查报告</h1>
+  <div class="subtitle">评估对象：居住在日本大阪、考虑海外远程兼职的个人（中文母语、日语 N1、英语 TOEIC 500）</div>
+  <div class="meta">调查基准日：2026年12月1日　｜　撰写人：ChatGPT　｜　中文原稿　｜　用途：内部研究档案、读者版改写依据</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="返回报告链接集">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">语言：<strong>中文</strong> ｜ <a href="chatgpt-rws-report-2026-12-01.html">日本語</a> ｜ <a href="chatgpt-rws-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>对象：日本大阪在住；中文母语、日语 N1、英语 TOEIC 500</strong><br />
+<strong>调查截止日：2026 年 12 月 1 日</strong></p>
+<h2>核心结论</h2>
+<p><strong>总体判断：有条件推荐作为补充收入渠道；不推荐把它当作可立即获得、收入稳定的兼职。</strong></p>
+<ul>
+<li><strong>公司与品牌真实可核实。</strong> TrainAI 是 RWS 于 <strong>2023-02-28</strong> 宣布推出的 AI 数据服务品牌，不是已核实的独立法人。(<a href="https://www.rws.com/about/news/2023/launches-train-ai/">rws.com</a>)</li>
+<li><strong>大阪在住者有官方招聘入口。</strong> 本次查阅时，官方招聘系统列有 Japanese AI Data Specialist 和 Japanese Search Engine Evaluator，地点包含 Osaka；但页面可申请不等于项目已有任务，也不等于申请人必然符合资格。<strong>信息日期：2026-12-01 查阅，页面未公布发布日期。</strong>(<a href="https://jobs.lever.co/rws?location=Tokyo">jobs.lever.co</a>)</li>
+<li><strong>对你的主要障碍是岗位语言要求。</strong> 一个岗位要求日语达到母语级、英语 B2–C2；另一个岗位明确要求英语达到 B2 或以上，并由招聘页自身列出 TOEIC Listening &amp; Reading 785–940 的对应口径。不能仅凭 N1 判断满足“母语级日语”，也不能把 TOEIC 500 认定为已满足上述英语要求。<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</li>
+<li><strong>付款渠道有官方说明，结算细节仍有缺口。</strong> 日本搜索评估岗位明确列出 PayPal／银行账户；但日本项目的最低付款额、汇款方式、费用承担、统一付款周期，均未核实。<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</li>
+</ul>
+<h3>证据与日期说明</h3>
+<p>下文引用均可点击进入来源。页面未显示发布日期的，标注 <strong>「2026-12-01 查阅」</strong>；这不代表该页面发表于当天。</p>
+<p>本报告区分：</p>
+<ol>
+<li><strong>官方事实</strong>：官网、官方招聘系统、帮助文档、公司公告明确写出的内容。</li>
+<li><strong>官方平台上的用户陈述</strong>：不因发布在 RWS Community 就自动成为公司政策。</li>
+<li><strong>第三方评价</strong>：不视为已经核实的付款、停号或收入事实。</li>
+<li><strong>未核实</strong>：公开证据不足，不用公司规模或个别案例补齐。</li>
+</ol>
+<p>—</p>
+<h2>1. 公司与运营主体</h2>
+<h3>1.1 RWS 的成立、总部、上市与规模沿革</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>核实结果</th>
+<th>信息日期与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集团名称</td>
+<td>RWS；法律名称为 RWS Holdings plc</td>
+<td>官网公司资料更新于 <strong>2026-11</strong>。(<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>成立年份</td>
+<td>官网列为 <strong>1958 年</strong>。应区分业务历史与现有上市控股公司的法律沿革，不宜笼统说“现有法人于 1958 年注册”</td>
+<td><strong>2026-11 更新</strong>。(<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>当前总部</td>
+<td><strong>英国 Maidenhead</strong>。2023 年 TrainAI 发布稿使用 Chalfont Saint Peter 地点，不能据旧稿认定当前总部仍在那里</td>
+<td><strong>2026-11 更新</strong>；历史新闻稿 <strong>2023-02-28</strong>。(<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>上市情况</td>
+<td>当前在伦敦证券交易所 <strong>AIM</strong> 上市，官网使用 RWS.L。2003 年上市文件涉及 Health Media Group 收购 Bybrook、改名为 RWS Holdings plc，以及 AIM 交易安排，不宜简化为普通的新设公司 IPO</td>
+<td>当前资料 <strong>2026-11 更新</strong>；历史上市文件安排日期 <strong>2003-11-11</strong>。(<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Moravia 并购</td>
+<td>RWS 官方稿确认 <strong>2017 年 11 月</strong>收购 Moravia</td>
+<td>公告日期 <strong>2018-10-12</strong>，回顾 2017 年交易。(<a href="https://www.rws.com/about/news/2018/rws-announced-winner-of-the-2018-aim-transaction-of-the-year-award/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>SDL 并购</td>
+<td>RWS 官方稿确认 <strong>2020 年 11 月</strong>完成收购 SDL，扩大语言服务及技术能力</td>
+<td><strong>2020-11-13</strong>。(<a href="https://www.rws.com/about/news/2020/acquisition-of-sdl-by-rws-enhances-capabilities-in-language-services-and-technology/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>FY2025 规模</td>
+<td>年报列示 <strong>7,649 FTE，截至 2025-09-30</strong>；52 个办公室、31 个国家；年度收入 <strong>£690.1m</strong></td>
+<td><strong>FY2025 年报，2026-12-01 查阅</strong>。FTE 是全职当量，不是 TrainAI 兼职人数。(<a href="https://www.rws.com/media/images/RWS-2025-Annual-Report_tcm228-292218.pdf">rws.com</a>)</td>
+</tr>
+<tr>
+<td>2026 年经营规模实例</td>
+<td>截至 2026-03-31 的半年收入为 <strong>£360.3m</strong></td>
+<td>半年报告发布于 <strong>2026-06-11</strong>。这不是全年收入。(<a href="https://www.rws.com/media/images/RWS-HY26-Results-Statement-Final-260610_tcm228-298858.pdf">rws.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>规模数字必须分口径。</strong> FY2025 年报列有 <strong>200k+ data services community</strong>；2026 年 11 月官网资料列有全业务范围 <strong>400k freelancers</strong>。两者不是同一统计对象，不能据此推断 TrainAI 有多少活跃接单者，更不能推断任务充足程度。(<a href="https://www.rws.com/media/images/RWS-2025-Annual-Report_tcm228-292218.pdf">rws.com</a>)</p>
+<h3>1.2 TrainAI 是什么？与 RWS Moravia 什么关系？</h3>
+<p><strong>已核实：TrainAI 是品牌和服务体系。</strong> 发布稿明确称其为 TrainAI brand；官方词汇页将其描述为 RWS 的 AI 数据服务组合。<strong>独立 TrainAI 法人：未核实。现行组织架构中是否为单独事业部：未核实。</strong><br />
+<strong>信息日期：2023-02-28；词汇页 2026-12-01 查阅。</strong>(<a href="https://www.rws.com/about/news/2023/launches-train-ai/">rws.com</a>)</p>
+<p>Moravia 是 RWS 收购的业务。TrainAI 招募 FAQ 同时把 <code>rws.com</code> 和 <code>moravia.com</code> 列为官方网页／邮件域名，因此收到 Moravia 域名邮件不必然是假冒；但域名本身不能证明你的合同一定由某一家 Moravia 法人签署。<br />
+<strong>信息日期：2018-10-12；FAQ 2026-12-01 查阅。</strong>(<a href="https://www.rws.com/about/news/2018/rws-announced-winner-of-the-2018-aim-transaction-of-the-year-award/">rws.com</a>)</p>
+<h3>1.3 日本在住贡献者的实际签约主体</h3>
+<p><strong>未核实。</strong> 本次未取得明确规定“所有日本贡献者统一与某一家 RWS 法人合作”的公开文件。</p>
+<p>官方 FAQ 说明合作关系受 T&amp;C 和 NDA 约束；这不等于没有法律义务，也没有解决日本申请人的具体交易主体问题。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>申请时应这样确定，而不是按品牌猜测：</strong></p>
+<ul>
+<li>查看你实际接受的 T&amp;C、NDA、合作协议中的公司全名、注册地址；</li>
+<li>查看项目订单／PO／发票的抬头及付款义务人；</li>
+<li>要求官方解释：签约主体、发票接收主体和付款主体是否相同；</li>
+<li>若不同，取得书面说明。</li>
+</ul>
+<p>以上是本报告的核查建议，不是已取得的日本合同事实。</p>
+<p>—</p>
+<h2>2. 工作机制</h2>
+<h3>2.1 注册流程与系统分工</h3>
+<p>官方材料支持以下流程：</p>
+<ol>
+<li>从 TrainAI 官网进入机会页面，或申请官方招聘系统中的岗位；</li>
+<li>按真实情况选择 <strong>Private Individual、Sole Proprietor／Freelancer、Company／Corporation</strong>；</li>
+<li>填写申请／注册资料，由招募团队联系后续步骤；</li>
+<li>按项目要求完成筛选、培训与测评；</li>
+<li>注册后，通过邮件收到适合自己的项目邀请。</li>
+</ol>
+<p><strong>最低加入年龄为 18 岁；加入免费，官方表示不会要求申请人支付任何费用。信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<p>应区分三个不同用途：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>已核实用途</th>
+<th>尚不能确认的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RWS Community</td>
+<td>FAQ、论坛及社区信息入口</td>
+<td>不能把论坛账号等同于已完成供应商准入</td>
+</tr>
+<tr>
+<td>官方 Lever 招聘系统</td>
+<td>岗位申请、简历与筛选资料提交</td>
+<td>提交成功不等于录取或有任务</td>
+</tr>
+<tr>
+<td>RWS Workzone</td>
+<td>管理资料、提交发票等合作事务</td>
+<td>是否所有 TrainAI 日本项目都使用它：未核实</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/">community.rws.com</a>)</p>
+<h3>2.2 账号限制</h3>
+<p><strong>已核实的社区网站规则：</strong></p>
+<ul>
+<li>注册资料须准确、完整、保持更新；</li>
+<li>不得共享密码、账号信息或访问权限；</li>
+<li>未经书面允许，不得通过机器人、爬虫等自动化方式访问网站。</li>
+</ul>
+<p><strong>但以下 TrainAI 工作账号政策未核实：</strong>一人可有几个账号、同住家庭限制、同一 IP 限制、VPN 规则、旅行期间跨国登录规则、已有翻译供应商账号如何合并。不能把社区网站条款扩展成所有客户任务平台的规则。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<h3>2.3 身份验证</h3>
+<p>RWS 的供应商验证隐私通知明确写出：</p>
+<ul>
+<li>可能收集身份证件、自拍、短视频及用于人脸识别的生物识别数据；</li>
+<li>经明确同意后，使用 <strong>CheckIn.com</strong> 进行身份验证；</li>
+<li>不同意人脸识别时，可改为与 RWS 员工视频面谈，展示本人面部及证件作目视核对；通知称该替代流程不收集、处理证件；</li>
+<li>验证完成后，相关数据在 <strong>30 个自然日内永久删除</strong>，保留 Verified／Not Verified 状态用于合规及审计。</li>
+</ul>
+<p><strong>通知最后更新：2026-01-19。</strong>这证明存在上述验证机制，不能证明每个日本项目均执行完全相同的流程。(<a href="https://www.rws.com/legal/privacy/privacy-notice-vendor-verifications-trainai/">rws.com</a>)</p>
+<h3>2.4 工作类型的官方实例</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>官方实例</th>
+<th>信息日期与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据采集／生成</td>
+<td>文本、音频、图片、视频；语音录制、对话生成</td>
+<td><strong>2026-12-01 查阅</strong>。(<a href="https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>标注／分类</td>
+<td>音视频及图像中的对象标记、计数、标签；成对比较</td>
+<td>Japanese AI Data Specialist，<strong>2026-12-01 查阅</strong>。(<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>搜索相关性评估</td>
+<td>对文本、音频、图片、视频搜索结果提供反馈</td>
+<td>日本搜索评估岗位，<strong>2026-12-01 查阅</strong>。(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>LLM／AI 输出评估</td>
+<td>对 AI 回复评分、排序、A/B 比较，指出幻觉或安全问题</td>
+<td>简体中文 Data Specialist，<strong>2026-12-01 查阅</strong>。(<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>复杂模型评估</td>
+<td>两个实验模型的多轮对话比较，评估个性化表现并解释理由</td>
+<td>官方客户案例，<strong>2026-12-01 查阅</strong>，未公布发布日期。(<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些证明服务和岗位存在，<strong>不证明你注册后能获得其中任何一种任务</strong>。</p>
+<h3>2.5 是开放抢单，还是筛选后匹配？</h3>
+<p><strong>官方描述的主机制是筛选后匹配、邮件邀请，不是注册即可自由抢所有任务的公开市场。</strong> FAQ 明确说明测评结果决定可获邀的项目／任务，官网说明注册后定期收到合适项目的邮件邀请。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p>至于进入具体客户平台后，任务是否先到先得、按队列开放或由管理员分配，<strong>没有核实到统一规则</strong>。</p>
+<p>—</p>
+<h2>3. 考核与准入</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核实结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测评形式</td>
+<td>官方 FAQ 列有语言知识测试、一般机器学习任务测试及项目专项测试；考察细节注意力、批判性思考和典型标注任务表现</td>
+</tr>
+<tr>
+<td>日本搜索岗位</td>
+<td>必须通过培训模块及客户制作的测试，才能开始工作</td>
+</tr>
+<tr>
+<td>更复杂的实例</td>
+<td>官方模型个性化案例包含自测、书面理由审核、入门考试及训练队列试做</td>
+</tr>
+<tr>
+<td>统一通过分数</td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td>统一考试时长、题数</td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td>重考次数及间隔</td>
+<td><strong>未核实</strong>；没有公开证据支持统一的“隔几天可重考”</td>
+</tr>
+<tr>
+<td>初始考试是否计费</td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td>培训、试做是否计费</td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td>培训通过是否保证有任务</td>
+<td><strong>未核实</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：以上来源均为 2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>关键区别：</strong>“提供培训”不等于“培训付费”；“无经验可加入社区”不等于“无需测评即可做项目”。本次未找到足以确定上述计费及重考规则的官方公开文件。</p>
+<p>—</p>
+<h2>4. 收入机制</h2>
+<h3>4.1 按任务还是按小时？</h3>
+<p><strong>两种公开口径都存在。</strong> 社区 FAQ 表述为按完成任务支付，具体任务报酬事前告知；部分官方招聘页则明确列出小时费率。不能把整个 TrainAI 统一描述为“所有时间都按时薪支付”。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<h3>4.2 官方公开费率实例</h3>
+<p>以下数字只来自官方招聘页，不计算平均收入、月收入或实际到手时薪。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>岗位</th>
+<th style="text-align: right;">官方公开费率</th>
+<th>适用范围与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI Data Specialist — Japanese</strong></td>
+<td style="text-align: right;"><strong>18 USD／小时</strong></td>
+<td>页面地点包含大阪等日本城市；同时注明各国费率不同，人在其他国家费率会不同。是岗位广告费率，不是所有日语任务的统一费率</td>
+</tr>
+<tr>
+<td><strong>Search Engine Evaluator — Japanese（Japan）</strong></td>
+<td style="text-align: right;"><strong>最高 15 USD／小时</strong></td>
+<td>日本在住岗位。“最高”不能写成固定 15 美元</td>
+</tr>
+<tr>
+<td><strong>Data Specialist — Chinese Simplified（Hiring Globally）</strong></td>
+<td style="text-align: right;"><strong>9 USD／小时</strong></td>
+<td>页面标题称全球招募，但地点栏为 Phnom Penh；未确认日本居住者适用此费率</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：三页均为 2026-12-01 查阅，未公布发布日期。</strong>(<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</p>
+<p><strong>尚未核实的小时计费细节：</strong>实际操作时间还是系统核定时间；等待任务、阅读指南、返工、被拒收任务是否计费；是否有每项任务计时上限。必须以具体项目书面条款为准。</p>
+<h3>4.3 发票与付款周期</h3>
+<ul>
+<li><strong>已核实：</strong>Workzone 可用于提交发票。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://www.rws.com/about/careers/freelance/workzone-sign-up-guide/">rws.com</a>)</li>
+<li><strong>未核实：</strong>日本 TrainAI 项目统一采用月结、周结、Net 30 或其他期限；付款期限从任务完成、验收、PO 生成还是发票提交开始计算。</li>
+<li><strong>未核实：</strong>Private Individual 是否统一自动结算，Freelancer 是否统一必须自行开票。</li>
+</ul>
+<p>官方社区用户帖描述过不同身份类别的发票和付款流程，但作者是贡献者，不是可确认的政策发布者，因此本报告<strong>不把其“30 天”等说法作为官方付款周期</strong>。<br />
+<strong>用户帖绝对发布日期未核实；2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/f/train-ai-others/59583/general-faq-answers/189046">community.rws.com</a>)</p>
+<h3>4.4 日本可用收款渠道</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>日本岗位官方证据</th>
+<th>最低付款／提现额及费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PayPal</strong></td>
+<td><strong>已核实：</strong>日本搜索岗位明确列出</td>
+<td>最低金额、手续费承担、币种及换汇规则：<strong>未核实</strong></td>
+</tr>
+<tr>
+<td><strong>银行账户付款</strong></td>
+<td><strong>已核实：</strong>同一日本岗位明确列出 Bank Account</td>
+<td>哪些日本银行可收、付款币种、费用：<strong>未核实</strong></td>
+</tr>
+<tr>
+<td><strong>银行电汇／SWIFT</strong></td>
+<td><strong>未核实</strong>。Bank Account 不足以证明采用国际电汇</td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td><strong>Wise</strong></td>
+<td><strong>未核实</strong></td>
+<td><strong>未核实</strong></td>
+</tr>
+<tr>
+<td><strong>Tipalti</strong></td>
+<td>有贡献者帖子提及，但没有核实到日本项目的正式支付说明</td>
+<td><strong>未核实</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</p>
+<p>这里也要区分：<strong>RWS 的最低付款额、支付处理商的规则，以及从 PayPal 等转入日本银行的提现规则，不是同一件事。</strong></p>
+<p>—</p>
+<h2>5. 日本在住者的可参与性与语言门槛</h2>
+<h3>5.1 日本是否在可参与地区内？</h3>
+<p><strong>已核实存在面向日本在住者的岗位；大阪明确列在申请地点中。</strong> 日本搜索岗位正文要求当前居住在日本。</p>
+<p><strong>但完整、统一的 TrainAI 国家／地区准入名单：未核实。</strong> 全球覆盖国家数量不等于每个国家都能参加每一种项目。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26/apply">jobs.lever.co</a>)</p>
+<h3>5.2 日语岗位的现行官方实例与语言原文</h3>
+<p>这里的“现行实例”指本次查阅时官方页面仍显示岗位及申请入口，<strong>不代表招募团队已确认名额或任务正在供应</strong>。</p>
+<h4>A. AI Data Specialist — Japanese</h4>
+<p>招聘页原文：</p>
+<blockquote>
+<p>“Native-level fluency in Japanese”<br />
+“English proficiency: B2 to C2”</p>
+</blockquote>
+<p>中文翻译：</p>
+<ul>
+<li><strong>日语达到母语级流利程度。</strong></li>
+<li><strong>英语熟练程度：B2 至 C2。</strong></li>
+</ul>
+<p>页面列有居家、自由职业、每周 10 小时以上的兼职安排。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</p>
+<p><strong>对你的判断：</strong>N1 证书不是招聘页明示的替代资格；你是否达到母语级日语，需由招聘方评估。这里不把 N1 换算为其他语言等级。</p>
+<h4>B. Search Engine Evaluator — Japanese（Japan）</h4>
+<p>招聘页语言栏原文：</p>
+<blockquote>
+<p>“English and Japanese proficiency.”</p>
+</blockquote>
+<p>中文翻译：<strong>具备英语及日语熟练能力。</strong></p>
+<p>英语要求原文片段：</p>
+<blockquote>
+<p>“B2 level (upper-intermediate) or higher.”</p>
+</blockquote>
+<p>中文翻译：<strong>B2 水平（中高级）或以上。</strong></p>
+<p>该招聘页自身还写出：</p>
+<blockquote>
+<p>“TOEIC Listening &amp; Reading: 785 to 940 total score.”</p>
+</blockquote>
+<p>中文翻译：<strong>TOEIC 听力与阅读总分：785 至 940。</strong></p>
+<p><strong>信息日期：2026-12-01 查阅。上述对应关系来自招聘页，不是本报告自行换算。</strong>(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</p>
+<p><strong>对你的判断：</strong>如果你提供的 500 分是同一种 TOEIC Listening &amp; Reading 成绩，它低于页面列出的分数范围。不宜直接判断你符合英语条件；招聘方是否接受实际能力测评、其他证明或例外，<strong>未核实</strong>。</p>
+<h3>5.3 中文岗位能否从日本远程参与？</h3>
+<p><strong>找到全球招募标题的中文官方岗位，但没有独立核实日本居住者可获准参与。</strong></p>
+<p>官方页面 <strong>Data Specialist — Chinese Simplified（Hiring Globally）</strong>：</p>
+<ul>
+<li>标题写全球招募；</li>
+<li>地点栏写 Phnom Penh；</li>
+<li>工作包括评估、评分及改进 AI 输出；</li>
+<li>语言原文为：</li>
+</ul>
+<blockquote>
+<p>“Native-level fluency in Chinese Simplified”<br />
+“Proficient English reading and writing skills”</p>
+</blockquote>
+<p>中文翻译：</p>
+<ul>
+<li><strong>简体中文达到母语级流利程度。</strong></li>
+<li><strong>具备熟练的英语阅读和写作能力。</strong></li>
+</ul>
+<p><strong>信息日期：2026-12-01 查阅；发布日期未公布。</strong>(<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</p>
+<p>因此结论是：</p>
+<ul>
+<li><strong>中文岗位存在：已核实。</strong></li>
+<li><strong>明确允许日本在住者参加的中文远程岗位实例：未核实。</strong></li>
+<li><strong>日本申请人是否适用页面 9 美元费率：未核实。</strong></li>
+<li>不能把“Hiring Globally”直接理解为不受任何居住地、支付或项目限制。</li>
+</ul>
+<p>你的中文母语背景在语言方向上更贴合该岗位，但英语读写要求仍存在。</p>
+<p>—</p>
+<h2>6. 口碑与风险</h2>
+<h3>6.1 第三方评价——与官方政策分开</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>可确认内容</th>
+<th>核实程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trustpilot：www.rws.com 页面</strong></td>
+<td>本次返回页面显示 <strong>56 条评论</strong>；属于 RWS 整体公司页面，不是纯 TrainAI、日本贡献者样本</td>
+<td>未逐条取得完整正文；不报告可靠的 TrainAI 综合评分。平台自身声明不对评论事实进行核查</td>
+</tr>
+<tr>
+<td><strong>第三方聚合站 aitrainer.work</strong></td>
+<td>自称从 <strong>37 条 Trustpilot 评论</strong>得到 <strong>1.57／5</strong>；同时显示没有已验证的工作者评论</td>
+<td>该评分的取样、去重、时间范围及纯 TrainAI 归属均<strong>未独立核实</strong>，不能与上述 56 条视为同一统计口径</td>
+</tr>
+<tr>
+<td><strong>RWS Community 用户帖</strong></td>
+<td>一名贡献者自述付款等待、身份分类不清及任务波动；回复中也有对沟通的不满</td>
+<td>只能确认有人这样陈述，不能确认欠款金额、原因或最终是否解决；不同链接是同一讨论，不重复计样本</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅；社区帖绝对发布日期未核实。</strong>(<a href="https://www.trustpilot.com/review/www.rws.com">trustpilot.com</a>)</p>
+<p><strong>可得出的有限结论：</strong>付款流程、身份分类和支持响应值得申请前重点核查。不能据这些样本计算迟付率、停号率或日本贡献者满意度，也不能断言 RWS 普遍不付款。</p>
+<h3>6.2 账号停用与申诉</h3>
+<p>RWS <strong>社区网站条款</strong>允许公司限制或终止网站访问。但本次没有核实到统一的 TrainAI 工作账号停用标准、通知期、申诉期限、人工复核保障及停用后已完成任务的结算规则。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<p>官方提供的联系路径包括：</p>
+<ul>
+<li>申请问题：<strong>AICommunity@rws.com</strong></li>
+<li>TrainAI vendor 的 Workzone 问题：<strong>TF_resourcing@rws.com</strong></li>
+<li>Freelancer 的 Workzone 问题：联系注册时指定的 talent manager</li>
+</ul>
+<p>这些是支持入口，<strong>不是已核实的正式停号申诉制度</strong>。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<h3>6.3 保密义务、成果及数据授权</h3>
+<p><strong>保密义务：已核实存在。</strong> 官方 FAQ 说明合作受 T&amp;C 和 NDA 约束，日本搜索岗位也要求签署并遵守项目 NDA。<strong>具体保密期限、违约责任、可否使用外部 AI 工具：未核实。</strong><br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>社区发帖授权与付费成果归属必须分开：</strong></p>
+<ul>
+<li>社区条款对在社区网站分享的内容规定了广泛的全球、永久、免版税、可再许可授权；</li>
+<li>这不是已经核实的所有付费标注成果、录音或客户数据的权利转让条款；</li>
+<li>具体项目的成果归属、客户再利用、录音肖像授权、训练用途及退出后的删除权，<strong>未核实</strong>。</li>
+</ul>
+<p><strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<p>另有官方模型个性化案例要求参与者同意客户 AI 访问真实个人数据。它证明<strong>某些项目可能涉及额外个人数据授权</strong>，不是所有项目都要求提供私人账号或聊天记录。<br />
+<strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</p>
+<h3>6.4 其他操作风险</h3>
+<ul>
+<li><strong>敏感内容：</strong>官方中文岗位提示可能涉及性、政治、暴力或冒犯内容。接受项目前应确认内容类别和退出方式。<br />
+<strong>2026-12-01 查阅。</strong>(<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</li>
+<li><strong>客户平台技术问题：</strong>官方案例记录过超时导致工作丢失、模型变更引起返工等问题。不能据此推断所有项目如此，但应确认丢失与返工如何计费。<br />
+<strong>2026-12-01 查阅。</strong>(<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</li>
+<li><strong>冒名招募：</strong>官方称加入不收费；官网认可 RWS／Moravia 域名，同时实际招聘和验证可涉及 Lever、CheckIn.com 等外部服务。最稳妥的是从官网入口核对跳转，而不是仅凭“外部域名”判假，或仅凭邮件显示名称判真。<br />
+<strong>2026-12-01 查阅；验证通知 2026-01-19 更新。</strong>(<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>7. 定位、三档判断与申请建议</h2>
+<h3>7.1 与五个平台的本质区别</h3>
+<p><strong>不能制造不存在的区别。</strong> TrainAI 与 TELUS Digital AI Community、DataForce、Welo Data 在业务上明显重叠；差异主要在运营主体、客户项目、资格筛选和合同，不是一个“正规的公司”、其他都是“随便抢单”。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>官方定位／工作核心</th>
+<th>与 TrainAI 的主要区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>测试网站和 App，按测试周期邀请测试者</td>
+<td>核心是软件 QA／产品测试，而 TrainAI 核心是 AI 训练数据和评估；TesterWork 也使用匹配邀请，并非全开放抢单</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital AI Community</strong></td>
+<td>语言、标注、搜索／广告评估及其他 AI 数据岗位</td>
+<td>与 TrainAI 属于高度相近的项目型人才社区，不能概括为本质不同</td>
+</tr>
+<tr>
+<td><strong>DataForce by TransPerfect</strong></td>
+<td>数据采集项目及短、长期岗位</td>
+<td>同样属于 AI 数据服务与项目招募；包含现场采集，不能一概视为纯居家平台</td>
+</tr>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>以自由职业专家的人类输入及训练数据改善 AI 模型</td>
+<td>官方定位更突出专家贡献和模型能力改进；与 TrainAI 的 LLM 评估任务仍有重叠</td>
+</tr>
+<tr>
+<td><strong>Welo Data</strong></td>
+<td>Welocalize 推出的 AI 训练数据品牌</td>
+<td>在“语言服务集团旗下 AI 数据品牌”这一点上，与 TrainAI 尤其接近</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅。Welo Data 品牌发布公告为 2024 年 5 月。以上比较是基于官方定位的归纳，不是收入或稳定性排名。</strong>(<a href="https://testerwork.com/">testerwork.com</a>)</p>
+<h3>7.2 三档判断</h3>
+<p>以下是本报告的决策建议，不是公司的录取承诺。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推荐</strong></td>
+<td>已取得适合日本居住地和真实语言能力的具体项目；合同主体、计费、验收、付款及数据授权均已书面明确；能接受任务不连续，只作为补充收入</td>
+</tr>
+<tr>
+<td><strong>有条件推荐</strong></td>
+<td>想免费注册、探索机会；愿意先确认语言及居住地资格，并给测评投入设上限；没有依赖该收入支付固定生活费用</td>
+</tr>
+<tr>
+<td><strong>不推荐</strong></td>
+<td>急需稳定、立即到账的收入；不能接受资格测评及任务等待；不愿接受项目要求的身份验证／保密义务；或准备隐瞒居住地、夸大语言能力</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.3 针对你的具体结论</h3>
+<p><strong>建议顺序：先询问资格，再决定是否投入测评。</strong></p>
+<ol>
+<li><strong>日语 AI Data Specialist：当前不宜作为首选。</strong><br />
+   先询问是否接受非日语母语、N1 持有者，以及如何判断母语级能力；英语 B2–C2 条件也需要确认。(<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</li>
+<li><strong>日本搜索评估：先确认英语准入，不建议直接花大量时间备考。</strong><br />
+   页面已写英语要求和自身 TOEIC 对应范围；目前的 500 分不能作为满足该条件的证据。(<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</li>
+<li><strong>中文方向：更值得先发邮件询问。</strong><br />
+   已找到全球招募标题的中文岗位，但应先取得“允许日本在住者参加”的书面确认，再讨论费率和测评。(<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</li>
+</ol>
+<p>以上岗位来源信息日期均为 <strong>2026-12-01 查阅</strong>。</p>
+<h3>7.4 适合的人与新手最容易踩的三个坑</h3>
+<p><strong>适合的人：</strong>细致、能遵循复杂指南、愿意接受质量反馈、具备对应语言及文化知识，并能把项目工作当作不保证连续供应的补充机会。</p>
+<p><strong>三个最常见的判断陷阱：</strong></p>
+<ol>
+<li><strong>把“注册成功”理解成“获得兼职”。</strong><br />
+   实际还要经过项目匹配、测评及任务供应。</li>
+<li><strong>把广告时薪理解成所有投入时间都有报酬。</strong><br />
+   考试、培训、阅读指南、返工和等待时间的计费尚未核实。</li>
+<li><strong>没有分清合作身份、合同主体和收款流程就开工。</strong><br />
+   不应按美国招聘页中的税务示例自行推定日本分类，也不应根据他人流程填写自己的账户。</li>
+</ol>
+<h3>7.5 申请前应向官方确认的问题清单</h3>
+<p>建议一次性发送，要求对方按具体项目回答：</p>
+<p><strong>资格与地区</strong>
+- 我居住在日本大阪，中文母语、日语 N1、TOEIC 500，可申请哪些现有项目？
+- 日语岗位是否必须母语者，还是接受经测评达到母语级的非母语者？
+- 中文全球招募岗位是否接受日本居住者？
+- 国籍、在日居住时长、旅行及跨国登录有何限制？</p>
+<p><strong>身份与合同</strong>
+- 我应选择 Private Individual 还是 Freelancer？日本适用的判断标准是什么？
+- 已有 RWS／Moravia／Workzone 账号应如何处理？
+- 签约、发票接收及付款主体的公司全名分别是什么？</p>
+<p><strong>测评与计费</strong>
+- 考试形式、时长、通过标准是什么？
+- 失败能否重考？次数和间隔是多少？
+- 培训、考试、试做、返工是否计费？
+- 小时费率按实际时间还是核定时间计算？拒收任务如何处理？</p>
+<p><strong>付款</strong>
+- 我的日本项目实际费率、币种和结算周期是什么？
+- 付款期限从哪一个事件开始计算？
+- 是否需要自行开票？何时生成 PO、何时可开票？
+- 日本可选择哪些银行及 PayPal 方式？
+- 是否接受 Wise 账户资料？是本地转账还是 SWIFT？
+- 最低付款额、手续费、换汇费由谁承担？
+- 项目终止或账号停用后，未结算报酬如何支付？</p>
+<p><strong>规则与数据</strong>
+- VPN、同一家庭多账号、外部 AI 工具有什么限制？
+- 停用理由、申诉入口、期限和人工复核程序是什么？
+- NDA、成果归属、录音／肖像／个人数据授权能否提前查看？
+- 敏感内容可否拒绝或退出？退出是否影响其他项目？</p>
+<p><strong>最后判断：</strong>RWS TrainAI 的公司及项目存在性已得到官方证据支持；但对你而言，“存在大阪岗位”与“当前能顺利获准并获得有偿任务”之间仍有明显距离。最合理的下一步是免费询问具体资格与日本结算条件，而不是据广告时薪预设收入。<strong>重考规则、培训计费、最低付款额、日本统一合同主体及中文项目的日本准入，本次仍未核实。</strong></p>
+</div>
+<footer>
+<p>※本报告为撰写人（ChatGPT）的观点，不保证内容准确。</p>
+<p><a href="../reports.html">&larr; 返回报告链接集</a></p>
+</footer>
+</main>
+</body>
+</html>
