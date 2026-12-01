@@ -67,6 +67,12 @@
   <h1 id="pageTitle">レポートリンク集</h1>
   <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
 
+  <a class="card" id="card9" href="reports/chatgpt-outlier-report-2026-12-01.html">
+    <div class="ttl" id="r9ttl">Outlier 深度調査レポート</div>
+    <div class="meta" id="r9meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
+    <div class="desc" id="r9desc">Scale AI が運営するAIトレーニングプラットフォーム Outlier を深度調査。結論は「条件付きで推奨」。日本は公式の参加可能国リストに含まれ、日本語・繁体字中国語の岗位ページは Japan を申請可能地点に挙げる。報酬は時間制またはタスク制で、レートはプロジェクト開始前に表示され、支払いは毎週処理（PayPal／AirTM 等）、統一の最低支払額は未確認。統一的な考核基準と再受験ルールは非公開で、規約上は違反調査中の支払い保留や一部プロジェクトでの画面モニタリングがあり得る。一人一アカウント、VPN による地域制限の回避は不可。</div>
+  </a>
+
   <a class="card" id="card8" href="reports/chatgpt-dataforce-report-2026-12-01.html">
     <div class="ttl" id="r8ttl">DataForce 深度調査レポート</div>
     <div class="meta" id="r8meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
@@ -124,6 +130,10 @@ var I18N = {
     docTitle: "レポートリンク集",
     pageTitle: "レポートリンク集",
     sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+        r9href: "reports/chatgpt-outlier-report-2026-12-01.html",
+    r9ttl: "Outlier 深度調査レポート",
+    r9meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
+    r9desc: "Scale AI が運営するAIトレーニングプラットフォーム Outlier を深度調査。結論は「条件付きで推奨」。日本は公式の参加可能国リストに含まれ、日本語・繁体字中国語の岗位ページは Japan を申請可能地点に挙げる。報酬は時間制またはタスク制で、レートはプロジェクト開始前に表示され、支払いは毎週処理（PayPal／AirTM 等）、統一の最低支払額は未確認。統一的な考核基準と再受験ルールは非公開で、規約上は違反調査中の支払い保留や一部プロジェクトでの画面モニタリングがあり得る。一人一アカウント、VPN による地域制限の回避は不可。",
         r8href: "reports/chatgpt-dataforce-report-2026-12-01.html",
     r8ttl: "DataForce 深度調査レポート",
     r8meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
@@ -162,6 +172,10 @@ var I18N = {
     docTitle: "报告链接集",
     pageTitle: "报告链接集",
     sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+        r9href: "reports/chatgpt-outlier-report-2026-12-01.zh.html",
+    r9ttl: "Outlier 深度调查报告",
+    r9meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
+    r9desc: "对 Scale AI 运营的 AI 训练平台 Outlier 的深度调查。结论「有条件推荐」：日本在官方允许参与国家列表内，日语写作与繁体中文写作岗位页均把 Japan 列为可申请地点；报酬按小时或按任务计酬、费率在项目开始前显示、每周处理（PayPal／AirTM 等），平台未公开统一最低支付额；考核统一标准与重考规则未公开，条款允许在违规调查期间暂停付款，部分项目设有屏幕监控；一人一账号，不得用 VPN 绕过地区限制。",
         r8href: "reports/chatgpt-dataforce-report-2026-12-01.zh.html",
     r8ttl: "DataForce 深度调查报告",
     r8meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
@@ -200,6 +214,10 @@ var I18N = {
     docTitle: "Report Index",
     pageTitle: "Report Index",
     sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+        r9href: "reports/chatgpt-outlier-report-2026-12-01.en.html",
+    r9ttl: "Outlier In-Depth Research Report",
+    r9meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
+    r9desc: "An in-depth investigation of Outlier, the AI training platform operated by Scale AI. Verdict: conditionally recommended. Japan is on the official list of eligible countries, and the Japanese and Traditional Chinese writing postings list Japan as an application location. Pay is hourly or per task, with rates shown before a project starts and payments processed weekly (PayPal, AirTM, etc.); no unified minimum payout has been verified. Unified assessment standards and retake rules are not published; the terms allow payment to be paused during violation investigations, and some projects use screen monitoring. One account per person, and VPNs may not be used to bypass regional restrictions.",
         r8href: "reports/chatgpt-dataforce-report-2026-12-01.en.html",
     r8ttl: "DataForce In-Depth Research Report",
     r8meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
@@ -241,7 +259,7 @@ function setLang(lang) {
   document.title = t.docTitle;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  [["r8", "card8"], ["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
+  [["r9", "card9"], ["r8", "card8"], ["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
     var k = pair[0];
     var card = document.getElementById(pair[1]);
     card.href = t[k + "href"];
