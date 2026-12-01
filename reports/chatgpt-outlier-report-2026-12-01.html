@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier 深度調査レポート</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>Outlier 深度調査レポート</h1>
+  <div class="subtitle">評価対象：日本・大阪在住で、海外リモートクラウドソーシングによるAIトレーニングの副業を検討する個人</div>
+  <div class="meta">日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：<a href="chatgpt-outlier-report-2026-12-01.zh.html">中文</a> ｜ <strong>日本語</strong> ｜ <a href="chatgpt-outlier-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>調査基準日：2026年12月1日。</strong></p>
+<p><strong>結論を先に：条件付きで推奨。</strong> 日本在住者は Outlier が公開している参加可能な地域に含まれ、公式にも Japan を応募可能地点として挙げる日本語および繁体字中国語のポストがある。ただし、これは<strong>タスク供給が不確実なフリーランスのチャネルであり、安定した副業の職ではない</strong>と捉えるべきである。プラットフォームへの参加可否、プロジェクトへの参加可否、実際にタスクがあること、最終的に收款できることは、それぞれ別の関門である。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h2>読み方についての注意</h2>
+<ul>
+<li><strong>日付の口径：</strong>以下、別途公開日を記していないウェブページは、一律に <strong>2026-12-01 に閲覧または検索した公開内容</strong>を基準とする。ページに公開時期の記載がないことは、内容がちょうど更新されたことを意味しない。</li>
+<li><strong>証拠の区別：</strong>会社の規約、公式サイト、公式求人ページはルールの確認に用いる。権威ある報道には報道日を明記する。ユーザー評価は口コミの手がかりとしてのみ扱う。</li>
+<li><strong>募集の状態：</strong>古い求人ページが検索できても、現在も応募受付中とは限らない。検索インデックスのみで再表示して確認できないページは、「過去の公開求人記録／現在募集中かは未確認」と明記する。</li>
+<li><strong>立場の開示：</strong>本アシスタントの所属プロダクトは Outlier と関係がある。以下の結論は公開証拠に基づくもので、プラットフォームの宣伝や関係性を信頼性の裏づけとはみなさない。</li>
+<li>文中の出典リンクはすべてクリックして開ける。必要な公式入口へのリンクも併せて示す。</li>
+</ul>
+<p>—</p>
+<h1>1. 会社と運営主体</h1>
+<h2>1.1 Outlier と Scale AI の関係、契約主体</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>確認結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outlier の性質</td>
+<td>公式サイトは、これを <strong>Scale AI が運営するプラットフォーム</strong>と明記している。名称だけでは独立法人とは認定できない。</td>
+</tr>
+<tr>
+<td>現在の公開契約主体</td>
+<td>《Terms of Use》の冒頭には <strong>Scale AI, Inc.（デラウェア州法人）およびその関係主体（Outlier AI の名で事業を行う Smart Ecosystem Inc. を含む）</strong> が掲げられ、共同で Company と定義されている。</td>
+</tr>
+<tr>
+<td>過去の主体</td>
+<td>2023 年の旧規約では契約相手方は <strong>Smart Ecosystem, Inc.（デラウェア州法人）</strong> とされていた。旧バージョンの主体を現在の唯一の契約相手方とみなし続けるべきではない。</td>
+</tr>
+<tr>
+<td>会社登記レベルでの独立確認</td>
+<td>今回、両社の登記証明、登記番号、関係持分の完全な登記資料は取得できていない：<strong>未確認</strong>。現在の主体に関する結論は、主に公式の法律文書に基づく。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>情報の日付：</strong>現行規約の表示上の発効日は <strong>2026-05-11</strong>、旧規約の日付は <strong>2023-05-15</strong>。現行規約ページの末尾には別途 “Last revised on: March 13, 2026” とあり、冒頭の日付と併記されている。本レポートは冒頭の発効日でバージョンを識別し、両者の差異については解釈を加えない。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>あなたにとっての意味：</strong>登録時には、実際に承諾した規約のバージョンを保存すること。アカウント側でプロジェクト契約や独立請負契約が別途提示される場合は、その契約相手方を確認し、「Outlier」というブランド名だけを見て判断しないこと。</p>
+<h2>1.2 Scale AI の設立、本社、規模</h2>
+<ul>
+<li><strong>設立年：2016 年。本社：米国サンフランシスコ。</strong>この 2 点は Scale の会社発表で確認できる。</li>
+<li>事業には AI 学習データサービスと、企業・公共部門向けの AI アプリケーションの構築・導入・運用支援サービスが含まれる。</li>
+<li><strong>2024 年の売上は約 8.70 億ドル</strong>：Reuters が <strong>2025-06-13</strong> に情報源を引いて報じた<strong>メディア報道の数字であり、今回取得した監査済み財務諸表ではない</strong>。</li>
+<li>現在の従業員総数、2026 年の売上、Outlier のアクティブな受注者数：<strong>未確認</strong>。登録者数やマーケティング表示の数字を、実際の仕事の供給量の代わりにはしない。(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ul>
+<h2>1.3 2025 年の Meta による出資と創業者の異動</h2>
+<p><strong>公開確認済みの事実：</strong></p>
+<ol>
+<li>Scale は <strong>2025-06-12</strong>、Meta の投資を発表。取引における Scale の評価額は<strong>290 億ドル超</strong>で、発表では Meta は少数持分を保有し、Scale は独立を維持するとされた。</li>
+<li>CNBC は <strong>2025-06-13</strong> に続報：投資額は <strong>143 億ドル</strong>、持分は <strong>49%</strong>、Scale の広報担当によれば Meta に<strong>議決権はない</strong>。</li>
+<li>創業者で当時の CEO <strong>Alexandr Wang は Meta に移籍</strong>し、Scale の取締役は継続。Scale は <strong>Jason Droege を暫定 CEO</strong> に任命したと発表した。ここに記すのは当時の出来事であり、「暫定 CEO」を現任の役職として再確認したものではない。(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ol>
+<p><strong>Outlier への公開されている影響：</strong></p>
+<ul>
+<li>Reuters は <strong>2025-06-13</strong>、Google など顧客が Scale との取引を減らす、または移す意向だと報じた。これは情報源ベースの報道であり、Outlier のプロジェクト供給の統計ではない。(<a href="https://www.streetinsider.com/Reuters/Exclusive-Google%2C+Scale+AIs+largest+customer%2C+plans+split+after+Meta+deal%2C+sources+say/24937042.html">streetinsider.com</a>)</li>
+<li>UPI は <strong>2025-07-16</strong>、Scale が<strong>従業員 200 名を削減</strong>し、<strong>請負人員 500 名の起用を終了</strong>したと報じた。報道が挙げる理由には、GenAI 事業の拡大が速すぎたことや市場需要の変化が含まれる。<strong>報道は、これらの請負人員の全員を Outlier の貢献者と明確に特定してはいない。</strong>(<a href="https://www.upi.com/Top_News/US/2025/07/16/Scale-AI-lays-off-14-staffs-after-Meta-took-stake/4661752702358">upi.com</a>)</li>
+<li>Meta の取引が大阪の貢献者のタスク量、日本語プロジェクトのレート、支払制度に具体的にどのような変化をもたらしたか：<strong>未確認</strong>。親会社の顧客動向から、あなたの副業機会を直接推算することはできない。</li>
+</ul>
+<p>—</p>
+<h1>2. 仕事の仕組み</h1>
+<h2>2.1 登録入口と流れ</h2>
+<p>公式入口：</p>
+<ul>
+<li><a href="https://outlier.ai/">Outlier 公式サイト</a></li>
+<li><a href="https://app.outlier.ai/opportunities">公式の機会一覧</a></li>
+<li><a href="https://app.outlier.ai/en/expert/opportunities/4420582005">日本語ライティング求人の例</a></li>
+</ul>
+<p>公開されている流れは：<strong>プロフィール作成 → 本人確認 → スキル検証 → プロジェクト作業</strong>。一般のプラットフォーム onboarding の後、プロジェクト専用の onboarding が必要な場合もある。公式サイトは、居住国の有効な身分証と携帯電話、履歴書、学歴と職歴を示す LinkedIn プロフィールの準備を求めている。<strong>あなたの具体的な日本の証明書の組み合わせが受理されるかどうかは、実際の検証画面またはサポートへの確認によるべきで、「日本が参加可能」から推定してはならない。</strong>(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>アカウントのルール：</strong>現行規約は、1 人につきアカウントは 1 つだけ、收款口座は本人名義であることを求めている。アカウントが停止または終了された後、明示的な許可なく別のアカウントを作ってはならない。規約は Outlier、Remotasks、HFC などの貢献者サービスを併せて対象としており、ブランドが違えば自由に重複登録できる独立した体系と理解してはならない。
+<strong>情報の日付：2026-05-11 発効の規約。</strong>(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+<h2>2.2 仕事の種類と公式の実例</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>種類</th>
+<th>公式の紹介／求人の実例</th>
+<th>状態と制限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>プロンプト、模範解答の作成</td>
+<td>公式紹介：難しい問題を設計し、正しい答えを書くことでモデルをテストし改善する</td>
+<td>現在の公式紹介であり、どの分野にもタスクがあることを意味しない。(<a href="https://outlier.ai/">outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>回答の評価、順位づけ、改善</td>
+<td>Coding コミュニティ入口で review、rate、improve AI responses と紹介</td>
+<td>応募とマッチングの入口であり、すぐにプロジェクトが得られる保証はない。(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>プログラミング</td>
+<td>公式のソフトウェアエンジニアリング求人：コンピュータサイエンスの問題作成、AI 生成コードの評価と順位づけ。例：Java、Python、JavaScript／TypeScript、C++ など</td>
+<td>当該求人の内容は検索可能。中には特定の英語要件もあるため、求人ごとに確認すること。(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>公式の日本向け数学求人：数学テキストの検証、数学の問題の作成と回答、モデル回答の評価</td>
+<td><strong>過去の公開求人記録。現在募集中かは未確認。</strong>(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>STEM／生物学</td>
+<td>公式 Biology 求人：専門テキストの検証、生物学の問題作成、回答の評価</td>
+<td><strong>過去の公開求人記録。現在募集中かは未確認。</strong>ページには明らかなテンプレート文言の不整合もある。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372905005?gh_src=fd1800855us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>ライティング、日本語</td>
+<td>日本語ライティングのページ：回答の順位づけ、テーマに沿った短編の執筆、事実確認</td>
+<td>ページは Japan を応募可能地点として掲載。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>中国語</td>
+<td>台湾繁体字中国語ライティングのページ：順位づけ、短編の執筆、事実確認</td>
+<td>ページは Japan を掲載。繁体字中国語プロジェクトの要件を満たす必要がある。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>その他の言語／音声</td>
+<td>現在の言語リストにはフランス語、デンマーク語、中国語、広東語の音声などの機会がある</td>
+<td>求人ごとに地点が異なる。例えば中国語音声の入口は Singapore とされており、日本に自動的には適用できない。(<a href="https://app.outlier.ai/en/expert/opportunities?location=All&amp;type=language">app.outlier.ai</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2.3 マッチングとプロジェクト制の特徴</h2>
+<p>公開資料によれば、プラットフォームは個人の経歴とスキル審査に基づいてマッチングを行い、適切なプロジェクトが出たときに貢献者へ連絡する。プロジェクトの期間は顧客の需要によって変わる。<strong>固定した配分量、待ち時間の上限、継続的な仕事の保証は公開されていない。</strong>(<a href="https://outlier.ai/about-us">outlier.ai</a>)</p>
+<p>プロジェクトの終了、プロジェクトからの除外、アカウント停止は区別して理解すべきである：</p>
+<ul>
+<li><strong>プロジェクト終了：</strong>公式サイトは後続プロジェクトに参加できる機会があり得るとするが、自動的な継続を意味しない。</li>
+<li><strong>違反によるタスクからの除外：</strong>コミュニティ規則は、タスクの除外、アカウントの無効化、その他の制限を明示的に認めている。</li>
+<li>プロジェクトごとの品質スコアに対応する除外の基準、空白期間後の再マッチングまでの期間：<strong>未公開／未確認</strong>。(<a href="https://outlier.ai/about-us">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h1>3. 審査と参加条件</h1>
+<h2>3.1 公開されているテスト規則と、公開されていないもの</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>確認の程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>履歴書の審査</td>
+<td>公式説明では、分野ごとの最低要件に基づいて審査するとされる。</td>
+</tr>
+<tr>
+<td>スキル審査</td>
+<td>公式に skill screenings の存在が確認できる。</td>
+</tr>
+<tr>
+<td>プロジェクト資格テスト</td>
+<td>公式説明では、プロジェクトのルールを読み、assessment tasks を完了する必要があるとされる。</td>
+</tr>
+<tr>
+<td>プログラミング／数学／言語の統一された出題形式、問題数、制限時間</td>
+<td><strong>未公開</strong>。個人の受験体験をプラットフォーム全体の流れとみなしてはならない。</td>
+</tr>
+<tr>
+<td>統一の合格点、合格率</td>
+<td><strong>未公開</strong>。</td>
+</tr>
+<tr>
+<td>再受験の回数、クーリング期間、再応募の方針</td>
+<td>今回の公開公式資料では<strong>未確認</strong>。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>情報の日付：2026-12-01 閲覧。FAQ に更新日の記載なし。</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>学位もプラットフォーム統一の門戸ではない。公式サイトは通常、学部レベルの専門能力を強調するが、FAQ は、学位不要のプロジェクトもあれば、学士・修士・博士を求めるプロジェクトもあると明記している。個別の求人の資格条件に従うべきである。(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h2>3.2 「母語レベル」の文言：日本語と中国語</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公式ページ</th>
+<th>実際の文言</th>
+<th>正しい理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日本語ライティング</td>
+<td>「日本語が堪能な実力のあるライター」</td>
+<td>日本語の熟達とライティング能力を強調している。<strong>このページは「日本語母語者でなければならない」とは直接書いていない</strong>。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>日本語 Android AI 評価</td>
+<td>“Native-level or highly fluent Japanese”</td>
+<td>母語レベル、または高度に流暢な日本語を受け入れるもので、日本国籍だけを受け入れると書き換えてはならない。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>台湾繁体字中国語ライティング</td>
+<td>「具備繁體中文流利程度的優秀作家」</td>
+<td>繁体字中国語の流暢さとライティングを強調するもので、普通話ができればよいという意味ではない。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>簡体字中国語ライティングの統一された母語要件</td>
+<td>今回、十分に確認できる現行の公式本文は取得できていない</td>
+<td><strong>未確認</strong>。第三者の転載で公式基準を補ってはならない。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>追加の注意：</strong>日本語 Android のページは、冒頭の要約に誤って “fluent French speakers” と書きながら、本文では日本語を求めている。公開ページ内部の不整合である。応募前に明確化を求めるべきで、自分に有利な解釈を勝手に選んではならない。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h1>4. 収入の仕組み</h1>
+<h2>4.1 支払いの方式</h2>
+<ul>
+<li>公式に、<strong>時間制またはタスク制</strong>で支払われ、レートはプロジェクト開始前に表示されることが確認できる。</li>
+<li>レートは専門能力、プロジェクトの複雑さ、地点などに影響される。求人ページには、スキル評価、プロジェクトの需要、学歴も挙げられている。</li>
+<li>公開求人では「米ドル／時間」という表現が一般的だが、プラットフォームは時間制とタスク制の業務比率を公表していないため、<strong>どちらが量の主体かは未公開</strong>。</li>
+<li>一般の onboarding、ルールの学習、すべての審査時間に全面的に支払われるかどうか：<strong>未確認</strong>。広告の時間レートを、投じた全時間に掛けて計算してはならない。(<a href="https://outlier.ai/faq">outlier.ai</a>)</li>
+</ul>
+<h2>4.2 公式に公開されたレートの実例——プラットフォームの普遍的な水準ではない</h2>
+<p>下表の米ドルはいずれも <strong>USD</strong>。ページに公開時期の記載はなく、過去のインデックスを除き、調査日に見た内容として記録する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分野／ページ</th>
+<th>公開金額と口径</th>
+<th>日付と適用範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日本語ライティング</td>
+<td>ページによれば中核プロジェクトは<strong>平均約 $31／時間</strong></td>
+<td>2026-12-01 閲覧。当該求人ページの表明であり、あなたが得られる提示額ではない。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>台湾繁体字中国語ライティング</td>
+<td>ページによれば中核プロジェクトは<strong>平均 $22.5／時間</strong></td>
+<td>2026-12-01 検索。地点には Japan を含む。中国語プロジェクト全体の統一価格ではない。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>プログラミング専門家求人</td>
+<td>中核プロジェクト <strong>$25–50／時間</strong></td>
+<td>2026-12-01 検索。当該求人の公開範囲のみ。(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>日本の数学専門家</td>
+<td>ページによれば日本の中核プロジェクトは<strong>平均 $31／時間</strong></td>
+<td>過去の公式求人インデックス。公開日と現在の受付状態は<strong>未確認</strong>。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>数学専門家（米国、カナダ、英国などの地点を掲載）</td>
+<td>中核プロジェクト <strong>$30–50／時間</strong></td>
+<td>過去の公式求人インデックス。日本の提示額の推定には使わない。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372708005?li_fat_id=99eefa19-41b3-4a50-babd-0830a4080c7b">job-boards.greenhouse.io</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>これらの求人ページは同時に、プロジェクト初期の onboarding など<strong>中核でない作業には低めのレートが適用される場合がある</strong>こと、具体的な条件はプロジェクトの支払条件によると注意している。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>特に警戒すべき矛盾：</strong>日本語 Android のページは、冒頭に「最高 $31／時間」と表示しながら、本文の Payment では中核作業は「最高 $8／時間」と書いている。公開ページだけでは両者を整合させられないため、この求人の確定した適用レートは <strong>未確認</strong> とすべきで、$31 で予算を組んではならない。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<h2>4.3 支払い、出金、ボーナス</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>公開されている仕組み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>支払いチャネル</td>
+<td>FAQ には <strong>PayPal、AirTM、ACH bank transfer</strong> が挙げられている。日本語／繁体字中国語の求人は PayPal と AirTM を掲載。</td>
+</tr>
+<tr>
+<td>プラットフォームの支払いサイクル</td>
+<td><strong>毎週火曜日に処理</strong>。前週の火曜日から月曜日まで、UTC 締めの作業が対象。</td>
+</tr>
+<tr>
+<td>銀行への着金時期</td>
+<td>プラットフォームの処理日とは一致しない。收款サービスや審査に左右される。</td>
+</tr>
+<tr>
+<td>Outlier の最低支払額／出金額</td>
+<td><strong>未公開／未確認</strong>。</td>
+</tr>
+<tr>
+<td>ボーナス</td>
+<td>一部のプロジェクトには incentives がある。すべてのプロジェクトにある保証はない。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>情報の日付：2026-12-01 閲覧。</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>日本語 Android のページは <strong>Missions</strong> を、surge pricing のような追加インセンティブとして説明し、過去 6 か月の統計を表示している。しかし、あなたが固定した上乗せを得られる統一のタスク条件を示すには不十分である。<strong>本レポートは、この種の過去統計を個人の収入予測には組み込まない。</strong>(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h1>5. 日本在住者の参加可能性</h1>
+<h2>5.1 日本は許容範囲に入るか？</h2>
+<p><strong>はい。プラットフォームレベルでの地域資格は確認できた。</strong></p>
+<p>《Flexible Working Guidelines》の発効日は <strong>2026-07-15</strong> で、就労可能な国のリストに <strong>Japan</strong> が明示的に含まれている。同時に、顧客が国・地域・州の制限を別途設ける場合があること、登録時に地点が検証され Primary Location として設定される場合があること、制限国の所在地を VPN で偽ってはならないことも記されている。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<p>したがって：</p>
+<blockquote>
+<p>日本が参加可能 ≠ すべての求人に応募可能 ≠ テストに合格すれば仕事が得られる</p>
+</blockquote>
+<p>日本語ライティングと台湾繁体字中国語ライティングのページは、いずれも Japan を明示している。一方で、日本を挙げていない入口もある。大阪在住者は、言語や国籍、支払口座の所在地ではなく、<strong>実際の居住地</strong>で応募すべきである。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<h2>5.2 日本への收款：確認できる経路</h2>
+<p><strong>証拠が最も明確な経路は：Outlier → 本人の PayPal → 本人の日本の銀行口座。</strong></p>
+<ul>
+<li>Outlier の日本語求人は PayPal に対応している。</li>
+<li>PayPal 日本のヘルプページによれば、日本の銀行口座を登録し本人確認を終えれば、残高を引き出せる。</li>
+<li>PayPal のページには、日本の銀行への最低引出額は <strong>251 円</strong>、標準の振込には <strong>3–6 営業日</strong>かかる場合があるとある。これらは <strong>PayPal のルールであり、Outlier の最低支払額ではない</strong>。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</li>
+<li>PayPal 日本の個人事業者向けアカウントのヘルプページによれば、收款と残高の引き出しには本人確認が関わり、海外取引にはマイナンバーの提出要件も関わる。自分のアカウント種別に適用される手続きを確認すべきである。(<a href="https://pep.paypal.com/jp/digital-wallet/support/ekyc-soleprop">pep.paypal.com</a>)</li>
+</ul>
+<p>AirTM から本人の日本の銀行口座への、具体的な公式対応経路、費用、成功条件は、今回 <strong>未確認</strong>。FAQ に ACH とあっても、日本の銀行へ直接送金できる証拠にはならない。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>実務上の提案：</strong>まず適用される收款の検証を終え、実際の初回支払いが着金してから、投入を続けるかどうかを評価すること。為替換算、支払サービスの費用、無償の準備時間をコストに含め、米ドルの時間単価だけを見ないこと。</p>
+<h2>5.3 在留資格</h2>
+<p>プラットフォームが日本の参加を認めても、日本の入管がその仕事を認めることにはならない。Outlier はビザのスポンサーを行わず、貢献者自身が居住国での就労許可を確認するよう求めている。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>日本の出入国在留管理庁の公開説明：</p>
+<ul>
+<li>現在の在留資格の範囲外の報酬活動を行う場合、事前に<strong>資格外活動許可</strong>が必要な場合がある。</li>
+<li>永住者、定住者などは、同様の就労活動制限の対象ではない。</li>
+<li>留学、家族滞在などでは、許可の一般的な条件として<strong>週 28 時間以内</strong>が含まれる。</li>
+<li><strong>個人事業主としての活動や、就労時間を客観的に確認しにくい活動</strong>は、個別許可の対象例として挙げられている。「ネットで海外のタスクを受けるのだから、28 時間の許可があれば必ず十分」と自分で認定してはならない。(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</li>
+</ul>
+<p><strong>あなたの具体的な資格が Outlier をカバーするか：未確認。</strong>契約書、タスクの説明、時間の計測方法を持参し、大阪を管轄する入管、または資格を持つ専門家に確認することを勧める。</p>
+<h2>5.4 日本の税務</h2>
+<ul>
+<li>国税庁 No.1900、<strong>2026-04-01 の法令口径</strong>：掲げる条件を満たす給与所得者は、給与・退職所得以外の所得の合計が <strong>20 万円</strong>を超えると、所得税の確定申告が必要になる。この条件は、すべての人に適用される一律の非課税枠ではない。(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?cid=main">nta.go.jp</a>)</li>
+<li>大阪市の <strong>2026-11-27</strong> 更新の申告ページによれば、個人の業務委託報酬や副業報酬などは、市民税／府民税の申告が必要な場合がある。<strong>所得税の申告が不要でも、住民税の申告が不要とは限らない</strong>。大阪府内の他の市町村に住む場合は、実際の居住自治体のルールを確認すること。(<a href="https://www.city.osaka.lg.jp/zaisei/page/0000668703.html">city.osaka.lg.jp</a>)</li>
+<li>あなたの所得が事業所得か雑所得か、外貨換算や必要経費をどう扱うか：本レポートは個別の認定を行わない。<strong>未確認</strong>。</li>
+</ul>
+<p>—</p>
+<h1>6. 口コミとリスク</h1>
+<h2>6.1 第三者の口コミ——公式の事実とは分けて扱う</h2>
+<p><strong>Trustpilot：</strong></p>
+<ul>
+<li>調査日の検索では、ページに <strong>5,833 件の評価</strong>が表示されていた。</li>
+<li>今回読み取れた内容では、実際の TrustScore は確実には表示されなかった：<strong>現在のスコアは未確認</strong>。</li>
+<li>Outlier 自身のトップページは “4.1/5” と表示しているが、これは公式サイトの表示であり、独立に確認した現在の Trustpilot スコアとしては扱わない。(<a href="https://www.trustpilot.com/review/outlier.ai">trustpilot.com</a>)</li>
+</ul>
+<p>今回は Trustpilot のレビュー本文を十分に読み取れなかったため、<strong>「主な苦情」の順位や割合を確実に集計することはできない</strong>。以下は、特定できた Reddit のユーザー投稿の手がかりのみを挙げる：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>手がかり</th>
+<th>投稿日／出典</th>
+<th>確認の程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銀行への支払いが届いていない</td>
+<td>2025-04-04、ユーザー投稿 <em>Haven’t received money into my bank account</em></td>
+<td>その苦情のタイトルが存在することのみ確認。着金の状況、責任の所在、その後の解決は<strong>未確認</strong>。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jrbouh/havent_received_money_into_my_bank_account/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Outlier／AirTM の未払い</td>
+<td>2025-04-21、ユーザー投稿 <em>Outlier/AirTM haven’t paid</em></td>
+<td>ユーザーの陳述であり、プラットフォームの普遍的な遅延を証明するものではなく、プラットフォームと支払サービスのどちらの問題かも区別できない。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1k48y1h/outlierairtm_havent_paid_do_i_continue_working/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>プロジェクトからの除外</td>
+<td>2025-01-09、ユーザー投稿 <em>Absurd Project Removal</em></td>
+<td>苦情の手がかりは存在する。除斥の理由と誤りだったかどうかは<strong>未確認</strong>。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1hxohwe/absurd_project_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>除外後にプロジェクト管理者への連絡先が分からない</td>
+<td>2025-04-15、ユーザー投稿 <em>How to find QM after removal?</em></td>
+<td>連絡の困難さの手がかりにすぎず、サポートの応答速度を集計するには不十分。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jzygwc/how_to_find_qm_after_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>アカウント停止、サポートの無応答</td>
+<td>今回、十分に確認できる具体的な元投稿の本文は取得できていない</td>
+<td><strong>未確認</strong>。発生率は作らない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>これらは過去の個別事例で、自己選択バイアスがある。<strong>あなたの停止確率や收款成功率の計算には使えない</strong>。</p>
+<h2>6.2 公式規約とプライバシーのリスク</h2>
+<p><strong>情報の日付：規約とコミュニティ規則は 2026-05-11 発効。画面モニタリング通知は 2026-08-19 発効。</strong></p>
+<ul>
+<li><strong>停止と支払い：</strong>規約は、アカウントの即時の制限または終了を認めている。違反の調査中は支払いを遅延／保留でき、違反が認定されれば累計額の一部または全部を支払わない場合がある。規約には完了したタスクへの最終支払いの規定もあるが、それだけを引いて、係争中の金額が必ず支払われると保証することはできない。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>不服申立て：</strong>規約は dashboard support chatbot を提供している。統一された公開の停止申立て手続き、再審査の期限、復旧の保証は、今回<strong>未確認</strong>。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>成果の権利と秘密保持：</strong>タスク成果の世界的な権利は会社への譲渡が約定されている。タスクの資料、内容、成果は秘密保持条項の対象である。許可なく公開ポートフォリオに使ったり、外部の議論の場へ投稿したりしてはならない。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>画面モニタリング：</strong>指定されたプロジェクト、面接、講座ではモニタリングが有効になる場合がある。通知によれば、画面のスクリーンショットが収集され、特定の状況では録画され、画面共有を止めると計時と有償時間が一時停止する。すべての仕事が最終提出テキストだけを記録すると想定してはならない。(<a href="https://app.outlier.ai/legal/screen-monitoring">app.outlier.ai</a>)</li>
+<li><strong>地点のコンプライアンス：</strong>プロジェクトの地域制限と、VPN による回避の禁止は引き続き適用される。旅行や転居の前にルールを確認すること。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h1>7. 位置づけと結論</h1>
+<h2>7.1 TesterWork、TELUS、DataForce との本質的な違い</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>プラットフォーム</th>
+<th>主な仕事の対象と成果物</th>
+<th>Outlier との違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>モデルの回答、専門的な問題、コード、言語コンテンツ。成果物は評価、順位づけ、模範解答、改善内容</td>
+<td>個人の言語力や専門的判断を使って生成 AI を改善することに重点がある。(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>アプリ／ウェブサイト。成果物は不具合報告やテストケースの実施</td>
+<td>中核はソフトウェア QA。公式の支払方針は、承認された bug と固定のテストケース報酬を区別し、重複した bug は最初に承認された者にのみ支払われる。(<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS AI Community</strong></td>
+<td>検索結果、コンテンツの品質、AI 技術の評価。具体はプロジェクト規範による</td>
+<td>検索評価の職種は、関連性、品質、リサーチ判断により重きを置く。ここから「TELUS は検索評価だけ」と認定はできない。(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/128800">telusinternational.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>DataForce／TransPerfect</strong></td>
+<td>音声、画像、動画、テキストの収集とラベリング。評価や生成 AI 学習も行う</td>
+<td>データサービスの範囲が広く、データ収集も専門評価もあり、Outlier と事業が重なる部分がある。まったく別の土俵ではない。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>比較日：2026-12-01 閲覧。</strong>以上の比較は仕事の性質についてのもので、収入の高さや安定性の順位ではない。</p>
+<h2>7.2 三段階の判断</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>適用される状況</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推奨</strong></td>
+<td>低い依存度の専門実践チャネルとしてのみ使い、就労許可、プロジェクト資格、收款がすべて確認できている場合</td>
+<td>タスクがない時期を受け入れ、固定の生活費には使わないこと。</td>
+</tr>
+<tr>
+<td><strong>条件付きで推奨——本レポートのあなたへの総合判断</strong></td>
+<td>大阪在住で、日本語／中国語／専門分野の副業を試したい場合</td>
+<td>日本の地域資格と関連ポストには根拠がある。ただし実際の提示額、タスク供給、審査、收款はアカウントレベルでの確認がなお必要。</td>
+</tr>
+<tr>
+<td><strong>非推奨</strong></td>
+<td>安定した月収が必要な場合、または在留許可が不明確で、本人確認／画面検証を受け入れられない場合</td>
+<td>マッチングとプロジェクト制は安定収入の期待に応えられず、日本の法的資格もプラットフォームが代わりに確認はしてくれない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上は本レポートの評価意見であり、地域ルール、プロジェクトのマッチングの仕組み、日本の入管ルールに基づいており、プラットフォームの約束ではない。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h2>7.3 どんな人に向いているか？</h2>
+<p>実際のライティング、翻訳、プログラミング、数学、STEM の能力があり、プロジェクトのルールを理解し、事実を独立に確認でき、具体的なタスク要件に沿って働ける人により向いている。公式サイトは同時に、プラットフォームのコミュニケーションに必要な英語能力も強調している。「AI の仕事の経験は不要」は、言語力や専門能力が不要という意味ではない。(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h2>7.4 初心者が踏みやすい 3 つの落とし穴</h2>
+<ol>
+<li>
+<p><strong>広告のレートを実際の実効時給とみなすこと。</strong>
+   中核タスク、審査／学習の時間、タスクの空白、支払いの費用を区別すること。同じページにレートの矛盾があれば、まず確認し、高い方の数字を勝手に選ばないこと。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>「日本が参加可能」を「すべてのプロジェクトと在留資格も可能」とみなすこと。</strong>
+   国のリスト、ポストの地点、個人の就労許可は、3 つの異なる層の条件である。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>失敗したらアカウントを作り直すこと、またはタスク資料を外部に持ち出して助けを求めること。</strong>
+   これは 1 人 1 アカウントと秘密保持のルールに触れる可能性がある。公式のサポート経路を使い、機密のタスク内容を含まない契約、レート、支払いの記録を保存すること。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+</li>
+</ol>
+<p>—</p>
+<h2>最終提案：まず確認を終えてから、投入を決める</h2>
+<p>あなたにとって、より着実な試行の順序は次のとおりである：</p>
+<p><strong>在留の就労許可を確認 → Japan を明記するポストを選ぶ → 実際のテストと支払条件を確認 → 收款の検証を終える → 実際のタスクと初回の着金を観察 → 続ける価値があるか判断する。</strong></p>
+<p>今回確認できたのは、プラットフォームの関係、日本の地域対応、一部の言語ポスト、支払いの仕組みである。なお確認が不十分な重要項目には、<strong>現在の Trustpilot スコアと苦情の割合、統一された審査／再受験の方針、あなたの実際のレートとタスク量、AirTM から日本への具体的な收款経路、あなたの個別の在留・税務の扱い</strong>が含まれる。これらの空白があるため、Outlier は補完的なチャネルとして試すことはできるが、確認前に固定収入の予算へ組み込むべきではない。</p>
+</div>
+<footer>
+<p>※本レポートは作成者（ChatGPT）の見解であり、内容の正確性を保証するものではありません。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
