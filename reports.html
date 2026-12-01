@@ -67,6 +67,12 @@
   <h1 id="pageTitle">レポートリンク集</h1>
   <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
 
+  <a class="card" id="card8" href="reports/chatgpt-dataforce-report-2026-12-01.html">
+    <div class="ttl" id="r8ttl">DataForce 深度調査レポート</div>
+    <div class="meta" id="r8meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
+    <div class="desc" id="r8desc">TransPerfect の AI データ事業部 DataForce を深度調査。結論は「条件付きで推奨」。独立法人ではなく事業部で、プライバシー主体は TransPerfect Translations International Inc.。日本向けプロジェクトは実在し（Racewalk—Japan など）、報酬はタスク／時間／固定額のプロジェクト制で、支払いは検収通過後に起算。日本語母語級を求める案件が多く、データ授権と参加条件は案件ごとに確認が必要。</div>
+  </a>
+
   <a class="card" id="card7" href="reports/chatgpt-telus-report-2026-12-01.html">
     <div class="ttl" id="r7ttl">TELUS Digital 深度調査レポート</div>
     <div class="meta" id="r7meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
@@ -118,6 +124,10 @@ var I18N = {
     docTitle: "レポートリンク集",
     pageTitle: "レポートリンク集",
     sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+        r8href: "reports/chatgpt-dataforce-report-2026-12-01.html",
+    r8ttl: "DataForce 深度調査レポート",
+    r8meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
+    r8desc: "TransPerfect の AI データ事業部 DataForce を深度調査。結論は「条件付きで推奨」。独立法人ではなく事業部で、プライバシー主体は TransPerfect Translations International Inc.。日本向けプロジェクトは実在し（Racewalk—Japan など）、報酬はタスク／時間／固定額のプロジェクト制で、支払いは検収通過後に起算。日本語母語級を求める案件が多く、データ授権と参加条件は案件ごとに確認が必要。",
         r7href: "reports/chatgpt-telus-report-2026-12-01.html",
     r7ttl: "TELUS Digital 深度調査レポート",
     r7meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
@@ -152,6 +162,10 @@ var I18N = {
     docTitle: "报告链接集",
     pageTitle: "报告链接集",
     sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+        r8href: "reports/chatgpt-dataforce-report-2026-12-01.zh.html",
+    r8ttl: "DataForce 深度调查报告",
+    r8meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
+    r8desc: "对 TransPerfect 旗下 AI 数据事业部 DataForce 的深度调查。结论「有条件推荐」：它是事业部而非独立法人，隐私主体为 TransPerfect Translations International Inc.；日本项目确实存在（如 Racewalk—Japan），报酬按任务／小时／固定额逐项目而定，付款自验收通过后起算；不少项目要求日语母语级，数据授权与参与条件须逐项目确认。",
         r7href: "reports/chatgpt-telus-report-2026-12-01.zh.html",
     r7ttl: "TELUS Digital 深度调查报告",
     r7meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
@@ -186,6 +200,10 @@ var I18N = {
     docTitle: "Report Index",
     pageTitle: "Report Index",
     sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+        r8href: "reports/chatgpt-dataforce-report-2026-12-01.en.html",
+    r8ttl: "DataForce In-Depth Research Report",
+    r8meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
+    r8desc: "An in-depth investigation of DataForce, TransPerfect's AI data division. Verdict: conditionally recommended. It is a division, not an independent legal entity; the privacy entity is TransPerfect Translations International Inc. Japanese projects do exist (e.g., Racewalk—Japan); pay is per task, per hour, or a fixed amount depending on the project, and the payment clock starts only after acceptance review. Many projects require native-level Japanese, and data authorization and eligibility must be confirmed project by project.",
         r7href: "reports/chatgpt-telus-report-2026-12-01.en.html",
     r7ttl: "TELUS Digital In-Depth Research Report",
     r7meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
@@ -223,7 +241,7 @@ function setLang(lang) {
   document.title = t.docTitle;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  [["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
+  [["r8", "card8"], ["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
     var k = pair[0];
     var card = document.getElementById(pair[1]);
     card.href = t[k + "href"];
