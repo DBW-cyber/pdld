@@ -19,7 +19,7 @@ const I18N = {
     lic_cta: "Contact for licensing",
     news_eyebrow: "Newsletter", news_title: "Letters from the rainy window",
     news_btn: "Notify me",
-    coming: "Coming Dec 1", listen_spotify: "Listen on Spotify"
+    coming: "Coming soon", listen_spotify: "Listen on Spotify"
   },
   ja: {
     nav_latest: "最新作", nav_albums: "アルバム", nav_listen: "聴く",
@@ -35,7 +35,7 @@ const I18N = {
     lic_cta: "ライセンスの相談をする",
     news_eyebrow: "ニュースレター", news_title: "雨の窓辺からの手紙",
     news_btn: "知らせる",
-    coming: "12月1日発売", listen_spotify: "Spotifyで聴く"
+    coming: "近日発売", listen_spotify: "Spotifyで聴く"
   }
 };
 
