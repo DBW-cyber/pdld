@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TELUS Digital 远程众包评测业务研究报告</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">报告链接集｜收录报告</div>
+  <h1>TELUS Digital 远程众包评测业务研究报告</h1>
+  <div class="subtitle">对象：日本在住者的远程副业可参与性</div>
+  <div class="meta">调查基准日：2026年12月1日　｜　撰写人：ChatGPT　｜　中文原稿　｜　用途：内部研究档案、读者版改写依据</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="返回报告链接集">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">语言：<strong>中文</strong> ｜ <a href="chatgpt-telus-report-2026-12-01.html">日本語</a> ｜ <a href="chatgpt-telus-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<h2>摘要</h2>
+
+<p><strong>结论：有条件推荐。</strong> TELUS Digital 确有面向日本居住者的远程评测项目；本次查到的官方日本招聘页中，部分岗位已经公开报酬数字，但主要采用<strong>按任务计酬</strong>，不能把招聘页的“每小时收益”理解为有保证的计时工资。英语能力、连续居住年限、资格考试、质量审查及任务供应量，是比“是否会编程”更重要的参与条件。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<p>本次调查有两个应直接更新到内部档案的重要发现：</p>
+
+<ol>
+<li><strong>TELUS Digital 已于 2025 年 10 月 31 日被 TELUS 全资收购并私有化。</strong> 不应再把历史上的 NYSE／TSX：TIXT 当作现行上市状态。(<a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">telus.com</a>)</li>
+<li><strong>“日本岗位报酬均未公开”已经不准确。</strong> 本次核实到 Online Data Analyst、Personalized Internet Assessor、Quality Assurance Rater 的官方公开数字；但不同岗位的数字表达及计酬方式不完全相同，不能合并为一个“日本时薪区间”。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ol>
+
+<hr>
+
+<h2>研究方法与证据等级</h2>
+
+<p>本报告区分：</p>
+
+<ul>
+<li><strong>【官方事实／条款】</strong>：公司公告、证券披露、官方招聘页及知识库。</li>
+<li><strong>【官方营销口径】</strong>：社区规模、灵活性、收益潜力等公司自行表述，不视为独立验证。</li>
+<li><strong>【第三方数据】</strong>：Glassdoor、Indeed、招聘转载、公开法院案件索引。</li>
+<li><strong>【个人自述】</strong>：Reddit 帖文；不能据此计算实际发生率。</li>
+<li><strong>【研究判断】</strong>：基于上述证据作出的适合性与风险判断。</li>
+</ul>
+
+<p><strong>日期规则：</strong> 下文写明发布日期的，采用来源标注日期；未标发布日期的动态网页，统一以 <strong>2026-12-01 为检索日期</strong>。网页可访问、仍列在招聘目录，不等于平台已书面确认仍有名额。</p>
+
+<p><strong>限制：</strong> 本次没有取得日本项目的签署版合同、个人后台、实际收款凭证或平台书面答复；部分评价网站仅能读取标题、摘要或统计页。因此，对无法确认的考试分数、身份验证细节、当前用工形式和评价发生率，明确标为「未核实」。</p>
+
+<hr>
+
+<h2>1. 公司本体</h2>
+
+<div class="table-wrap"><table>
+<tr><th>项目</th><th>调查结果</th></tr>
+<tr><td>正式名称与品牌</td><td><strong>品牌：TELUS Digital／TELUS Digital Experience。</strong> 2025-10-31 的证券披露仍将法人列为 <strong>TELUS International (Cda) Inc.</strong>，并以“TELUS Digital”简称。品牌更名不应直接写成法人名称同步变更；<strong>2026-12-01 的最新登记法人名称未核实</strong>。(<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+<tr><td>总部</td><td>公开公司资料将总部列为<strong>加拿大不列颠哥伦比亚省温哥华</strong>；具体最新总部街址、总部与注册办公地址是否相同，<strong>未核实</strong>。【第三方公司资料，检索 2026-12-01】(<a href="https://mergr.com/company/telus-digital">mergr.com</a>)</td></tr>
+<tr><td>历史上市情况</td><td>曾在纽约证券交易所和多伦多证券交易所上市，代码均为 <strong>TIXT</strong>。2024 年更名公告仍使用该上市标识。(<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+<tr><td>当前上市情况</td><td>TELUS 于 <strong>2025-10-31</strong> 完成收购其尚未持有的股份，TELUS Digital 成为全资子公司。同期披露预计 TSX、NYSE 分别于约 <strong>2025-11-04、2025-11-10</strong> 退市；这两个日期属于公告中的预计日期，<strong>本次未另核实交易所最终执行日</strong>。不宜再称其为独立上市公司。(<a href="https://www.sec.gov/Archives/edgar/data/1825155/000110465925104630/tm2529816d3_ex99-3.htm">sec.gov</a>)</td></tr>
+<tr><td>与加拿大 TELUS 的关系</td><td>现为 <strong>TELUS Corporation 全资子公司</strong>。母公司公告列示自身代码为 <strong>TSX：T、NYSE：TU</strong>；这些不是 TELUS Digital 的代码。(<a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">telus.com</a>)</td></tr>
+<tr><td>更名时间与原因</td><td><strong>2024-09-18</strong> 正式启动从 TELUS International 到 TELUS Digital 的全球品牌更名。公司解释是体现数字优先、AI 驱动及数字／员工体验服务的整合。【官方品牌说明，非独立验证的经营成效】(<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+</table></div>
+
+<h3>AI 数据业务沿革：Lionbridge AI 收购属实，但日期需要精确表述</h3>
+
+<ul>
+<li><strong>2020-11-06：</strong> TELUS 宣布通过 TELUS International 收购 Lionbridge AI 的协议；标的是众包训练数据、数据标注服务及平台业务，<strong>不是整个 Lionbridge 集团</strong>。(<a href="https://www.telus.com/en/about/news-and-events/media-releases/telus-corporation-announces-agreement-to-acquire-lionbridge-ai-through-telus-international">telus.com</a>)</li>
+<li><strong>2020-12-31：</strong> 后续公告记载的交易交割日期。</li>
+<li><strong>2021-03-02：</strong> 公司宣布在美国外国投资委员会（CFIUS）批准后，完成此前交割交易的最终手续，取得 Lionbridge AI <strong>100% 权益</strong>。因此，“2021 年收购 Lionbridge AI”大体指向真实事件，但精确写法应同时区分交割日期与最终完成公告日期。(<a href="https://via.ritzau.dk/pressemeddelelse/13614822/telus-int">via.ritzau.dk</a>)</li>
+<li><strong>2021-07-06：</strong> 宣布收购印度班加罗尔的 Playment，补充图像、视频、LiDAR 等计算机视觉数据标注工具与服务。【公司新闻稿】(<a href="https://markets.financialcontent.com/wral/article/bizwire-2021-7-6-telus-international-acquires-playment-firmly-staking-its-leadership-in-the-global-data-annotation-market">markets.financialcontent.com</a>)</li>
+</ul>
+
+<h3>员工与承包商规模</h3>
+
+<div class="table-wrap"><table>
+<tr><th>口径</th><th>数字、日期及解释</th></tr>
+<tr><td>公司团队规模</td><td>官方投资者资料：截至 <strong>2025-03-31</strong>，<strong>超过 78,000 名 team members</strong>，分布在 31 个国家、64 个交付地点。该口径覆盖公司整体业务，不能当作远程评测员人数，也不能未经核实改写成全部为雇员。(<a href="https://assets.ctfassets.net/3viuren4us1n/2vWqETZeeVDwHc3uq8L8Jq/d2ff972096e6c4e36b3d1de0d1de0d1de/TIXT_Investor_Factsheet_May_2025.pdf">assets.ctfassets.net</a>)</td></tr>
+<tr><td>AI Community 规模</td><td>当前官方招聘页称 <strong>100 万以上 contributors</strong>。【官方营销口径；页面未标统计基准日，检索 2026-12-01】不代表同时活跃、正在领任务或获得报酬的人数。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+<tr><td>实际在岗众包承包商人数</td><td><strong>未核实。</strong></td></tr>
+<tr><td>日本活跃评测员人数</td><td><strong>未核实。</strong></td></tr>
+<tr><td>2026 年最新、按雇员／承包商分列的人数</td><td><strong>未核实。</strong></td></tr>
+</table></div>
+
+<hr>
+
+<h2>2. 众包评测业务的机制</h2>
+
+<h2>2.1 岗位做什么：不能只按名称判断</h2>
+
+<div class="table-wrap"><table>
+<tr><th>岗位／岗位族</th><th>本次核实的工作内容</th></tr>
+<tr><td><strong>Online Data Analyst</strong></td><td>日本岗位以数字地图、空间及地图数据的结构化质量审查为核心；也可能接触地图、新闻、音频、相关性等不同任务。它不是通常意义上以 SQL、Python、商业报表为核心的数据分析师岗位。(<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Search Engine Evaluator／Rater／Internet Assessor</strong></td><td>对搜索结果与查询意图的相关性、质量进行评价；日本现行 Internet Assessor 文案还包含事实核查、来源权威性、多轮查询及 AI 生成内容的事实依据／幻觉风险评价。(<a href="https://www.careers-page.com/telus-international/job/L57Y89RR">careers-page.com</a>)</td></tr>
+<tr><td><strong>Quality Rater／Quality Assurance Rater</strong></td><td>名称可能覆盖不同项目，不能视为统一岗位。日本 QA Rater 明确包括搜索结果与 AI 内容的质量、相关性、准确性、有用性评价，并要求书面理由、边界案例记录、培训与校准。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Media Search Analyst</strong></td><td>评价音乐、视频、书籍、播客、HomePod 等媒体任务及 App Store 搜索内容，判断查询准确性、意图和本地市场相关性。(<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</td></tr>
+</table></div>
+
+<p>以上是<strong>检索日的公开岗位描述</strong>，不是每位参与者都会收到的任务清单。</p>
+
+<h2>2.2 申请→考试→培训→上岗</h2>
+
+<p>目前最完整的公开流程来自日本 <strong>Personalized Internet Assessor</strong>：</p>
+
+<ol>
+<li>完成 contributor profile 和申请；</li>
+<li>在指定期限内完成资格评估；</li>
+<li>完成身份验证；</li>
+<li>填写 acceptance form，并完成约 <strong>2.5 小时 Rater Academy 培训</strong>；</li>
+<li>收到项目分配和访问凭证。【官方招聘页，检索 2026-12-01】(<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</li>
+</ol>
+
+<p>其他日本岗位存在差异：</p>
+
+<ul>
+<li><strong>Online Data Analyst／Media Search Analyst：</strong> 官方明确提供指南和学习资料，要求在指定期限内完成<strong>开卷资格考试</strong>及 ID verification。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li><strong>Quality Assurance Rater：</strong> 官方写明先完成项目专属培训与资格评估，上岗后持续接受质量审查和绩效监测。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</li>
+</ul>
+
+<p><strong>未核实事项：</strong> 是否所有申请者都需语言测试、是否有面试、平均处理时间、通过后平均等待多久、全部培训是否付费。不能把公司一般招聘目录上的“多轮面试”流程套用到所有 AI Community 承包项目。</p>
+
+<h2>2.3 考试构成与通过标准</h2>
+
+<p><strong>官方已核实：</strong></p>
+
+<ul>
+<li>部分岗位是开卷考试；</li>
+<li>平台提供学习材料；</li>
+<li>有完成期限；</li>
+<li>必须通过资格考试才能开展相应工作。(<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</li>
+</ul>
+
+<p><strong>未核实：</strong></p>
+
+<ul>
+<li>日本各项目目前的题数、分段数及题型；</li>
+<li>理论／Page Quality／Needs Met 是否适用于本次列出的所有岗位；</li>
+<li>合格分数、允许错误数、评分算法；</li>
+<li>重考次数及是否自动邀请重考；</li>
+<li>考试、备考和培训的付费政策。</li>
+</ul>
+
+<p>Reddit 上存在“第三部分重考”和“通过全部三部分仍被拒”的帖文标题，说明有申请者报告过三段式考试经历；但本次未取得完整可核实正文，<strong>不能据此发布统一的 TELUS 三段考试规则</strong>。【帖文日期分别为 2024-07-31、2025-04-23】(<a href="https://www.redditmedia.com/r/TELUSinternational/comments/1egzbgr/telus_rater_exam_3_retake/">redditmedia.com</a>)</p>
+
+<p><strong>风险解释：</strong> 未通过资格考试，就不能进入该岗位的付费工作阶段；但“第一次不通过即永久终止全部申请资格”<strong>未核实</strong>。</p>
+
+<h2>2.4 身份验证</h2>
+
+<p>官方日本岗位明确要求 <strong>ID verification／secure identity verification</strong>。贡献者隐私通知更新于 <strong>2026-06-15</strong>，说明供应商参与及合同履行过程中会处理个人资料；公开通知包括身份、联系方式、IP、税务、银行及部分影像／评估资料类别。(<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</p>
+
+<p>以下细节<strong>未核实</strong>：</p>
+
+<ul>
+<li>日本项目接受护照、在留卡、驾照中的哪些文件；</li>
+<li>是否必需自拍、活体检测或视频；</li>
+<li>本项目具体使用哪家验证服务商；</li>
+<li>是否采集生物识别模板、保存期限、失败后的人工复核流程。</li>
+</ul>
+
+<p><strong>不能因为公司对外销售 Sumsub 身份验证服务，就推定日本评测员一定使用同一套验证流程。</strong></p>
+
+<h2>2.5 工时与项目分配</h2>
+
+<ul>
+<li>日本 ODA 的官方项目页“Max. hours per week”字段未给出数值；文案强调自行决定参与时间、需有任务供应，并适合能够持续规律参与的人。<strong>当前日本统一周工时上限未公开／未核实。</strong>(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li>ODA 的新任务类别可能取决于项目需求及个人资格，某些任务还需要额外认证。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li>Internet Assessor 通过在线系统接收任务列表；不是公开确认的、可任意挑选所有客户项目的自由交易市场。(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/129221">telusinternational.ai</a>)</li>
+<li>日本 QA Rater 的 FlexJobs 转载曾列“每周可参与 10–20 小时”，日期为 <strong>2026-06-12</strong>；这是第三方招聘字段，<strong>不能替代当前合同中的上限或保证工时</strong>。(<a href="https://www.flexjobs.com/gjw/telus/quality-assurance-rater-japanese-speaking/publicjobs?id=6e2fde6c-635a-4405-bf8e-99edef5b3f44">flexjobs.com</a>)</li>
+</ul>
+
+<h2>2.6 雇佣还是业务委托：必须按国家、岗位和时期区分</h2>
+
+<div class="table-wrap"><table>
+<tr><th>地区／例子</th><th>已核实与未核实边界</th></tr>
+<tr><td><strong>日本</strong></td><td>ODA、Internet Assessor 官方明确为 <strong>independent contractor</strong>，且不形成雇佣关系；QA Rater 要求以 freelancer 形式工作。不能仅因页面写 Part time 就称为日本的アルバイト雇佣。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td></tr>
+<tr><td><strong>美国历史 Internet Rater</strong></td><td>一份已于 <strong>2024-03-03</strong> 到期的招聘转载，正文列 <strong>Perm PT Hourly、每周最多 25 小时</strong>，显示曾有兼职计时雇员岗位。转载页顶部却标 Freelance，存在字段矛盾，应以具体合同核对。(<a href="https://www.flexjobs.com/gjw/telus-telus_international/internet-rater-english-language/publicjobs?id=1948273">flexjobs.com</a>)</td></tr>
+<tr><td><strong>美国当前 Ads Rater 示例</strong></td><td>JOIN 上 <strong>2026-11-06</strong> 发布的岗位字段明确列 <strong>Independent contractor（1099）</strong>。说明不能概括“美国 TELUS 评测员全部是 W-2”。【第三方招聘页】(<a href="https://join.com/companies/telusinternational/16920056-internet-ads-rater-english-speakers">join.com</a>)</td></tr>
+<tr><td><strong>美国现行 W-2 Rater</strong></td><td><strong>本次未取得可直接确认当前 W-2 身份的 TELUS 官方合同／完整招聘条款。</strong>历史雇员安排不等于 2026 年全部岗位仍沿用。</td></tr>
+<tr><td><strong>英国／德国／澳大利亚及其他国家</strong></td><td>本次获得部分报酬招聘页，但没有逐国取得签署版合同；<strong>具体法律用工分类未核实，不统一填为 contractor</strong>。</td></tr>
+</table></div>
+
+<hr>
+
+<h2>3. 收入机制</h2>
+
+<h2>3.1 公开报酬证据表</h2>
+
+<p><strong>以下是逐条来源，不是平台全球工资表。</strong> 所有数字保持原币种，不作汇率换算。</p>
+
+<div class="table-wrap"><table>
+<tr><th>国家／岗位</th><th>公开数字</th><th>来源与日期</th><th>应如何解释</th></tr>
+<tr><td><strong>日本 Online Data Analyst</strong></td><td>约 <strong>1,840 JPY／小时等值</strong></td><td>官方 AI Community 项目页；页面开始日期字段为 <strong>2026-10-18</strong>，检索 2026-12-01。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td><td>明确是<strong>按任务计酬</strong>，根据任务费率和预计完成时间计算的估计值，不是计时工资。</td></tr>
+<tr><td><strong>日本 Personalized Internet Assessor</strong></td><td><strong>40.83 JPY／任务</strong>；预计 <strong>2,450 JPY／小时</strong></td><td>官方招聘页及官方项目页；未标发布日期，检索 2026-12-01。(<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</td><td>报酬取决于完成任务和项目供应量；预计值不是收入承诺。</td></tr>
+<tr><td><strong>日本 Quality Assurance Rater</strong></td><td><strong>3,664.80 JPY／小时</strong></td><td>官方招聘页；未标发布日期，检索 2026-12-01。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td><td>同一句明确写“payment is based on completed tasks”。具体任务单价及小时数换算机制仍需书面确认。</td></tr>
+<tr><td><strong>日本 Media Search Analyst</strong></td><td><strong>未公开统一数字</strong></td><td>官方项目 FAQ；检索 2026-12-01。(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</td><td>每项任务按复杂度有自身费率，获准参与后在工具中显示。</td></tr>
+<tr><td><strong>美国历史 Internet Rater</strong></td><td><strong>12–13 USD／小时</strong></td><td>FlexJobs 招聘转载，岗位已于 <strong>2024-03-03</strong> 到期。(<a href="https://www.flexjobs.com/gjw/telus-telus_international/internet-rater-english-language/publicjobs?id=1948273">flexjobs.com</a>)</td><td>历史招聘报价，不是当前全国统一工资。</td></tr>
+<tr><td><strong>英国 QA Rater</strong></td><td><strong>17.40 GBP／小时</strong></td><td>官方招聘页；检索 2026-12-01。(<a href="https://jobs.telusdigital.com/jobs/17840988-quality-assurance-rater-english-united-kingdom">jobs.telusdigital.com</a>)</td><td>官方同时写按完成任务付款。</td></tr>
+<tr><td><strong>德国 QA Rater</strong></td><td><strong>20.60 EUR／小时</strong></td><td>官方招聘页；检索 2026-12-01。(<a href="https://jobs.telusdigital.com/jobs/17841161-quality-assurance-rater-german-germany">jobs.telusdigital.com</a>)</td><td>同上。</td></tr>
+<tr><td><strong>澳大利亚 QA Rater</strong></td><td><strong>23 USD／小时</strong></td><td>官方招聘页；检索 2026-12-01。(<a href="https://jobs.telusdigital.com/jobs/17840998-quality-assurance-rater-english-australia">jobs.telusdigital.com</a>)</td><td>原文是 <strong>USD，不是 AUD</strong>；同时写按任务付款。</td></tr>
+<tr><td><strong>美国 Quality Rater，Indeed 统计</strong></td><td>平均 <strong>13.36 USD／小时</strong></td><td>页面标注以 <strong>8 条历史及当前招聘信息</strong>估算；检索 2026-12-01。(<a href="https://www.indeed.com/cmp/Telus-Digital-3/salaries/Quality-Rater">indeed.com</a>)</td><td>第三方估算，不是 8 名员工的工资调查，也不是平台保证。</td></tr>
+<tr><td><strong>美国 US Rater，Glassdoor</strong></td><td>金额 <strong>未核实</strong></td><td>检索页标题显示 <strong>478 条薪资提交</strong>；检索 2026-12-01。(<a href="https://www.glassdoor.com/Salary/TELUS-Digital-US-Rater-Salaries-E2841163_D_KO14%2C22.htm">glassdoor.com</a>)</td><td>本次未能读取完整数值，不填写其薪资区间。</td></tr>
+<tr><td><strong>Reddit 各国自报工资</strong></td><td><strong>未核实</strong></td><td>本次未取得足够完整、带国家／岗位／日期的自报工资正文。</td><td>不用无上下文截图或二手汇总补数字。</td></tr>
+</table></div>
+
+<p><strong>特别注意来源矛盾：</strong> JOIN 的日本 QA Rater 页面显示 <strong>¥1–¥3,665／hour</strong>，而官方页为 3,664.80 JPY 并强调按任务付款。JOIN 的下限“¥1”不能被当作真实工资下限，亦不能据此制造“日本时薪 1–3,665 日元”的区间。(<a href="https://join.com/companies/telusinternational/16971974-quality-assurance-rater-japanese">join.com</a>)</p>
+
+<p>加拿大、印度等未列国家／岗位的当前报价：<strong>未核实</strong>，不以网络常见“全球时薪表”填充。</p>
+
+<h2>3.2 计酬机制</h2>
+
+<p>TELUS 的公开知识库说明，部分项目使用 <strong>AET（预计完成时间）</strong>：以每项任务的 AET 上限乘以招聘时告知的每分钟费率，计算月度付款。它说明的是一个公开计酬模型，<strong>不能认定所有项目均采用相同算法</strong>。【官方知识库，检索 2026-12-01】(<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/productivity">sb-kb.telusinternational.ai</a>)</p>
+
+<p><strong>研究判断：</strong> 比较网站应至少区分：</p>
+
+<ol>
+<li>招聘页标示的每小时工资／收益等值；</li>
+<li>实际任务单价；</li>
+<li>实际投入时间对应的税前收益；</li>
+<li>扣除收款成本及税费后的净收入。</li>
+</ol>
+
+<p>尤其不能把等待任务的时间自动算作有薪工时。</p>
+
+<h2>3.3 支付方式与结算周期</h2>
+
+<p><strong>已核实的官方一般信息：</strong></p>
+
+<ul>
+<li>Hyperwallet 是 AI Community 的公开付款方案；</li>
+<li>首次付款时由平台创建 Hyperwallet 账户，并发送激活邀请；</li>
+<li>知识库列有提现至银行或 PayPal 的相关支持入口；</li>
+<li>其他付款渠道只在特定情况下个别处理。(<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/hyperwallet-faqs">sb-kb.telusinternational.ai</a>)</li>
+</ul>
+
+<p><strong>已核实的日本 ODA 项目规则：</strong></p>
+
+<ul>
+<li>按成功完成的任务计算<strong>月度付款</strong>；</li>
+<li>平台代为生成月度 invoice 并发送邮件；</li>
+<li>页面写明在账期最后一天起 <strong>30 个工作日</strong>付款。这里是工作日，不是 30 个自然日。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ul>
+
+<p>该周期<strong>不能直接套用</strong>到日本其他岗位或美国雇员工资。其他日本岗位的当前账期、首次付款等待时间、最低提现额、手续费、迟付处理规则：<strong>未核实</strong>。</p>
+
+<hr>
+
+<h2>4. 日本在住者的可参与性</h2>
+
+<h2>4.1 当前公开列出的日本岗位</h2>
+
+<p>官方日本目录在检索日列出以下 <strong>4 个远程 AI Community 岗位</strong>。这是公开招聘目录的状态，不是录用或任务量保证。(<a href="https://jobs.telusdigital.com/search/jobs/in/country/japan">jobs.telusdigital.com</a>)</p>
+
+<div class="table-wrap"><table>
+<tr><th>岗位／编号</th><th>语言与居住要求</th><th>其他关键要求</th></tr>
+<tr><td><strong>Online Data Analyst — 25996</strong></td><td>英语及日语达到专业流利程度；连续在日本居住 <strong>5 年</strong></td><td>日本地理、文化和地方知识；电脑、网络；资格考试及身份验证。(<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Media Search Analyst — ReqEG-786</strong></td><td>英语及日语达到 full professional proficiency；过去 <strong>1 年</strong>在日本居住</td><td>Apple ID、Apple 产品经验；官方项目 FAQ 还明确提及 Apple 设备。(<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Personalized Internet Assessor — ReqEG-765</strong></td><td>日语、英语专业流利；连续在日本居住 <strong>5 年</strong></td><td>本地文化理解、事实核查能力；电脑、智能手机、稳定网络。(<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Quality Assurance Rater — ReqEG-514</strong></td><td>日语、英语优秀沟通能力；连续在日本居住 <strong>5 年</strong></td><td>研究能力、判断力、书面反馈；电脑、智能手机、网络；相关 QA／研究背景为优先条件。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+</table></div>
+
+<p><strong>直接结论：</strong> 当前这些岗位不是“只会日语、不需要英语”的项目。公开要求以语言能力和居住经历为核心；<strong>本次未见仅限日本国籍的要求</strong>，但接受哪些在留身份仍需平台确认。(<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<h2>4.2 在留资格：仅列公开一般信息</h2>
+
+<p>日本出入国在留管理厅的公开说明：</p>
+
+<ul>
+<li>从事现有在留资格范围外的有收入事业或有报酬活动，可能需要<strong>资格外活动许可</strong>；</li>
+<li>永住者、定住者等附表第二身份不受该项就业活动限制；</li>
+<li>留学、家族滞在等的包括许可通常涉及每周 <strong>28 小时以内</strong>；</li>
+<li><strong>个人事业活动、难以客观确认稼动时间的活动</strong>，列入需要考虑个别许可的例子。【官方程序页，检索 2026-12-01】(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</li>
+</ul>
+
+<p>因此，<strong>不能把“远程”“海外公司付款”“按任务结算”当作自动不受在留资格限制的理由</strong>。读者版应提示外国居民向入管确认具体活动是否属于其资格范围；平台通过审核，不等于入管认可其工作资格。此为基于上述规则的合规提醒，不是对个案的法律结论。(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</p>
+
+<h2>4.3 税务：仅列公开一般信息</h2>
+
+<ul>
+<li>日本税法上的居住者判断依据住所／居所等客观事实，不以付款公司是否在加拿大作为唯一标准。【国税厅，法令基准日 <strong>2026-04-01</strong>】(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm">nta.go.jp</a>)</li>
+<li>对符合条件的一处工资收入者，工资及退休所得以外的所得合计超过 <strong>20 万日元</strong>，属于需进行所得税确定申告的典型情况。这里说的是<strong>所得金额，不是平台总收款额</strong>；也不是所有人的统一免税线。【国税厅，法令基准日 2026-04-01】(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?yh_kakuteishinkoku=">nta.go.jp</a>)</li>
+<li>所得税不需确定申告，不代表住民税一定无需申报。新宿区公开规则要求有其他所得者按适用规则申报；已提交所得税确定申告者等有例外。【新宿区，更新 <strong>2026-11-20</strong>】(<a href="https://www.city.shinjuku.lg.jp/hoken/file04_03_00001.html">city.shinjuku.lg.jp</a>)</li>
+</ul>
+
+<p>TELUS 收入对个别参与者应归为杂所得还是事业所得、外国预扣税、外币换算、消费税及发票制度适用：<strong>未核实，不作个案判断</strong>。</p>
+
+<h2>4.4 支付到日本账户的可行性</h2>
+
+<p>可以分为两层：</p>
+
+<ul>
+<li><strong>支付系统层面：有公开支持依据。</strong> Hyperwallet 官方文档列有 Japan／JPY 的本地币种电汇支持，但明确要求相应币种在具体付款 program 中启用。(<a href="https://docs.hyperwallet.com/content/references/v1/supported-currencies">docs.hyperwallet.com</a>)</li>
+<li><strong>TELUS 日本项目层面：未完全核实。</strong> TELUS 知识库有银行提现支持，但本次未取得日本项目已启用的收款选项、支持银行列表或实际日本入账凭证。(<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/payment-via-hyperwallet-and-support">sb-kb.telusinternational.ai</a>)</li>
+</ul>
+
+<p><strong>可引用结论：</strong> “公开支付基础设施支持日本／日元，但 TELUS 日本具体项目能否直接汇入申请者的日本银行账户、采用哪种通道及费用，仍须书面确认。”</p>
+
+<hr>
+
+<h2>5. 口碑与风险</h2>
+
+<h2>5.1 评价样本与可支持的结论</h2>
+
+<p>本次评价部分是<strong>有限证据审阅，不是代表性问卷或全量评论编码</strong>。</p>
+
+<div class="table-wrap"><table>
+<tr><th>来源</th><th>样本与日期</th><th>可以支持什么</th></tr>
+<tr><td><strong>Glassdoor：公司总页</strong></td><td>检索标题显示 <strong>5,997 条评论</strong>；检索 2026-12-01</td><td>混合公司整体岗位，不能作为日本众包评测员满意度。(<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-Reviews-E2841163.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Glassdoor：Remote Rater</strong></td><td>可读取页面显示 <strong>27 条评论、3.5／5、68% 推荐</strong>；检索 2026-12-01，底层快照更新时间未公开</td><td>有岗位筛选，但样本小、地区不明；不是 2026-12-01 当日新采样结果。(<a href="https://www.glassdoor.co.in/Reviews/TELUS-Digital-Remote-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C26.htm">glassdoor.co.in</a>)</td></tr>
+<tr><td><strong>Glassdoor：US Rater 摘要</strong></td><td>本次可读取 <strong>1 个平台 AI 摘要</strong>；完整底层样本量未核实</td><td>正面主题包含远程工作与时间灵活性；这是 Glassdoor 的摘要，不是本报告逐条统计。(<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-US-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C22.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Glassdoor：ODA 单条评价</strong></td><td><strong>1 条</strong>，日期 <strong>2026-08-19</strong>，评分 <strong>1／5</strong></td><td>标题反映“低报酬、质量要求极高”的负面感受；正文未完整核实，不能外推发生率。(<a href="https://www.glassdoor.com/Reviews/Employee-Review-TELUS-Digital-E2841163-RVW105257810.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Trustpilot：telusdigital.com</strong></td><td>可读取页面显示 <strong>4 条评价</strong>；检索 2026-12-01</td><td>样本过小，本次未取得充分正文；主要正负面模式 <strong>未核实</strong>。(<a href="https://ie.trustpilot.com/review/www.telusdigital.com">ie.trustpilot.com</a>)</td></tr>
+<tr><td><strong>Reddit</strong></td><td>本次可确认日期和标题的 <strong>3 个相关讨论帖</strong>：2024-07-31 第三部分重考；2024-12-30 录取后无任务；2025-04-23 三部分通过仍被拒</td><td>只能作为考试、任务供应、录用不确定性的个人报告线索；完整正文及评论人数未核实。(<a href="https://www.redditmedia.com/r/TELUSinternational/comments/1egzbgr/telus_rater_exam_3_retake/">redditmedia.com</a>)</td></tr>
+</table></div>
+
+<h3>目前有证据支持的主要主题</h3>
+
+<ul>
+<li><strong>正面：</strong> 远程、时间灵活性，是可读取 Glassdoor 摘要中的主题，也与官方工作安排一致。(<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-US-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C22.htm">glassdoor.com</a>)</li>
+<li><strong>负面：</strong> 报酬与质量要求之间的失衡感，有一条带日期的 ODA 评价支持；任务短缺及考试／录用不确定性有 Reddit 标题线索，但样本不足以称为已量化的普遍现象。(<a href="https://www.glassdoor.com/Reviews/Employee-Review-TELUS-Digital-E2841163-RVW105257810.htm">glassdoor.com</a>)</li>
+<li><strong>本次未核实：</strong> “普遍拖欠工资”“大多数人被无故封号”“客服通常不回复”“普遍按时付款”等发生率或总体判断。</li>
+</ul>
+
+<p><strong>排除错误样本：</strong> Trustpilot 的 <strong>telus.com</strong> 页面主要是电信服务消费者评价，不应拿其评分代表 AI Community 承包商体验。(<a href="https://www.trustpilot.com/review/www.telus.com">trustpilot.com</a>)</p>
+
+<h2>5.2 官方条款比口碑更值得优先提示</h2>
+
+<h3>任务量并不保证</h3>
+
+<p>日本 Media Search Analyst FAQ 明确承认有时任务不足；日本 ODA 明确写任务量会波动。<strong>“长期项目”不等于持续有任务，也不等于保证周工时。</strong>(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</p>
+
+<h3>质量审查会持续发生</h3>
+
+<p>QA Rater 官方页明确有持续质量审查和绩效监测；Media Search Analyst 也受协议期间的质量检查约束。各项目停用阈值、申诉、复核及终止通知期限：<strong>未核实</strong>。(<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</p>
+
+<h3>日本 ODA 项目存在严格账户与地点条款</h3>
+
+<p>官方项目 FAQ 公开列出：</p>
+
+<ul>
+<li>每个家庭仅一人申请该角色；</li>
+<li>不得与其他参与者共用电脑／IP；</li>
+<li>禁止分享材料或答案、多账户及协作完成；</li>
+<li>工作应在对应聘用 locale 的居住国家完成；</li>
+<li>禁止将流量路由至居住国外的 VPN／代理等服务；</li>
+<li>某些故意违规行为可导致<strong>服务协议终止及不支付相关服务报酬</strong>。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ul>
+
+<p>这属于<strong>该项目公开条款</strong>，不能未经核实扩大为公司全部项目的统一合同。</p>
+
+<h3>同类项目并行申请限制</h3>
+
+<p>日本 ODA、Internet Assessor、Media Search Analyst 的项目页均存在不能同时参与或被考虑用于类似角色的表述；提交申请后，其他机会资格可能受限，直到未被选中或离开项目。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<p><strong>未核实：</strong> “类似角色”是否包括外部竞争平台、只限制同一客户，还是仅限制 TELUS 内部项目。读者版不能简单建议同时申请全部四个日本岗位。</p>
+
+<h2>5.3 公开诉讼与纠纷记录</h2>
+
+<p><strong>案件存在不等于指控成立；公司案件也不一定涉及搜索评测员。</strong></p>
+
+<div class="table-wrap"><table>
+<tr><th>记录</th><th>可核实内容与边界</th></tr>
+<tr><td><strong>John Morrill v. TELUS International AI Acquisition, Inc. 等</strong></td><td><strong>2025-08-28</strong> 向洛杉矶县高等法院提起；公开索引类别为劳动／雇佣，列多个 TELUS 实体。索引最后更新 <strong>2026-03-06</strong>，显示案件开放。<strong>原告是否搜索评测员、完整请求、最新状态及结果未核实。</strong>(<a href="https://unicourt.com/case/ca-la24-case5f66529c6484d9-131756">unicourt.com</a>)</td></tr>
+<tr><td><strong>Morrison v. TELUS Digital et al.</strong></td><td><strong>2026-09-18</strong> 进入纽约南区联邦法院案卷，编号 <strong>1:26-cv-08161</strong>；索引列 FLSA／劳动公平标准相关事项。<strong>具体事实、是否众包评测岗位及裁判结果未核实。</strong>(<a href="https://dockets.justia.com/docket/new-york/nysdce/1%3A2026cv08161/673150">dockets.justia.com</a>)</td></tr>
+<tr><td><strong>TELUS 证券欺诈集体诉讼</strong></td><td>公司代理律师 Paul, Weiss 于 <strong>2026-08-11</strong> 宣布取得完全驳回结果。属于投资者证券争议，不是评测员工资纠纷；该来源为代理律师的当事方说明。(<a href="https://www.paulweiss.com/insights/client-news/telus-international-wins-complete-dismissal-of-securities-fraud-class-action">paulweiss.com</a>)</td></tr>
+<tr><td><strong>同类平台：Scale AI／Outlier 相关劳动争议</strong></td><td>2025 年公开报道存在承包商分类与报酬诉讼；<strong>2025-10-17</strong> 的报道记载达成和解安排。最新法院批准及最终执行状态本次未核实。此为同业风险背景，不能移植成 TELUS 的违法结论。(<a href="https://africa.businessinsider.com/news/scale-ai-agreed-to-settle-multiple-lawsuits-from-its-california-contractors/dfcs7h4">africa.businessinsider.com</a>)</td></tr>
+</table></div>
+
+<p><strong>日本 TELUS 众包评测员的公开诉讼、仲裁或监管处分：本次未核实。</strong>这不等于不存在。</p>
+
+<hr>
+
+<h2>6. 定位对比</h2>
+
+<p>以下只比较公开业务与合作机制；<strong>没有跨平台同口径数据，不能给出稳定性排名或实际收入排名</strong>。</p>
+
+<div class="table-wrap"><table>
+<tr><th>平台</th><th>合作形态与收入结构</th><th>门槛／稳定性证据</th></tr>
+<tr><td><strong>TELUS Digital</strong></td><td>日本已核实项目主要为独立承包、按任务计酬；不同国家及岗位不能一概而论</td><td>本地知识、英语、资格评估、持续 QA；公开承认任务波动。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td></tr>
+<tr><td><strong>DataForce</strong></td><td>FAQ 区分数据采集、现场研究、短／长期岗位等不同参与路径；远程项目通常先取得质量检查结果再确认报酬</td><td>任务和周期随项目变化，不能概括为固定搜索评测岗位。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</td></tr>
+<tr><td><strong>Outlier</strong></td><td>官方明确独立承包；项目费率依专业、复杂度和地点变化，周结算</td><td>以 LLM 专业反馈为核心，包含生成提示、排序／改进回答；项目可能不匹配本人专业，长度随客户需要变化。(<a href="https://outlier.ai/faq">outlier.ai</a>)</td></tr>
+<tr><td><strong>Welo Data</strong></td><td>当前美国搜索评测招聘明确为 <strong>W2 兼职雇员、每两周付款</strong></td><td>该例每周 10–29 小时、项目 12 个月可延长，但依项目需求；其他国家形态需另核实。(<a href="https://jobs.lever.co/weloglobal/33babd56-f6d6-4779-8146-498c9a9e42bd">jobs.lever.co</a>)</td></tr>
+<tr><td><strong>RWS TrainAI</strong></td><td>官方社区为 freelance、远程兼职；按项目任务付款，预先告知费率；支持 PayPal／银行</td><td>包含搜索／广告评价、采集和标注；官方称加入社区不要求经验，但不等于每个项目无筛选。(<a href="https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/">rws.com</a>)</td></tr>
+</table></div>
+
+<p><strong>一段话定位：</strong> TELUS 的位置是<strong>有国家／语言定向招募、资格考试和持续质量控制的搜索与内容评测供应商</strong>，不是随注册随做的开放微任务站，也不是以编程或高阶专业 LLM 工作为唯一中心的平台。它与 Welo Data 的搜索评测岗位最接近，但日本已核实安排是承包／按任务计酬，不能套用 Welo 美国 W-2 雇员待遇；相较 DataForce 和 RWS 的广泛采集／标注社区，TELUS 此次日本岗位的评测职责更明确；相较 Outlier，核心门槛更偏向本地文化、语言、研究及规则一致性。<strong>“机制更结构化”不能推导出“任务更稳定或收入更高”。</strong>(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<hr>
+
+<h2>7. 适合谁，以及新手最容易踩的 3 个坑</h2>
+
+<h2>适合把它当第一份远程副业的人</h2>
+
+<p><strong>研究判断：</strong></p>
+
+<ul>
+<li>英语和日语能够阅读、理解细致规范并解释判断；</li>
+<li>符合具体岗位的日本连续居住要求；</li>
+<li>有耐心查证信息、接受反馈，能稳定地重复执行规则；</li>
+<li>已有主要收入，能够承受没有任务或付款等待；</li>
+<li>愿意自行确认合同、工作资格及税务，而不是只看招聘页收益数字。</li>
+</ul>
+
+<p>这些判断来自当前岗位的语言、研究、规律参与及质量要求，并非平台承诺。(<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<p>不宜作为首选的人：需要每月保证收入、英语阅读困难、希望全球旅行时随处做同一 locale 任务，或不愿提供身份资料的人。(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</p>
+
+<h2>新手 3 个坑</h2>
+
+<h3>坑 1：把“每小时收益等值”当作保证时薪</h3>
+
+<p>日本公开岗位里，1,840、2,450、3,664.80 日元的表达都伴随任务计酬条件。<strong>不要直接乘以计划工时，预测固定月收入。</strong>应先取得任务单价、拒收规则和实际计费方法。(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<h3>坑 2：把它当成轻量注册即上岗，忽略考试与居住门槛</h3>
+
+<p>当前日本多个项目要求连续居住 5 年，且必须通过评估；Media Search Analyst 虽是 1 年，也要求英语和 Apple 使用条件。备考是否付费、通过是否必然有名额仍需确认。(<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<h3>坑 3：把“灵活远程”理解为账户、地点和兼项都无限制</h3>
+
+<p>共用网络／设备、出国继续做任务、开多个账户、分享答案、同时申请相似项目，都可能触及公开条款。<strong>先读本项目规则，再决定兼做其他平台。</strong>(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<hr>
+
+<h2>发布读者版前，必须向平台书面确认的事项</h2>
+
+<p>建议按<strong>具体日本岗位编号</strong>逐项询问，不接受“AI Community 一般如此”的笼统答复。</p>
+
+<ol>
+<li><strong>招聘状态</strong>：四个岗位是否仍接受申请、是否有实际名额；目录中的 Tokyo 是否允许日本其他地区参与。</li>
+<li><strong>合同主体</strong>：签约法人、地址、适用法、争议解决方式；是否明确为日本非雇员业务委托。</li>
+<li><strong>报酬</strong>：当前任务费率；小时数字的换算依据；所有任务是否同价；质量不合格、返工、超时如何付款。</li>
+<li><strong>备考与培训</strong>：考试、Rater Academy、校准、强制复训是否付费，费率及计费方式。</li>
+<li><strong>考试</strong>：当前结构、期限、通过条件、重考政策；通过后是否仍可能因名额或审核不录用。</li>
+<li><strong>工时</strong>：最低参与量、每日／每周上限、额外工时规则；无任务时是否免除最低量要求。</li>
+<li><strong>结算</strong>：各岗位账期及付款日；ODA 的“30 个工作日”是否仍有效；首次付款及迟付处理。</li>
+<li><strong>日本收款</strong>：Hyperwallet 已启用的日本通道、支持银行、JPY／外币、提现门槛、汇兑及银行手续费。</li>
+<li><strong>身份验证</strong>：接受的日本证件、是否自拍／活体、服务商、资料保存期限、失败复核；<strong>不要在首次询问邮件中附证件</strong>。</li>
+<li><strong>在留身份</strong>：接受哪些有合法工作权限的外国居民；连续居住年限如何证明、短期出境如何处理。</li>
+<li><strong>并行参与</strong>：“similar roles／other opportunities”是否涵盖外部平台、同客户项目及申请阶段。</li>
+<li><strong>账户与网络</strong>：同住者、共享 IP、公共网络、VPN、临时海外旅行及设备更换的具体规则。</li>
+<li><strong>停用／终止</strong>：原因通知、人工复核、申诉期限、已完成任务结算及资料删除流程。</li>
+<li><strong>税务文件</strong>：日本承包商收到何种付款／税务文件，是否存在预扣，以及平台是否要求特定发票资料。</li>
+</ol>
+
+<hr>
+
+<h2>档案用核心原始链接</h2>
+
+<p>以下链接供内部留档；动态页面建议保存 PDF 或网页截图，记录检索日期。</p>
+
+<ul>
+<li><a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">2024-09-18 全球更名公告</a></li>
+<li><a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">2025-10-31 私有化完成公告</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1825155/000110465925104630/tm2529816d3_ex99-3.htm">2025-10-31 公司结构变化证券披露</a></li>
+<li><a href="https://jobs.telusdigital.com/search/jobs/in/country/japan">官方日本招聘目录</a></li>
+<li><a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">日本 Online Data Analyst 项目及 FAQ</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">日本 Personalized Internet Assessor</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/17841111">日本 Quality Assurance Rater</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/18136977">日本 Media Search Analyst</a></li>
+<li><a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/payment-via-hyperwallet-and-support">Hyperwallet 付款知识库</a></li>
+<li><a href="https://www.telusdigital.com/privacy-policy/contributors">贡献者隐私通知，更新 2026-06-15</a></li>
+</ul>
+
+<p><strong>最终总评：有条件推荐——适合符合日本居住与双语条件、能接受按任务计酬及任务波动的人作为补充收入尝试，不适合当作保证工时或保证月收入的远程工作。</strong>(<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+</div>
+<footer>
+<p>※本报告为撰写人（ChatGPT）的观点，不保证内容准确。</p>
+<p><a href="../reports.html">&larr; 返回报告链接集</a></p>
+</footer>
+</main>
+</body>
+</html>
