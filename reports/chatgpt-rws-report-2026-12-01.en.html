@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWS TrainAI In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>RWS TrainAI In-Depth Research Report</h1>
+  <div class="subtitle">Subject: an individual living in Osaka, Japan, considering overseas remote side work (native Chinese speaker, Japanese N1, TOEIC 500)</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-rws-report-2026-12-01.zh.html">中文</a> ｜ <a href="chatgpt-rws-report-2026-12-01.html">日本語</a> ｜ <strong>English</strong></div>
+</div>
+
+<p><strong>Subject: living in Osaka, Japan; native Chinese speaker, Japanese N1, English TOEIC 500</strong>
+<strong>Research cut-off date: December 1, 2026</strong></p>
+<h2>Core Conclusions</h2>
+<p><strong>Overall verdict: conditionally recommended as a supplementary income channel; not recommended as a side job you can obtain immediately with stable income.</strong></p>
+<ul>
+<li><strong>The company and the brand are real and verifiable.</strong> TrainAI is an AI data services brand announced by RWS on <strong>2023-02-28</strong>; it is not a verified independent legal entity. (<a href="https://www.rws.com/about/news/2023/launches-train-ai/">rws.com</a>)</li>
+<li><strong>Osaka residents have an official application route.</strong> At the time of this review, the official jobs system listed Japanese AI Data Specialist and Japanese Search Engine Evaluator, with locations including Osaka. But being able to apply on a page does not mean a project has tasks, nor that an applicant necessarily meets the qualifications. <strong>Information date: accessed 2026-12-01; the pages show no publication date.</strong> (<a href="https://jobs.lever.co/rws?location=Tokyo">jobs.lever.co</a>)</li>
+<li><strong>Your main obstacle is the language requirements of the roles.</strong> One role requires native-level Japanese plus English B2–C2; another explicitly requires English at B2 or above, and the job page itself lists a TOEIC Listening &amp; Reading correspondence of 785–940. N1 alone cannot be taken as proof of "native-level Japanese," and a TOEIC score of 500 cannot be treated as meeting the English requirements above. <strong>Information date: accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</li>
+<li><strong>Payment channels are officially described, but settlement details still have gaps.</strong> The Japanese search evaluation role explicitly lists PayPal / bank account. However, the minimum payout, remittance method, fee bearing, and unified payment cycle for Japanese projects are all unverified. <strong>Information date: accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</li>
+</ul>
+<h3>Notes on Evidence and Dates</h3>
+<p>All citations below link to their sources. Where a page shows no publication date, it is marked <strong>"accessed 2026-12-01"</strong>; that does not mean the page was published that day.</p>
+<p>This report distinguishes:</p>
+<ol>
+<li><strong>Official facts</strong>: what the official website, official jobs system, help documents, and company announcements state explicitly.</li>
+<li><strong>User statements on official platforms</strong>: a post on RWS Community does not automatically become company policy.</li>
+<li><strong>Third-party reviews</strong>: not treated as verified facts about payments, suspensions, or income.</li>
+<li><strong>Unverified</strong>: public evidence is insufficient, and gaps are not filled with company size or individual cases.</li>
+</ol>
+<p>—</p>
+<h2>1. Company and Operating Entity</h2>
+<h3>1.1 RWS: founding, headquarters, listing, and scale</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Verified result</th>
+<th>Information date and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group name</td>
+<td>RWS; legal name RWS Holdings plc</td>
+<td>Official company information updated <strong>2026-11</strong>. (<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Founding year</td>
+<td>The official site lists <strong>1958</strong>. The business history should be distinguished from the legal history of the current listed holding company; it should not be simplified to "the current entity was incorporated in 1958"</td>
+<td><strong>Updated 2026-11</strong>. (<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Current headquarters</td>
+<td><strong>Maidenhead, UK</strong>. The 2023 TrainAI launch release used a Chalfont Saint Peter location; the old release alone cannot establish that the current headquarters is still there</td>
+<td><strong>Updated 2026-11</strong>; historical news release <strong>2023-02-28</strong>. (<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Listing</td>
+<td>Currently listed on the London Stock Exchange's <strong>AIM</strong>, with the official site using RWS.L. The 2003 listing documents concern Health Media Group's acquisition of Bybrook, the renaming to RWS Holdings plc, and AIM trading arrangements; this should not be simplified into an ordinary newly-incorporated-company IPO</td>
+<td>Current materials <strong>updated 2026-11</strong>; historical listing document arrangement date <strong>2003-11-11</strong>. (<a href="https://www.rws.com/about/ai-info/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Moravia acquisition</td>
+<td>An official RWS release confirms the acquisition of Moravia in <strong>November 2017</strong></td>
+<td>Announcement dated <strong>2018-10-12</strong>, reviewing the 2017 transaction. (<a href="https://www.rws.com/about/news/2018/rws-announced-winner-of-the-2018-aim-transaction-of-the-year-award/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>SDL acquisition</td>
+<td>An official RWS release confirms completion of the SDL acquisition in <strong>November 2020</strong>, expanding language services and technology capabilities</td>
+<td><strong>2020-11-13</strong>. (<a href="https://www.rws.com/about/news/2020/acquisition-of-sdl-by-rws-enhances-capabilities-in-language-services-and-technology/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>FY2025 scale</td>
+<td>The annual report lists <strong>7,649 FTE as of 2025-09-30</strong>; 52 offices, 31 countries; annual revenue <strong>£690.1m</strong></td>
+<td><strong>FY2025 annual report, accessed 2026-12-01</strong>. FTE means full-time equivalents, not the number of TrainAI side-job workers. (<a href="https://www.rws.com/media/images/RWS-2025-Annual-Report_tcm228-292218.pdf">rws.com</a>)</td>
+</tr>
+<tr>
+<td>2026 operating scale example</td>
+<td>Half-year revenue to 2026-03-31 was <strong>£360.3m</strong></td>
+<td>Half-year report published <strong>2026-06-11</strong>. This is not full-year revenue. (<a href="https://www.rws.com/media/images/RWS-HY26-Results-Statement-Final-260610_tcm228-298858.pdf">rws.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scale figures must be read by caliber.</strong> The FY2025 annual report lists <strong>200k+ data services community</strong>; official materials from November 2026 list <strong>400k freelancers</strong> across the whole business. The two are not the same statistical population, and neither supports an inference about how many active earners TrainAI has or whether tasks are plentiful. (<a href="https://www.rws.com/media/images/RWS-2025-Annual-Report_tcm228-292218.pdf">rws.com</a>)</p>
+<h3>1.2 What is TrainAI? How does it relate to RWS Moravia?</h3>
+<p><strong>Verified: TrainAI is a brand and service system.</strong> The launch release explicitly calls it the TrainAI brand; the official glossary page describes it as RWS's AI data services portfolio. <strong>Independent TrainAI legal entity: unverified. Whether it is a separate business unit in the current organization: unverified.</strong><br />
+<strong>Information date: 2023-02-28; glossary page accessed 2026-12-01.</strong> (<a href="https://www.rws.com/about/news/2023/launches-train-ai/">rws.com</a>)</p>
+<p>Moravia is a business acquired by RWS. The TrainAI recruiting FAQ lists both <code>rws.com</code> and <code>moravia.com</code> as official web/email domains, so receiving email from a Moravia domain is not necessarily impersonation; but the domain itself cannot prove that your contract will be signed by a particular Moravia entity.<br />
+<strong>Information date: 2018-10-12; FAQ accessed 2026-12-01.</strong> (<a href="https://www.rws.com/about/news/2018/rws-announced-winner-of-the-2018-aim-transaction-of-the-year-award/">rws.com</a>)</p>
+<h3>1.3 The actual contracting entity for contributors in Japan</h3>
+<p><strong>Unverified.</strong> No public document was found stating that all Japanese contributors uniformly work with one specific RWS entity.</p>
+<p>The official FAQ explains that the working relationship is governed by T&amp;Cs and an NDA; that does not mean there are no legal obligations, nor does it resolve the specific transacting entity for Japanese applicants.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>Determine it this way when applying, rather than guessing from the brand:</strong></p>
+<ul>
+<li>Check the full company name and registered address in the T&amp;Cs, NDA, and cooperation agreement you actually accept;</li>
+<li>Check the addressee and payment obligor on project orders / POs / invoices;</li>
+<li>Ask the company to explain whether the contracting entity, the invoice recipient, and the paying entity are the same;</li>
+<li>If they differ, obtain a written explanation.</li>
+</ul>
+<p>The above is this report's verification advice, not an obtained fact about Japanese contracts.</p>
+<p>—</p>
+<h2>2. How the Work Works</h2>
+<h3>2.1 Registration flow and the division between systems</h3>
+<p>Official materials support the following flow:</p>
+<ol>
+<li>Enter via the opportunities page on the TrainAI site, or apply to a role in the official jobs system;</li>
+<li>Select, according to your actual status, <strong>Private Individual, Sole Proprietor / Freelancer, or Company / Corporation</strong>;</li>
+<li>Fill in the application/registration details; the recruiting team contacts you about next steps;</li>
+<li>Complete screening, training, and assessments as the project requires;</li>
+<li>After registering, receive email invitations to suitable projects.</li>
+</ol>
+<p><strong>The minimum joining age is 18; joining is free, and the company states it will not ask applicants to pay any fee. Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<p>Three systems with different purposes must be distinguished:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Verified purpose</th>
+<th>What cannot yet be confirmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RWS Community</td>
+<td>FAQ, forum, and community information entry point</td>
+<td>A forum account cannot be equated with completed supplier onboarding</td>
+</tr>
+<tr>
+<td>Official Lever jobs system</td>
+<td>Role applications, CV and screening-material submission</td>
+<td>Successful submission does not mean hiring or that tasks exist</td>
+</tr>
+<tr>
+<td>RWS Workzone</td>
+<td>Managing profile details, submitting invoices, and similar cooperation administration</td>
+<td>Whether all TrainAI Japan projects use it: unverified</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/">community.rws.com</a>)</p>
+<h3>2.2 Account restrictions</h3>
+<p><strong>Verified community website rules:</strong></p>
+<ul>
+<li>Registration details must be accurate, complete, and kept up to date;</li>
+<li>Passwords, account information, and access rights must not be shared;</li>
+<li>The site must not be accessed by bots, crawlers, or other automated means without written permission.</li>
+</ul>
+<p><strong>But the following TrainAI work-account policies are unverified:</strong> how many accounts one person may hold, household restrictions, same-IP restrictions, VPN rules, cross-border login rules while travelling, and how existing translation-supplier accounts are merged. The community website terms must not be extended into rules for all client task platforms.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<h3>2.3 Identity verification</h3>
+<p>RWS's vendor verification privacy notice states explicitly:</p>
+<ul>
+<li>It may collect identity documents, selfies, short videos, and biometric data used for facial recognition;</li>
+<li>With explicit consent, identity verification is performed using <strong>CheckIn.com</strong>;</li>
+<li>If you do not consent to facial recognition, you may instead have a video meeting with RWS staff, showing your face and documents for visual checking; the notice says this alternative process does not collect or process the documents;</li>
+<li>After verification is complete, the related data is <strong>permanently deleted within 30 calendar days</strong>, with the Verified / Not Verified status retained for compliance and audit.</li>
+</ul>
+<p><strong>Notice last updated: 2026-01-19.</strong> This proves the verification mechanism above exists; it does not prove every Japanese project runs exactly the same process. (<a href="https://www.rws.com/legal/privacy/privacy-notice-vendor-verifications-trainai/">rws.com</a>)</p>
+<h3>2.4 Official examples of work types</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Official example</th>
+<th>Information date and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data collection / generation</td>
+<td>Text, audio, images, video; voice recording, dialogue generation</td>
+<td><strong>Accessed 2026-12-01</strong>. (<a href="https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/">rws.com</a>)</td>
+</tr>
+<tr>
+<td>Annotation / classification</td>
+<td>Marking, counting, and labelling objects in audio, video, and images; pairwise comparison</td>
+<td>Japanese AI Data Specialist, <strong>accessed 2026-12-01</strong>. (<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Search relevance evaluation</td>
+<td>Feedback on text, audio, image, and video search results</td>
+<td>Japanese search evaluation role, <strong>accessed 2026-12-01</strong>. (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>LLM / AI output evaluation</td>
+<td>Scoring, ranking, and A/B comparison of AI responses; flagging hallucinations or safety issues</td>
+<td>Simplified Chinese Data Specialist, <strong>accessed 2026-12-01</strong>. (<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Complex model evaluation</td>
+<td>Multi-turn dialogue comparison of two experimental models, evaluating personalization and explaining reasoning</td>
+<td>Official client case study, <strong>accessed 2026-12-01</strong>, no publication date shown. (<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These prove the services and roles exist; they <strong>do not prove you will obtain any of these tasks after registering</strong>.</p>
+<h3>2.5 Open grab-a-task market, or screening then matching?</h3>
+<p><strong>The main mechanism described officially is screening followed by matching and email invitation — not a public market where registering lets you freely take all tasks.</strong> The FAQ states explicitly that assessment results determine which projects/tasks you can be invited to, and the official site explains that after registering you periodically receive email invitations to suitable projects.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p>Once inside a specific client platform, whether tasks are first-come-first-served, released by queue, or assigned by an administrator has <strong>no verified unified rule</strong>.</p>
+<p>—</p>
+<h2>3. Assessments and Admission</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Verified result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assessment format</td>
+<td>The official FAQ lists language knowledge tests, general machine-learning task tests, and project-specific tests; they examine attention to detail, critical thinking, and performance on typical annotation tasks</td>
+</tr>
+<tr>
+<td>Japanese search role</td>
+<td>You must pass training modules and a client-made test before starting work</td>
+</tr>
+<tr>
+<td>More complex example</td>
+<td>The official model-personalization case includes a self-test, written-reasoning review, an entry exam, and trial work in a training queue</td>
+</tr>
+<tr>
+<td>Unified pass score</td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td>Unified exam length and question count</td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td>Retake count and interval</td>
+<td><strong>Unverified</strong>; no public evidence supports a unified "retake after a few days" rule</td>
+</tr>
+<tr>
+<td>Whether the initial exam is paid</td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td>Whether training and trial work are paid</td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td>Whether passing training guarantees tasks</td>
+<td><strong>Unverified</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: all sources above accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>Key distinction:</strong> "Training is provided" does not mean "training is paid"; "you can join the community with no experience" does not mean "you can work on projects without assessments." No official public document was found that settles the payment and retake rules above.</p>
+<p>—</p>
+<h2>4. Income Mechanism</h2>
+<h3>4.1 Per task or per hour?</h3>
+<p><strong>Both published calibers exist.</strong> The community FAQ describes payment per completed task, with each task's pay communicated in advance; some official job pages explicitly list hourly rates. TrainAI as a whole cannot be uniformly described as "all time is paid hourly."<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<h3>4.2 Officially published rate examples</h3>
+<p>The figures below come only from official job pages; no average income, monthly income, or effective take-home hourly rate is calculated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align: right;">Officially published rate</th>
+<th>Scope and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI Data Specialist — Japanese</strong></td>
+<td style="text-align: right;"><strong>18 USD/hour</strong></td>
+<td>The page's locations include Osaka and other Japanese cities; it also notes rates differ by country, and being in another country means a different rate. This is a job-advertisement rate, not a unified rate for all Japanese tasks</td>
+</tr>
+<tr>
+<td><strong>Search Engine Evaluator — Japanese (Japan)</strong></td>
+<td style="text-align: right;"><strong>Up to 15 USD/hour</strong></td>
+<td>A role for residents of Japan. "Up to" must not be written as a fixed 15 dollars</td>
+</tr>
+<tr>
+<td><strong>Data Specialist — Chinese Simplified (Hiring Globally)</strong></td>
+<td style="text-align: right;"><strong>9 USD/hour</strong></td>
+<td>The page title says global hiring, but the location field is Phnom Penh; it is unconfirmed whether this rate applies to residents of Japan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: all three pages accessed 2026-12-01, no publication dates shown.</strong> (<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</p>
+<p><strong>Hourly-billing details not yet verified:</strong> actual working time vs. system-certified time; whether waiting for tasks, reading guidelines, rework, and rejected tasks are paid; whether there is a per-task time cap. The written terms of the specific project govern.</p>
+<h3>4.3 Invoices and payment cycle</h3>
+<ul>
+<li><strong>Verified:</strong> Workzone can be used to submit invoices.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://www.rws.com/about/careers/freelance/workzone-sign-up-guide/">rws.com</a>)</li>
+<li><strong>Unverified:</strong> whether Japanese TrainAI projects uniformly use monthly, weekly, Net 30, or other terms; and whether the payment clock starts at task completion, acceptance, PO creation, or invoice submission.</li>
+<li><strong>Unverified:</strong> whether Private Individuals are uniformly settled automatically, and whether Freelancers must uniformly issue their own invoices.</li>
+</ul>
+<p>User posts in the official community have described different invoicing and payment flows by contributor category, but their authors are contributors, not confirmable policy publishers; this report therefore <strong>does not adopt their "30 days" and similar statements as an official payment cycle</strong>.<br />
+<strong>Absolute publication dates of the user posts unverified; accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/f/train-ai-others/59583/general-faq-answers/189046">community.rws.com</a>)</p>
+<h3>4.4 Payment channels available in Japan</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Official evidence from the Japanese role</th>
+<th>Minimum payout/withdrawal and fees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PayPal</strong></td>
+<td><strong>Verified:</strong> explicitly listed by the Japanese search role</td>
+<td>Minimum amount, fee bearing, currency, and exchange rules: <strong>unverified</strong></td>
+</tr>
+<tr>
+<td><strong>Bank account payment</strong></td>
+<td><strong>Verified:</strong> the same Japanese role explicitly lists Bank Account</td>
+<td>Which Japanese banks can receive it, payment currency, fees: <strong>unverified</strong></td>
+</tr>
+<tr>
+<td><strong>Bank wire / SWIFT</strong></td>
+<td><strong>Unverified</strong>. "Bank Account" alone does not prove international wire transfer is used</td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td><strong>Wise</strong></td>
+<td><strong>Unverified</strong></td>
+<td><strong>Unverified</strong></td>
+</tr>
+<tr>
+<td><strong>Tipalti</strong></td>
+<td>Mentioned in contributor posts, but no formal payment explanation for Japanese projects was verified</td>
+<td><strong>Unverified</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</p>
+<p>A distinction is needed here too: <strong>RWS's minimum payout, the payment processor's rules, and the rules for withdrawing from PayPal etc. into a Japanese bank are not the same thing.</strong></p>
+<p>—</p>
+<h2>5. Eligibility for Residents of Japan and Language Thresholds</h2>
+<h3>5.1 Is Japan an eligible region?</h3>
+<p><strong>Roles for residents of Japan are verified to exist, and Osaka is explicitly listed among the application locations.</strong> The Japanese search role's text requires currently living in Japan.</p>
+<p><strong>But a complete, unified TrainAI country/region admission list is unverified.</strong> A global coverage count does not mean every country can join every project.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26/apply">jobs.lever.co</a>)</p>
+<h3>5.2 Current official examples of Japanese roles, with the original language wording</h3>
+<p>"Current examples" here means the official pages still showed the roles and application entries at the time of this review; it <strong>does not mean the recruiting team has confirmed openings or task supply</strong>.</p>
+<h4>A. AI Data Specialist — Japanese</h4>
+<p>Original wording on the job page:</p>
+<blockquote>
+<p>"Native-level fluency in Japanese"<br />
+"English proficiency: B2 to C2"</p>
+</blockquote>
+<p>In other words:</p>
+<ul>
+<li><strong>Japanese at native-level fluency.</strong></li>
+<li><strong>English proficiency: B2 to C2.</strong></li>
+</ul>
+<p>The page lists remote, freelance, part-time arrangements of 10+ hours per week.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</p>
+<p><strong>Judgment for you:</strong> an N1 certificate is not an alternative qualification stated on the job page; whether you reach native-level Japanese is for the hiring side to assess. N1 is not converted into other language levels here.</p>
+<h4>B. Search Engine Evaluator — Japanese (Japan)</h4>
+<p>Original wording in the job page's language field:</p>
+<blockquote>
+<p>"English and Japanese proficiency."</p>
+</blockquote>
+<p>In other words: <strong>proficiency in both English and Japanese.</strong></p>
+<p>Original fragment of the English requirement:</p>
+<blockquote>
+<p>"B2 level (upper-intermediate) or higher."</p>
+</blockquote>
+<p>In other words: <strong>B2 level (upper-intermediate) or above.</strong></p>
+<p>The same page also states:</p>
+<blockquote>
+<p>"TOEIC Listening &amp; Reading: 785 to 940 total score."</p>
+</blockquote>
+<p>In other words: <strong>TOEIC Listening &amp; Reading total score: 785 to 940.</strong></p>
+<p><strong>Information date: accessed 2026-12-01. The correspondence above comes from the job page itself, not from this report's own conversion.</strong> (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</p>
+<p><strong>Judgment for you:</strong> if the 500 you provided is the same kind of TOEIC Listening &amp; Reading score, it falls below the range listed on the page. You should not directly judge yourself as meeting the English condition; whether the hiring side accepts an actual ability test, other proof, or exceptions is <strong>unverified</strong>.</p>
+<h3>5.3 Can the Chinese roles be joined remotely from Japan?</h3>
+<p><strong>An official Chinese role with a global-hiring title was found, but whether residents of Japan are permitted to join has not been independently verified.</strong></p>
+<p>Official page <strong>Data Specialist — Chinese Simplified (Hiring Globally)</strong>:</p>
+<ul>
+<li>The title says global hiring;</li>
+<li>The location field says Phnom Penh;</li>
+<li>The work includes evaluating, scoring, and improving AI outputs;</li>
+<li>The original language wording is:</li>
+</ul>
+<blockquote>
+<p>"Native-level fluency in Chinese Simplified"<br />
+"Proficient English reading and writing skills"</p>
+</blockquote>
+<p>In other words:</p>
+<ul>
+<li><strong>Simplified Chinese at native-level fluency.</strong></li>
+<li><strong>Proficient English reading and writing skills.</strong></li>
+</ul>
+<p><strong>Information date: accessed 2026-12-01; no publication date shown.</strong> (<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</p>
+<p>The conclusions are therefore:</p>
+<ul>
+<li><strong>Chinese roles exist: verified.</strong></li>
+<li><strong>An example of a Chinese remote role explicitly permitting residents of Japan: unverified.</strong></li>
+<li><strong>Whether the page's 9-dollar rate applies to Japanese applicants: unverified.</strong></li>
+<li>"Hiring Globally" must not be directly understood as free of any residence, payment, or project restrictions.</li>
+</ul>
+<p>Your native Chinese background fits this role better in language direction, but the English reading/writing requirement still exists.</p>
+<p>—</p>
+<h2>6. Reputation and Risks</h2>
+<h3>6.1 Third-party reviews — kept separate from official policy</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>What can be confirmed</th>
+<th>Degree of verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trustpilot: www.rws.com page</strong></td>
+<td>The page returned this time showed <strong>56 reviews</strong>; it is RWS's overall company page, not a pure TrainAI or Japanese-contributor sample</td>
+<td>Full texts were not obtained one by one; no reliable overall TrainAI score is reported. The platform itself states it does not fact-check reviews</td>
+</tr>
+<tr>
+<td><strong>Third-party aggregator aitrainer.work</strong></td>
+<td>Claims to derive <strong>1.57/5</strong> from <strong>37 Trustpilot reviews</strong>; also shows no verified worker reviews</td>
+<td>Its sampling, de-duplication, time range, and pure-TrainAI attribution are all <strong>not independently verified</strong>, and it cannot be treated as the same statistical caliber as the 56 reviews above</td>
+</tr>
+<tr>
+<td><strong>RWS Community user posts</strong></td>
+<td>One contributor self-reported payment waiting, unclear contributor categorization, and task fluctuation; replies also expressed dissatisfaction with communication</td>
+<td>Only that such statements exist can be confirmed; the amounts owed, causes, and whether they were ultimately resolved cannot. Different links are the same discussion and are not counted as separate samples</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: accessed 2026-12-01; absolute publication dates of the community posts unverified.</strong> (<a href="https://www.trustpilot.com/review/www.rws.com">trustpilot.com</a>)</p>
+<p><strong>The limited conclusion that can be drawn:</strong> the payment flow, contributor categorization, and support responsiveness deserve focused checking before applying. These samples cannot be used to compute late-payment rates, suspension rates, or Japanese contributor satisfaction, and they do not support asserting that RWS generally does not pay.</p>
+<h3>6.2 Account suspension and appeals</h3>
+<p>The RWS <strong>community website terms</strong> allow the company to restrict or terminate website access. But no unified TrainAI work-account suspension standard, notice period, appeal deadline, human-review guarantee, or settlement rule for completed tasks after suspension was verified this time.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<p>Officially provided contact routes include:</p>
+<ul>
+<li>Application questions: <strong>AICommunity@rws.com</strong></li>
+<li>Workzone issues for TrainAI vendors: <strong>TF_resourcing@rws.com</strong></li>
+<li>Workzone issues for freelancers: contact the talent manager designated at registration</li>
+</ul>
+<p>These are support entry points, <strong>not a verified formal suspension-appeal system</strong>.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</p>
+<h3>6.3 Confidentiality, work product, and data authorization</h3>
+<p><strong>Confidentiality obligations: verified to exist.</strong> The official FAQ explains that cooperation is governed by T&amp;Cs and an NDA, and the Japanese search role also requires signing and observing a project NDA. <strong>The specific confidentiality period, liability for breach, and whether external AI tools may be used: unverified.</strong><br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6806/about-train-ai">community.rws.com</a>)</p>
+<p><strong>Community-post licensing and paid work-product ownership must be kept separate:</strong></p>
+<ul>
+<li>The community terms impose a broad worldwide, perpetual, royalty-free, sublicensable licence over content shared on the community website;</li>
+<li>That is not a verified rights-transfer clause covering all paid annotation work product, recordings, or client data;</li>
+<li>The specific project's work-product ownership, client re-use, recording/portrait authorization, training use, and post-exit deletion rights are <strong>unverified</strong>.</li>
+</ul>
+<p><strong>Information date: accessed 2026-12-01.</strong> (<a href="https://www.rws.com/legal/terms-and-conditions/community-terms-conditions/">rws.com</a>)</p>
+<p>An official model-personalization case also required participants to consent to the client's AI accessing real personal data. This proves <strong>some projects may involve additional personal-data authorization</strong>; it does not mean all projects require providing private accounts or chat records.<br />
+<strong>Information date: accessed 2026-12-01.</strong> (<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</p>
+<h3>6.4 Other operational risks</h3>
+<ul>
+<li><strong>Sensitive content:</strong> the official Chinese role warns of possible exposure to sexual, political, violent, or offensive content. Confirm the content categories and the exit route before accepting a project.<br />
+<strong>Accessed 2026-12-01.</strong> (<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</li>
+<li><strong>Client-platform technical problems:</strong> official cases have recorded work lost to timeouts and rework caused by model changes. This cannot be generalized to all projects, but how loss and rework are billed should be confirmed.<br />
+<strong>Accessed 2026-12-01.</strong> (<a href="https://www.rws.com/artificial-intelligence/resources/tech-giant-trains-multilingual-ai-assistant/">rws.com</a>)</li>
+<li><strong>Impersonation recruiting:</strong> the company states joining is free; the official site recognizes the RWS/Moravia domains, while actual recruiting and verification may involve external services such as Lever and CheckIn.com. The safest course is to verify transitions starting from the official site's entry points, rather than judging "external domain" as fake or a display name as genuine.<br />
+<strong>Accessed 2026-12-01; verification notice updated 2026-01-19.</strong> (<a href="https://community.rws.com/community-hub/resources/rws-services-train-ai-others/trainai/w/faq/6805/recruiting-process">community.rws.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>7. Positioning, Three-Tier Judgment, and Application Advice</h2>
+<h3>7.1 The essential difference from the five other platforms</h3>
+<p><strong>Do not manufacture differences that do not exist.</strong> TrainAI clearly overlaps in business with TELUS Digital AI Community, DataForce, and Welo Data; the differences lie mainly in the operating entity, client projects, qualification screening, and contracts — not in one being "a proper company" and the others "grab whatever you like."</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Official positioning / core work</th>
+<th>Main difference from TrainAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>Testing websites and apps; testers are invited per test cycle</td>
+<td>Its core is software QA / product testing, while TrainAI's core is AI training data and evaluation; TesterWork also uses matching invitations, not a fully open grab market</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital AI Community</strong></td>
+<td>Language, annotation, search/ad evaluation, and other AI data roles</td>
+<td>A project-based talent community highly similar to TrainAI; it cannot be summarized as essentially different</td>
+</tr>
+<tr>
+<td><strong>DataForce by TransPerfect</strong></td>
+<td>Data-collection projects and short- and long-term roles</td>
+<td>Also belongs to AI data services and project recruiting; it includes on-site collection, so it cannot be uniformly described as a purely at-home platform</td>
+</tr>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>Improves AI models through human input and training data from freelance experts</td>
+<td>Its official positioning emphasizes expert contribution and model-capability improvement more; it still overlaps with TrainAI's LLM evaluation tasks</td>
+</tr>
+<tr>
+<td><strong>Welo Data</strong></td>
+<td>The AI training data brand launched by Welocalize</td>
+<td>Especially close to TrainAI in being "an AI data brand under a language-services group"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Information date: accessed 2026-12-01. The Welo Data brand announcement was in May 2024. The comparison above is organized from official positioning; it is not an income or stability ranking.</strong> (<a href="https://testerwork.com/">testerwork.com</a>)</p>
+<h3>7.2 Three-tier judgment</h3>
+<p>The following is this report's decision advice, not a hiring promise from the company.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Judgment</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recommended</strong></td>
+<td>You have already obtained a specific project suited to your Japanese residence and real language ability; the contracting entity, billing, acceptance, payment, and data authorization are all clear in writing; you can accept discontinuous tasks and treat it purely as supplementary income</td>
+</tr>
+<tr>
+<td><strong>Conditionally recommended</strong></td>
+<td>You want to register for free and explore opportunities; you are willing to confirm language and residence qualifications first and to cap the effort you invest in assessments; you do not depend on this income for fixed living costs</td>
+</tr>
+<tr>
+<td><strong>Not recommended</strong></td>
+<td>You urgently need stable, immediately-paid income; you cannot accept qualification assessments and waiting for tasks; you are unwilling to accept the identity verification / confidentiality obligations a project requires; or you intend to conceal your residence or exaggerate your language ability</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.3 Specific conclusions for you</h3>
+<p><strong>Recommended order: ask about qualifications first, then decide whether to invest in assessments.</strong></p>
+<ol>
+<li><strong>Japanese AI Data Specialist: should not be the first choice right now.</strong><br />
+   First ask whether non-native N1 holders are accepted, and how native-level ability is judged; the English B2–C2 condition also needs confirming. (<a href="https://jobs.lever.co/rws/726a3bbc-1a36-48a2-84eb-24a43f5af088">jobs.lever.co</a>)</li>
+<li><strong>Japanese search evaluation: confirm the English admission first; do not spend large amounts of time preparing directly.</strong><br />
+   The page already states the English requirement and its own TOEIC correspondence range; the current 500 cannot serve as evidence of meeting that condition. (<a href="https://jobs.lever.co/rws/e960893d-081d-410e-9888-392e06924c26">jobs.lever.co</a>)</li>
+<li><strong>The Chinese direction is more worth an email inquiry first.</strong><br />
+   A Chinese role with a global-hiring title has been found, but obtain written confirmation that residents of Japan may join before discussing rates and assessments. (<a href="https://jobs.lever.co/rws/92421e05-702f-4311-91ca-1a64c3dc1adf">jobs.lever.co</a>)</li>
+</ol>
+<p>The information date for all roles above is <strong>accessed 2026-12-01</strong>.</p>
+<h3>7.4 Who it suits, and the three traps beginners fall into</h3>
+<p><strong>Suited to:</strong> people who are meticulous, can follow complex guidelines, are willing to accept quality feedback, have the relevant language and cultural knowledge, and can treat project work as a supplementary opportunity whose supply is not guaranteed to be continuous.</p>
+<p><strong>The three most common judgment traps:</strong></p>
+<ol>
+<li><strong>Understanding "registration succeeded" as "I have obtained a side job."</strong><br />
+   Project matching, assessments, and task supply are still required.</li>
+<li><strong>Understanding the advertised hourly rate as pay for all invested time.</strong><br />
+   Whether exams, training, guideline reading, rework, and waiting time are billed is not yet verified.</li>
+<li><strong>Starting work without distinguishing cooperation status, contracting entity, and payment flow.</strong><br />
+   You should not infer your Japanese classification from tax examples on US job pages, nor fill in your own accounts following someone else's flow.</li>
+</ol>
+<h3>7.5 Questions to confirm with the company before applying</h3>
+<p>Send them in one batch and ask for answers per specific project:</p>
+<p><strong>Qualifications and region</strong>
+- I live in Osaka, Japan; I am a native Chinese speaker with Japanese N1 and TOEIC 500. Which current projects can I apply to?
+- Must Japanese roles be filled by native speakers, or are non-native speakers judged native-level by assessment accepted?
+- Does the globally-recruited Chinese role accept residents of Japan?
+- Are there restrictions on nationality, length of residence in Japan, travel, or cross-border logins?</p>
+<p><strong>Status and contract</strong>
+- Should I choose Private Individual or Freelancer? What criteria apply in Japan?
+- How should existing RWS / Moravia / Workzone accounts be handled?
+- What are the full company names of the contracting, invoice-receiving, and paying entities respectively?</p>
+<p><strong>Assessments and billing</strong>
+- What are the exam format, duration, and pass criteria?
+- Can a failed exam be retaken? How many times, and at what interval?
+- Are training, exams, trial work, and rework paid?
+- Is the hourly rate calculated on actual time or certified time? How are rejected tasks handled?</p>
+<p><strong>Payment</strong>
+- What are my Japanese project's actual rate, currency, and settlement cycle?
+- From which event does the payment clock start?
+- Must I issue invoices myself? When is a PO generated, and when can I invoice?
+- Which bank and PayPal methods can be selected in Japan?
+- Is Wise account information accepted? Is it a local transfer or SWIFT?
+- Who bears the minimum payout amount, fees, and exchange fees?
+- After project termination or account suspension, how is unsettled pay handled?</p>
+<p><strong>Rules and data</strong>
+- What restrictions apply to VPNs, multiple accounts in one household, and external AI tools?
+- What are the suspension grounds, the appeal entry point, deadlines, and human-review procedure?
+- Can the NDA, work-product ownership, and recording/portrait/personal-data authorizations be reviewed in advance?
+- Can sensitive content be refused or exited? Does exiting affect other projects?</p>
+<p><strong>Final judgment:</strong> the existence of RWS TrainAI's company and projects is supported by official evidence; but for you, there remains a clear distance between "Osaka roles exist" and "I can smoothly obtain permission and paid tasks right now." The most reasonable next step is to ask, free of charge, about specific qualifications and Japanese settlement conditions, rather than presuming income from advertised hourly rates. <strong>Retake rules, training billing, minimum payout, a unified Japanese contracting entity, and Japanese admission to the Chinese projects remain unverified this time.</strong></p>
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
