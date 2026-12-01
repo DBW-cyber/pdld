@@ -1,6 +1,6 @@
 {
  "artist": "FunnyKitten",
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "albums": [
   {
    "fk": 23,
@@ -8,10 +8,10 @@
    "romaji": "Danro no Soba",
    "type": "album",
    "release": "2026-12-01",
-   "spotify": null,
+   "spotify": "https://open.spotify.com/album/1TvOhU3upbBGXlFlNTRTXj",
    "cover": "covers/fk023.jpg",
-   "status": "upcoming",
-   "badge": "Dec 1"
+   "status": "released",
+   "badge": "New"
   },
   {
    "fk": 22,
@@ -19,10 +19,9 @@
    "romaji": "Yuki no Furu Yoru",
    "type": "album",
    "release": "2026-12-01",
-   "spotify": null,
+   "spotify": "https://open.spotify.com/album/4uQRoUdCpPsAxShrcX9ejK",
    "cover": "covers/fk022.jpg",
-   "status": "upcoming",
-   "badge": "Dec 1"
+   "status": "released"
   },
   {
    "fk": 21,
@@ -32,8 +31,7 @@
    "release": "2026-11-30",
    "spotify": "https://open.spotify.com/album/30dzjxNXyv4LRqeXvDfjm1",
    "cover": "covers/fk021.jpg",
-   "status": "released",
-   "badge": "New"
+   "status": "released"
   },
   {
    "fk": 20,
