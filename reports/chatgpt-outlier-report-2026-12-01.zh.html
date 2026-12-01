@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier 深度调查报告</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">报告链接集｜收录报告</div>
+  <h1>Outlier 深度调查报告</h1>
+  <div class="subtitle">评估对象：居住在日本大阪、希望通过海外远程众包平台获得 AI 训练类兼职工作的个人</div>
+  <div class="meta">调查基准日：2026年12月1日　｜　撰写人：ChatGPT　｜　中文原稿　｜　用途：内部研究档案、读者版改写依据</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="返回报告链接集">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">语言：<strong>中文</strong> ｜ <a href="chatgpt-outlier-report-2026-12-01.html">日本語</a> ｜ <a href="chatgpt-outlier-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>调查基准日：2026 年 12 月 1 日。</strong></p>
+<p><strong>结论先行：有条件推荐。</strong> 日本在住者属于 Outlier 公开允许参与的地区，官方也有把 Japan 列为可申请地点的日语及繁体中文岗位；但它应被视为<strong>任务供给不确定的自由职业渠道，而非稳定兼职职位</strong>。平台准入、项目准入、实际有任务和最终收款，是不同环节。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h3>阅读说明</h3>
+<ul>
+<li><strong>日期口径：</strong>以下未另列发布日期的网页，统一以 <strong>2026-12-01 查阅或检索到的公开内容</strong>为准；网页未标明发布时间，不代表内容刚刚更新。</li>
+<li><strong>证据区分：</strong>公司条款、官网、官方招聘页面用于核实规则；权威新闻标明报道日期；用户评价仅作为口碑线索。</li>
+<li><strong>招聘状态：</strong>能检索到旧招聘页，不等于目前仍开放申请。仅有搜索索引、无法重新打开确认的页面，明确标为“历史公开招聘记录／当前在招未核实”。</li>
+<li><strong>身份说明：</strong>本助手所在产品与 Outlier 有关联；以下结论依据公开证据，不把平台宣传或关联关系视为可靠性背书。</li>
+<li>文中的来源引用均可点击打开；另提供必要的官方入口链接。</li>
+</ul>
+<p>—</p>
+<h2>1. 公司与运营主体</h2>
+<h3>1.1 Outlier 与 Scale AI 的关系、合同主体</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>核实结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outlier 的性质</td>
+<td>官网明确称其为 <strong>由 Scale AI 运营的平台</strong>，不是仅凭名称即可认定的独立法人。</td>
+</tr>
+<tr>
+<td>当前公开合同主体</td>
+<td>《Terms of Use》开头列明 <strong>Scale AI, Inc.，一家 Delaware corporation，以及其关联主体，包括以 Outlier AI 名义经营的 Smart Ecosystem Inc.</strong>，共同定义为 Company。</td>
+</tr>
+<tr>
+<td>历史主体</td>
+<td>2023 年旧条款将合同对方写为 <strong>Smart Ecosystem, Inc.，Delaware corporation</strong>。因此，不宜继续把旧版本主体当作当前唯一合同方。</td>
+</tr>
+<tr>
+<td>公司登记层面的独立核验</td>
+<td>本次未取得两家公司的登记证明、登记编号或完整关联股权登记资料：<strong>未核实</strong>。当前主体结论主要依据官方法律文件。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：</strong>现行条款标示生效日 <strong>2026-05-11</strong>；旧条款日期 <strong>2023-05-15</strong>。现行条款页底部另有“Last revised on: March 13, 2026”，与顶部日期并列存在；本报告以顶部生效日期标识版本，不自行解释两者差异。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>对你的意义：</strong>注册时应保存实际接受的条款版本；如账户另提供项目协议或独立承包协议，核对其中合同方，不要只看“Outlier”品牌名。</p>
+<h3>1.2 Scale AI 的成立、总部及规模</h3>
+<ul>
+<li><strong>成立年份：2016 年；总部：美国旧金山。</strong>这两项由 Scale 的公司公告确认。</li>
+<li>业务包括 AI 训练数据服务，以及面向企业、公共部门的 AI 应用建设、部署和监督服务。</li>
+<li><strong>2024 年收入约 8.70 亿美元</strong>：Reuters 于 <strong>2025-06-13</strong>援引消息人士报道，属于<strong>媒体报道数字，不是本次取得的审计财报</strong>。</li>
+<li>当前员工总数、2026 年营收、Outlier 活跃接单人数：<strong>未核实</strong>，不以注册人数或营销展示数字代替实际工作供给。(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ul>
+<h3>1.3 2025 年 Meta 入股与创始人变动</h3>
+<p><strong>已公开确认的事实：</strong></p>
+<ol>
+<li>Scale 于 <strong>2025-06-12</strong>宣布 Meta 投资，交易对应 Scale 估值<strong>超过 290 亿美元</strong>；公告称 Meta 持有少数股权，Scale 保持独立。</li>
+<li>CNBC 于 <strong>2025-06-13</strong>更新报道：投资额 <strong>143 亿美元</strong>，持股 <strong>49%</strong>，Scale 发言人称 Meta <strong>没有投票权</strong>。</li>
+<li>创始人兼当时 CEO <strong>Alexandr Wang 加入 Meta</strong>，继续担任 Scale 董事；Scale 公告任命 <strong>Jason Droege 为临时 CEO</strong>。这里描述的是当时事件，不把“临时 CEO”当作已经重新核实的现任职务。(<a href="https://www.businesswire.com/news/home/20250612873954/en/Scale-AI-Announces-Next-Phase-of-Companys-Evolution">businesswire.com</a>)</li>
+</ol>
+<p><strong>对 Outlier 的公开影响：</strong></p>
+<ul>
+<li>Reuters 于 <strong>2025-06-13</strong>报道 Google 等客户拟减少或转移 Scale 业务；这是消息人士报道，不是 Outlier 项目供给统计。(<a href="https://www.streetinsider.com/Reuters/Exclusive-Google%2C+Scale+AIs+largest+customer%2C+plans+split+after+Meta+deal%2C+sources+say/24937042.html">streetinsider.com</a>)</li>
+<li>UPI 于 <strong>2025-07-16</strong>报道 Scale 裁减 <strong>200 名员工</strong>，并不再使用 <strong>500 名承包人员</strong>；报道引用的解释包括此前 GenAI 扩张过快及市场需求变化。<strong>报道没有把这些承包人员明确全部识别为 Outlier 贡献者。</strong>(<a href="https://www.upi.com/Top_News/US/2025/07/16/Scale-AI-lays-off-14-staffs-after-Meta-took-stake/4661752702358">upi.com</a>)</li>
+<li>Meta 交易导致大阪贡献者任务量、日语项目费率或付款制度发生何种具体变化：<strong>未核实</strong>。不能从母公司客户变化直接推算你的兼职机会。</li>
+</ul>
+<p>—</p>
+<h2>2. 工作机制</h2>
+<h3>2.1 注册入口与流程</h3>
+<p>官方入口：</p>
+<ul>
+<li><a href="https://outlier.ai/">Outlier 官网</a></li>
+<li><a href="https://app.outlier.ai/opportunities">官方机会列表</a></li>
+<li><a href="https://app.outlier.ai/en/expert/opportunities/4420582005">日语写作岗位示例</a></li>
+</ul>
+<p>公开流程为：<strong>建立个人资料 → 身份确认 → 技能验证 → 项目工作</strong>；一般平台 onboarding 后，还可能需要项目专属 onboarding。官网要求准备居住国有效身份证件及手机、履历，以及体现教育和工作经历的 LinkedIn 资料。<strong>是否接受你的具体日本证件组合，应以实际验证界面或客服确认，不能由“日本可参与”推定。</strong>(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>账号规则：</strong>现行条款要求一个人仅持有一个账号，收款账户须为本人名下；账号被暂停或终止后，未经明确许可不得另建账号。条款同时覆盖 Outlier、Remotasks、HFC 等贡献者服务，不能把不同品牌理解为可随意重复注册的独立体系。
+<strong>信息日期：2026-05-11 生效条款。</strong>(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+<h3>2.2 工作类型与官方实例</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>官方介绍／招聘实例</th>
+<th>状态与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示词、标准答案编写</td>
+<td>官网介绍：设计有挑战性的问题，并写出正确答案，以检验和改善模型</td>
+<td>当前官网介绍，不代表任何领域都有任务。(<a href="https://outlier.ai/">outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>回答评分、排序、改进</td>
+<td>Coding 社区入口介绍 review、rate、improve AI responses</td>
+<td>属于报名与匹配入口，不保证马上获得项目。(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>编程</td>
+<td>官方软件工程岗位：编写计算机科学问题、评价和排序 AI 生成代码；举例 Java、Python、JavaScript／TypeScript、C++ 等</td>
+<td>该岗位内容可检索；其中还有特定英语要求，应逐岗位核对。(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>官方日本数学岗位：核实数学文本、编写和回答数学问题、评价模型答案</td>
+<td><strong>历史公开招聘记录；当前在招未核实。</strong>(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>STEM／生物学</td>
+<td>官方 Biology 岗位：核实专业文本、编写生物问题、评价答案</td>
+<td><strong>历史公开招聘记录；当前在招未核实。</strong>页面还存在明显模板措辞不一致。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372905005?gh_src=fd1800855us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>写作、日语</td>
+<td>日语写作页：排序回答、按主题写短篇故事、核实事实</td>
+<td>页面列 Japan 为可申请地点。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>中文</td>
+<td>台湾繁体中文写作页：排序、短篇故事、事实核查</td>
+<td>页面列 Japan；需符合繁体中文项目要求。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>其他语言／语音</td>
+<td>当前语言列表有法语、丹麦语、中文及粤语语音等机会</td>
+<td>各岗位地点不同；例如中文语音入口标为 Singapore，不能自动用于日本。(<a href="https://app.outlier.ai/en/expert/opportunities?location=All&amp;type=language">app.outlier.ai</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 匹配与项目制特点</h3>
+<p>公开资料表明，平台依据个人背景和技能筛查进行匹配，并在合适项目出现时联系贡献者；项目长度随客户需要变化。<strong>没有公开的固定派单数量、等待上限或连续工作保障。</strong>(<a href="https://outlier.ai/about-us">outlier.ai</a>)</p>
+<p>项目结束、项目移除与账号停用应区别理解：</p>
+<ul>
+<li><strong>项目结束：</strong>官网称可有机会加入后续项目，不等于自动续单。</li>
+<li><strong>因违规移出任务：</strong>社区规则明确允许移除任务、禁用账号或施加其他限制。</li>
+<li>各项目质量分数对应的移除门槛、空窗后重新匹配时限：<strong>未公开／未核实</strong>。(<a href="https://outlier.ai/about-us">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h2>3. 考核与准入</h2>
+<h3>3.1 已公开与未公开的测试规则</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>核实程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简历筛选</td>
+<td>官方说明按领域最低要求审核。</td>
+</tr>
+<tr>
+<td>技能筛查</td>
+<td>官方确认有 skill screenings。</td>
+</tr>
+<tr>
+<td>项目资格测试</td>
+<td>官方说明需阅读项目规则并完成 assessment tasks。</td>
+</tr>
+<tr>
+<td>编程／数学／语言的统一题型、题量与时限</td>
+<td><strong>未公开</strong>。不能把某人的测试经历当作全平台流程。</td>
+</tr>
+<tr>
+<td>统一及格分、通过率</td>
+<td><strong>未公开</strong>。</td>
+</tr>
+<tr>
+<td>重考次数、冷却期、重新申请政策</td>
+<td>本次公开官方资料中<strong>未核实</strong>。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅，FAQ 未注明更新日。</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>学位也不是全平台统一门槛：官网通常强调本科程度专业能力，但 FAQ 明确说某些项目无需学位，另一些要求学士、硕士或博士。应以具体岗位资格为准。(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h3>3.2 “母语级”措辞：日语与中文</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>官方页面</th>
+<th>实际措辞</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日语写作</td>
+<td>「日本語が堪能な実力のあるライター」</td>
+<td>强调日语熟练及写作能力；<strong>该页没有直接写“必须日语母语者”</strong>。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>日语 Android AI 评估</td>
+<td>“Native-level or highly fluent Japanese”</td>
+<td>接受母语级或高度流利日语，不能改写为只接受日本国籍。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>台湾繁体中文写作</td>
+<td>「具備繁體中文流利程度的優秀作家」</td>
+<td>强调繁体中文流利程度和写作，不等于只要会普通话即可。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>简体中文写作的统一母语要求</td>
+<td>本次未取得可充分核实的现行官方正文</td>
+<td><strong>未核实</strong>。不借用第三方转载补成官方标准。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>额外注意：</strong>日语 Android 页顶部摘要误写“fluent French speakers”，而正文要求日语，属于公开页面内部不一致。申请前应要求澄清，而不是自行选取较有利的解释。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h2>4. 收入机制</h2>
+<h3>4.1 计酬方式</h3>
+<ul>
+<li>官方确认<strong>按小时或按任务</strong>支付，并在项目开始前显示费率。</li>
+<li>费率受专业能力、项目复杂度、地点等影响；招聘页还列技能评估、项目需要及学历。</li>
+<li>公开岗位普遍使用“美元／小时”表达，但平台未公布按小时与按任务的业务占比，所以<strong>哪一种占主体量：未公开</strong>。</li>
+<li>一般 onboarding、学习规则和所有考核时间是否全部付费：<strong>未核实</strong>；不能把广告小时费率乘以全部投入时间。(<a href="https://outlier.ai/faq">outlier.ai</a>)</li>
+</ul>
+<h3>4.2 官方公开费率实例——不是平台普遍水平</h3>
+<p>下表美元均为 <strong>USD</strong>；页面未标发布时间，除历史索引外按调查日所见内容记录。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>领域／页面</th>
+<th>公开金额及口径</th>
+<th>日期和适用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日语写作</td>
+<td>页面称核心项目<strong>平均约 $31／小时</strong></td>
+<td>2026-12-01 查阅；是该岗位页面的声明，不是你可获得的报价。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>台湾繁体中文写作</td>
+<td>页面称核心项目<strong>平均 $22.5／小时</strong></td>
+<td>2026-12-01 检索；地点包括 Japan；非全中文项目统一价。(<a href="https://app.outlier.ai/expert/opportunities/4498014005?refer=">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>编程专家岗位</td>
+<td>核心项目 <strong>$25–50／小时</strong></td>
+<td>2026-12-01 检索；仅该岗位公开范围。(<a href="https://app.outlier.ai/en/expert/opportunities/4476590005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td>日本数学专家</td>
+<td>页面称日本核心项目<strong>平均 $31／小时</strong></td>
+<td>历史官方招聘索引；发布日期和当前开放状态<strong>未核实</strong>。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4477074005?gh_src=1ada165f5us">job-boards.greenhouse.io</a>)</td>
+</tr>
+<tr>
+<td>数学专家，列美国、加拿大、英国等地点</td>
+<td>核心项目 <strong>$30–50／小时</strong></td>
+<td>历史官方招聘索引；不用于推定日本报价。(<a href="https://job-boards.greenhouse.io/outlier/jobs/4372708005?li_fat_id=99eefa19-41b3-4a50-babd-0830a4080c7b">job-boards.greenhouse.io</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些招聘页同时提示：项目初期 onboarding 等<strong>非核心工作可能采用较低费率</strong>，具体以项目支付条件为准。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<p><strong>值得特别警惕的矛盾：</strong>日语 Android 页顶部显示“最高 $31／小时”，正文 Payment 却写核心工作“最高 $8／小时”。两者无法据公开页面协调，故该岗位的确定适用费率应标为 <strong>未核实</strong>，不要按 $31 预算。(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<h3>4.3 支付、提现与奖金</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>公开机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>支付渠道</td>
+<td>FAQ 列 <strong>PayPal、AirTM、ACH bank transfer</strong>；日语／繁体中文岗位列 PayPal 和 AirTM。</td>
+</tr>
+<tr>
+<td>平台支付周期</td>
+<td><strong>每周二处理</strong>，覆盖此前周二至周一、按 UTC 截止的工作。</td>
+</tr>
+<tr>
+<td>银行到账时间</td>
+<td>不等于平台处理日；取决于收款服务及审查。</td>
+</tr>
+<tr>
+<td>Outlier 最低支付／提现额</td>
+<td><strong>未公开／未核实</strong>。</td>
+</tr>
+<tr>
+<td>奖金</td>
+<td>有些项目提供 incentives；不保证每个项目都有。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>信息日期：2026-12-01 查阅。</strong>(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>日语 Android 页把 <strong>Missions</strong> 描述为类似 surge pricing 的额外激励，并展示过去六个月统计；但没有足以证明你可获得固定加成的统一任务条件。<strong>本报告不把这类历史统计纳入个人收入预测。</strong>(<a href="https://app.outlier.ai/opportunities/4729399005">app.outlier.ai</a>)</p>
+<p>—</p>
+<h2>5. 日本在住者的可参与性</h2>
+<h3>5.1 日本是否在允许范围内？</h3>
+<p><strong>是，平台层面的地区资格已确认。</strong></p>
+<p>《Flexible Working Guidelines》生效日 <strong>2026-07-15</strong>，允许工作国家列表明确包含 <strong>Japan</strong>。同时说明客户可另设国家、地区或州限制，注册时可能验证地点，并将其设为 Primary Location；不得用 VPN 掩盖位于受限制国家的事实。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<p>因此：</p>
+<blockquote>
+<p>日本可参与 ≠ 所有岗位可申请 ≠ 通过测试即可获得工作。</p>
+</blockquote>
+<p>日语写作和台湾繁体中文写作页均明确列出 Japan；但某些其他入口不列日本。大阪在住者应按<strong>实际居住地</strong>申请，不按语言、国籍或支付账户所在地选国家。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+<h3>5.2 收款到日本：可核实的路径</h3>
+<p><strong>证据最清楚的路径是：Outlier → 本人 PayPal → 本人日本银行账户。</strong></p>
+<ul>
+<li>Outlier 日语岗位支持 PayPal。</li>
+<li>PayPal 日本帮助页确认，登记日本银行账户并完成本人确认后，可以提取余额。</li>
+<li>PayPal 页面列日本银行最低引出金额为 <strong>251 日元</strong>，标准转账可能需 <strong>3–6 个工作日</strong>。这些是 <strong>PayPal 规则，不是 Outlier 最低支付额</strong>。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</li>
+<li>PayPal 日本的个人经营者账户帮助页说明，收款和引出余额涉及本人确认，海外交易还涉及 My Number 提交要求；应核对自己账户类别的适用流程。(<a href="https://pep.paypal.com/jp/digital-wallet/support/ekyc-soleprop">pep.paypal.com</a>)</li>
+</ul>
+<p>AirTM 到本人日本银行的具体官方支持路径、费用及成功条件，本次 <strong>未核实</strong>。FAQ 写有 ACH，也不足以证明可直接汇入日本银行。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p><strong>实务建议：</strong>先完成适用的收款验证，待实际首笔付款到账后，再评估继续投入；把外汇转换、支付服务费用和未付费准备时间计入成本，而不是只看美元小时价。</p>
+<h3>5.3 在留资格</h3>
+<p>平台允许日本参与，不代表日本入管允许你从事该工作。Outlier 明确不提供签证赞助，要求贡献者自行确保居住国工作授权。(<a href="https://outlier.ai/faq">outlier.ai</a>)</p>
+<p>日本出入国在留管理厅公开说明：</p>
+<ul>
+<li>从事现有在留资格范围外的有报酬活动，可能需要事先取得<strong>资格外活动许可</strong>。</li>
+<li>永住者、定住者等不属于同样的工作活动限制。</li>
+<li>留学、家族滞在等包括许可常见条件为<strong>每周 28 小时以内</strong>。</li>
+<li><strong>个人事业主活动、难以客观确认工作时间的活动</strong>被列为个别许可的适用例子。不能自行认定“网上接海外任务，所以有 28 小时许可就一定足够”。(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</li>
+</ul>
+<p><strong>你的具体资格是否覆盖 Outlier：未核实。</strong>建议携带合同、任务说明和计时方式向大阪管辖入管或具资格的专业人士确认。</p>
+<h3>5.4 日本税务</h3>
+<ul>
+<li>国税厅 No.1900，<strong>2026-04-01 法令口径</strong>：符合其列明条件的工资所得者，工资及退职所得以外所得合计超过 <strong>20 万日元</strong>，需要所得税确定申告。这个条件不是适用于所有人的统一免税额。(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?cid=main">nta.go.jp</a>)</li>
+<li>大阪市 <strong>2026-11-27</strong>更新的申告页列明，个人业务合同报酬、副业报酬等可能需要市民税／府民税申告；<strong>所得税不必申告不等于居民税不必申告</strong>。如果你住在大阪府其他市町村，应查实际居住自治体规则。(<a href="https://www.city.osaka.lg.jp/zaisei/page/0000668703.html">city.osaka.lg.jp</a>)</li>
+<li>你的所得属于事业所得还是杂所得、外币换算及必要费用如何处理：本报告不作个案认定，<strong>未核实</strong>。</li>
+</ul>
+<p>—</p>
+<h2>6. 口碑与风险</h2>
+<h3>6.1 第三方口碑——与官方事实分开</h3>
+<p><strong>Trustpilot：</strong></p>
+<ul>
+<li>调查日检索到页面显示 <strong>5,833 条评价</strong>。</li>
+<li>本次可读取内容未可靠显示实际 TrustScore：<strong>当前评分未核实</strong>。</li>
+<li>Outlier 自己主页展示“4.1/5”，但这是官网展示，不作为独立核实的当前 Trustpilot 分数。(<a href="https://www.trustpilot.com/review/outlier.ai">trustpilot.com</a>)</li>
+</ul>
+<p>本次无法充分读取 Trustpilot 评论正文，因此<strong>不能可靠统计“主要投诉”的排名或比例</strong>。以下仅列可定位的 Reddit 用户帖线索：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>线索</th>
+<th>帖子日期／来源</th>
+<th>核实程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未收到银行付款</td>
+<td>2025-04-04，用户帖 <em>Haven’t received money into my bank account</em></td>
+<td>仅核实存在该投诉标题；到账情况、责任方及后续解决<strong>未核实</strong>。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jrbouh/havent_received_money_into_my_bank_account/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>Outlier／AirTM 未付款</td>
+<td>2025-04-21，用户帖 <em>Outlier/AirTM haven’t paid</em></td>
+<td>用户陈述，不证明平台普遍拖欠，也无法区分平台与支付服务问题。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1k48y1h/outlierairtm_havent_paid_do_i_continue_working/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>被移出项目</td>
+<td>2025-01-09，用户帖 <em>Absurd Project Removal</em></td>
+<td>存在投诉线索；移除原因与是否错误<strong>未核实</strong>。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1hxohwe/absurd_project_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>找不到项目管理联系渠道</td>
+<td>2025-04-15，用户帖 <em>How to find QM after removal?</em></td>
+<td>仅为联系困难线索，不足以统计客服响应速度。(<a href="https://www.redditmedia.com/r/outlier_ai/comments/1jzygwc/how_to_find_qm_after_removal/">redditmedia.com</a>)</td>
+</tr>
+<tr>
+<td>账号停用、客服不回复</td>
+<td>本次未取得可充分核实的具体原帖正文</td>
+<td><strong>未核实</strong>；不编写发生率。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是历史个案，存在自选择偏差，<strong>不能用来计算你的停用概率或收款成功率</strong>。</p>
+<h3>6.2 官方条款及隐私风险</h3>
+<p><strong>信息日期：条款与社区规则 2026-05-11 生效；屏幕监控通知 2026-08-19 生效。</strong></p>
+<ul>
+<li><strong>停用及付款：</strong>条款允许立即限制或终止账号；调查违规时可延迟／暂停付款，认定违规则可能不付部分或全部累计金额。条款也写有已完成任务的最终付款规定，不能单独引用它来保证任何争议款项必付。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>申诉：</strong>条款提供 dashboard support chatbot；本次未核实公开统一的停用申诉流程、复审时限或恢复保证。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>成果权利与保密：</strong>任务成果的全球权利被约定转让给公司；任务材料、内容及成果受保密条款约束。不要未经许可用于公开作品集或发到外部讨论区。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</li>
+<li><strong>屏幕监控：</strong>指定项目、面试或课程可能启用监控；通知说明会采集屏幕截图，特定情况下录像，停止分享屏幕会暂停计时与付费时间。并非可以假定所有工作仅记录最终提交文本。(<a href="https://app.outlier.ai/legal/screen-monitoring">app.outlier.ai</a>)</li>
+<li><strong>地点合规：</strong>项目地区限制和 VPN 禁止规避要求仍适用，旅行或搬迁前应核对规则。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</li>
+</ul>
+<p>—</p>
+<h2>7. 定位与结论</h2>
+<h3>7.1 与 TesterWork、TELUS、DataForce 的本质区别</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>主要工作对象与交付物</th>
+<th>与 Outlier 的区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>模型回答、专业问题、代码、语言内容；交付评价、排序、标准答案及改进内容</td>
+<td>重点是利用个人语言或专业判断改善生成式 AI。(<a href="https://app.outlier.ai/opportunities/4705643005">app.outlier.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>App／网站；交付缺陷报告或执行测试用例</td>
+<td>核心是软件 QA。官方支付政策区分获批准的 bug 和固定测试用例报酬；重复 bug 仅首个获批者付款。(<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS AI Community</strong></td>
+<td>搜索结果、内容质量与 AI 技术评测；具体按项目规范</td>
+<td>搜索评测岗位更侧重相关性、质量及研究判断；不能据此认定 TELUS 只做搜索评测。(<a href="https://www.telusinternational.ai/cmp/public/jobs/available/128800">telusinternational.ai</a>)</td>
+</tr>
+<tr>
+<td><strong>DataForce／TransPerfect</strong></td>
+<td>语音、图像、视频、文本采集与标注，也做评估、生成式 AI 训练</td>
+<td>数据服务范围更广，既有数据采集，也有专业评测；与 Outlier 存在业务重叠，不是完全不同赛道。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>比较日期：2026-12-01 查阅。</strong>以上比较的是工作性质，不是收入高低或稳定性排名。</p>
+<h3>7.2 三档判断</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>适用情况</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推荐</strong></td>
+<td>仅作为低依赖度的专业实践渠道，且工作授权、项目资格、收款均已确认</td>
+<td>能接受没有任务的阶段，不把它用于固定生活支出。</td>
+</tr>
+<tr>
+<td><strong>有条件推荐——本报告对你的总体判断</strong></td>
+<td>大阪在住，希望尝试日语／中文／专业领域兼职</td>
+<td>日本地区资格和相关岗位有依据；但实际报价、任务供给、考核及收款仍需账户层面验证。</td>
+</tr>
+<tr>
+<td><strong>不推荐</strong></td>
+<td>需要稳定月收入，或在留许可不明确、无法接受身份／屏幕验证</td>
+<td>平台的匹配与项目制不能满足稳定收入预期；日本法律资格也不能由平台替你确认。</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述是本报告的评估意见，依据地区规则、项目匹配机制及日本入管规则作出，不是平台承诺。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+<h3>7.3 适合什么人？</h3>
+<p>更适合：具备实际写作、翻译、编程、数学或 STEM 能力，能理解项目规则、独立核实事实，并愿意按具体任务要求工作的人。官网同时强调平台沟通所需英语能力；“无需 AI 工作经验”不等于无需语言或专业能力。(<a href="https://outlier.ai/">outlier.ai</a>)</p>
+<h3>7.4 新手最容易踩的三个坑</h3>
+<ol>
+<li>
+<p><strong>把广告费率当实际有效时薪。</strong>
+   区分核心任务、考核／学习时间、任务空窗和支付费用；遇到同页费率矛盾先确认，不自行选较高数字。(<a href="https://app.outlier.ai/en/expert/opportunities/4420582005">app.outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>把“日本允许参与”当作“所有项目及在留资格都允许”。</strong>
+   国家列表、岗位地点和个人工作授权是三层不同条件。(<a href="https://outlier.ai/legal/flexible-working-guidelines">outlier.ai</a>)</p>
+</li>
+<li>
+<p><strong>遇到失败就重建账号，或把任务资料发到外部求助。</strong>
+   这可能触及单账号与保密规则。应走官方支持渠道，保存不含机密任务内容的协议、费率和付款记录。(<a href="https://outlier.ai/legal/terms-of-use">outlier.ai</a>)</p>
+</li>
+</ol>
+<p>—</p>
+<h2>最终建议：先完成验证，再决定投入</h2>
+<p>对你而言，较稳妥的试用顺序是：</p>
+<p><strong>确认在留工作授权 → 选择明确列 Japan 的岗位 → 核对实际测试与付费条件 → 完成收款验证 → 观察真实任务和首笔到账 → 再判断是否值得继续。</strong></p>
+<p>本次已核实平台关系、日本地区支持、部分语言岗位及支付机制；仍不足以核实的关键内容包括：<strong>当前 Trustpilot 分数及投诉比例、统一考核／重考政策、你的实际费率与任务量、AirTM 到日本的具体收款路径，以及你的个案在留和税务处理。</strong>这些缺口意味着 Outlier 可以试作补充渠道，但不应在验证前纳入固定收入预算。</p>
+</div>
+<footer>
+<p>※本报告为撰写人（ChatGPT）的观点，不保证内容准确。</p>
+<p><a href="../reports.html">&larr; 返回报告链接集</a></p>
+</footer>
+</main>
+</body>
+</html>
