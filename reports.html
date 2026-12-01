@@ -67,6 +67,12 @@
   <h1 id="pageTitle">レポートリンク集</h1>
   <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
 
+  <a class="card" id="card7" href="reports/chatgpt-telus-report-2026-12-01.html">
+    <div class="ttl" id="r7ttl">TELUS Digital 深度調査レポート</div>
+    <div class="meta" id="r7meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
+    <div class="desc" id="r7desc">TELUS Digital（旧 TELUS International）のリモートクラウドソーシング評価業務を深度調査。結論は「条件付きで推奨」。2025年10月31日に TELUS の完全子会社となり非公開化（TIXT は上場廃止）。日本の岗位の報酬には公式に公開された数字があるが（Online Data Analyst 約1,840円／時間相当、Quality Assurance Rater 3,664.80円／時間）、いずれもタスク単位の報酬で、保証された時給ではない。日本の岗位には英語力と連続5年の日本居住などの門戸がある。</div>
+  </a>
+
   <a class="card" id="card6" href="reports/chatgpt-testerwork-report-2026-12-01.html">
     <div class="ttl" id="r6ttl">TesterWork 深度調査レポート</div>
     <div class="meta" id="r6meta"><span class="tag">レポート</span>2026年12月1日 · ChatGPT</div>
@@ -112,6 +118,10 @@ var I18N = {
     docTitle: "レポートリンク集",
     pageTitle: "レポートリンク集",
     sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+        r7href: "reports/chatgpt-telus-report-2026-12-01.html",
+    r7ttl: "TELUS Digital 深度調査レポート",
+    r7meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
+    r7desc: "TELUS Digital（旧 TELUS International）のリモートクラウドソーシング評価業務を深度調査。結論は「条件付きで推奨」。2025年10月31日に TELUS の完全子会社となり非公開化（TIXT は上場廃止）。日本の岗位の報酬には公式に公開された数字があるが（Online Data Analyst 約1,840円／時間相当、Quality Assurance Rater 3,664.80円／時間）、いずれもタスク単位の報酬で、保証された時給ではない。日本の岗位には英語力と連続5年の日本居住などの門戸がある。",
         r6href: "reports/chatgpt-testerwork-report-2026-12-01.html",
     r6ttl: "TesterWork 深度調査レポート",
     r6meta: '<span class="tag">レポート</span>2026年12月1日 · ChatGPT',
@@ -142,6 +152,10 @@ var I18N = {
     docTitle: "报告链接集",
     pageTitle: "报告链接集",
     sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+        r7href: "reports/chatgpt-telus-report-2026-12-01.zh.html",
+    r7ttl: "TELUS Digital 深度调查报告",
+    r7meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
+    r7desc: "对 TELUS Digital（原 TELUS International）远程众包评测业务的深度调查。结论「有条件推荐」：该公司已于 2025 年 10 月 31 日被 TELUS 全资收购并私有化（TIXT 已退市）；日本岗位报酬已有官方公开数字（Online Data Analyst 约 1,840 日元／小时等值、Quality Assurance Rater 3,664.80 日元／小时），但均为按任务计酬、非保证时薪；日本岗位要求英语能力与连续居住 5 年等门槛。",
         r6href: "reports/chatgpt-testerwork-report-2026-12-01.zh.html",
     r6ttl: "TesterWork 深度调查报告",
     r6meta: '<span class="tag">报告</span>2026年12月1日 · ChatGPT',
@@ -172,6 +186,10 @@ var I18N = {
     docTitle: "Report Index",
     pageTitle: "Report Index",
     sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+        r7href: "reports/chatgpt-telus-report-2026-12-01.en.html",
+    r7ttl: "TELUS Digital In-Depth Research Report",
+    r7meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
+    r7desc: "An in-depth investigation of TELUS Digital's (formerly TELUS International) remote crowdwork evaluation business. Verdict: conditionally recommended. The company was fully acquired by TELUS and taken private on October 31, 2025 (TIXT delisted). Some Japanese roles now publish official pay figures (Online Data Analyst approx. 1,840 JPY/hour equivalent; Quality Assurance Rater 3,664.80 JPY/hour), but all are pay-per-task, not guaranteed hourly wages; Japanese roles require English ability and, among other thresholds, five years of continuous residence in Japan.",
         r6href: "reports/chatgpt-testerwork-report-2026-12-01.en.html",
     r6ttl: "TesterWork In-Depth Research Report",
     r6meta: '<span class="tag">Report</span>December 1, 2026 · ChatGPT',
@@ -205,7 +223,7 @@ function setLang(lang) {
   document.title = t.docTitle;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  [["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
+  [["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
     var k = pair[0];
     var card = document.getElementById(pair[1]);
     card.href = t[k + "href"];
