@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TesterWork In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>TesterWork In-Depth Research Report</h1>
+  <div class="subtitle">An assessment of side-job remote testing work for people living in Japan</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-testerwork-report-2026-12-01.zh.html">中文</a> | <a href="chatgpt-testerwork-report-2026-12-01.html">日本語</a> | <strong>English</strong></div>
+</div>
+
+<p><strong>Research cut-off date: December 1, 2026.</strong> Unless a separate publication date is noted, all materials below use this research date as the verification date. Figures for which the official site gives no statistical date represent only "the value displayed on the page at the time of retrieval," not audited real-time data. This report is based on public sources; <strong>it did not actually register, complete an assessment, or test the payment flow in Japan</strong>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Operator</td><td><strong>SPA Worldwide LTD</strong>, UK company number <strong>07606704</strong>; Tester Work is its operating brand, within the Global App Testing platform family. (<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</td></tr>
+<tr><td>Founded</td><td>The legal entity was registered on <strong>April 18, 2011</strong>; the official origin year given for Global App Testing / the tester community is <strong>2013</strong>. The year the TesterWork brand launched on its own: <strong>not verified</strong> — the "2015" commonly cited by third parties should not be written directly as the company's founding year. (<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td>Headquarters</td><td>Global App Testing officially lists its headquarters as London, UK; the registered office address is High Holborn House, 6th Floor, 52–54 High Holborn, London. (<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td>Business model</td><td>Managed crowdtesting services sold to companies; testers provide test deliverables as independent contractors, not platform employees. On the client side there is a test-plan / credit-consumption model. (<a href="https://help.globalapptesting.com/en/articles/7873047-how-are-services-charged">help.globalapptesting.com</a>)</td></tr>
+<tr><td>How work is assigned</td><td><strong>Primarily matching-based invitations</strong>, with an application entry point for public projects as well; applying or expressing interest does not equal obtaining a paid slot. (<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</td></tr>
+<tr><td>Payment methods</td><td>The latest help center lists <strong>PayPal, Upwork, and bank transfer via Wise</strong>; some older terms still list only the first two. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/202158251-What-are-the-supported-payment-methods">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Payment timing</td><td>Payment is usually received <strong>within about two weeks after the test cycle ends at the latest</strong>, not immediately after submitting a report; it is also affected by review, minimum payout thresholds, and payment details. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Can Japan residents register?</td><td><strong>Public evidence supports that Japan residents can apply to participate</strong>: current projects on the official site explicitly list Japan. However, there is no guarantee that every Japan resident will pass review, receive invitations, or be able to join every project. (<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<h2>Core conclusion</h2>
+
+<p><strong>The recommendation is "conditionally recommended" — positioned as a skills-based, sporadic side gig worth trying, not a stable remote part-time job.</strong></p>
+
+<p>The reasons supporting the recommendation: the operating entity can be verified, the platform still has public projects, training and product updates, and Japan genuinely appears among its recruiting regions. The reasons limiting the recommendation: the platform guarantees no minimum number of projects, some work pays only for approved deliverables, and an ordinary person may invest time and earn nothing. (<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</p>
+
+<p>For your readers, the most important distinction is not "is it real," but this:</p>
+
+<blockquote>
+<p><strong>A genuinely operating platform is not the same as a platform where you can earn steadily; being able to apply from Japan is not the same as having enough Japan projects; taking part in a test is not the same as having your deliverables necessarily approved.</strong></p>
+</blockquote>
+
+<p>This is an editorial judgment based on its invitation system, pay rules, and the absence of any minimum-project guarantee. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>1. The company, the platform, and the relationship with Applause / uTest</h2>
+
+<h3>1.1 Three easily confused years</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Date</th><th>What can be confirmed</th></tr>
+<tr><td><strong>April 18, 2011</strong></td><td>The registration date of the legal entity SPA Worldwide LIMITED. At the time of this check, UK Companies House showed the company status as <strong>Active</strong>. (<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td><strong>2013</strong></td><td>The founding year listed by Global App Testing officially, and also the year TesterWork officially says it began building its tester community. (<a href="https://www.globalapptesting.com/news">globalapptesting.com</a>)</td></tr>
+<tr><td><strong>2015</strong></td><td>Some third-party directories say TesterWork was founded in this year; this research found insufficient first-hand material to confirm whether it refers to the brand launch, the website launch, or another event, so it is marked <strong>not verified</strong>. (<a href="https://paidtaskers.app/platforms/testerwork/">paidtaskers.app</a>)</td></tr>
+</table></div>
+
+<p>Global App Testing's official materials list <strong>Ronald Cummings-John and Owais Peer</strong> as founders. Note that being a founder does not mean still holding a current management role; old web pages' team lists should not be copied directly as the current management. (<a href="https://www.globalapptesting.com/leading-quality-book">globalapptesting.com</a>)</p>
+
+<h3>1.2 Applause / uTest: do not write them as the same platform</h3>
+
+<p>The verifiable relationships are:</p>
+
+<ul>
+<li><strong>TesterWork → Global App Testing / SPA Worldwide LTD</strong>: directly confirmable from the privacy policy and terms of use. (<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</li>
+<li><strong>uTest → the Applause family</strong>: the uTest official site explicitly uses uTest / Applause official domains and branding. (<a href="https://www.utest.com/">utest.com</a>)</li>
+<li>Global App Testing itself publishes a vendor comparison page with Applause, comparing the two as different service providers. (<a href="https://www.globalapptesting.com/supplier-shortlists/applause-vs-global-app-testing">globalapptesting.com</a>)</li>
+</ul>
+
+<p><strong>This research found no first-hand evidence supporting "TesterWork is a uTest sub-site" or "operated by Applause."</strong> They should be presented as different platforms; accounts, ratings, assessments and payment rules cannot be carried over between them.</p>
+
+<h3>1.3 Why do companies pay, and where do testers stand?</h3>
+
+<p>What client companies buy is test coverage and managed results, not the direct employment of each tester. The Global App Testing help center explains that a client's test plan can be converted into credits, with different test products or reports deducting the corresponding credits; other official pages also use the expression consumption-based pricing. <strong>The full price list, contract amounts and the platform's revenue-share ratio: not publicly verified.</strong> (<a href="https://help.globalapptesting.com/en/articles/7873047-how-are-services-charged">help.globalapptesting.com</a>)</p>
+
+<p>For testers, the terms position them as <strong>independent contractors</strong>: equipment, network and local taxes are their own responsibility, with no employee benefits and no minimum-assignment guarantee. It therefore should not be packaged as "a work-from-home job employed by a UK company." (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<h3>1.4 Operating status and public scale</h3>
+
+<p>As of this check:</p>
+
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Public value on official site</th><th>Limits on interpretation</th></tr>
+<tr><td>TesterWork community</td><td><strong>100,000+ testers</strong></td><td>Shown on the official homepage; no clear statistical cut-off date, and no indication of how many are active, passed review, or have ever earned income. (<a href="https://testerwork.com/">testerwork.com</a>)</td></tr>
+<tr><td>Global App Testing community page</td><td><strong>90,000+ testers, 190+ countries, 200,000 devices</strong></td><td>The basis or update time may differ from the TesterWork homepage; the figures should not be added together. (<a href="https://www.globalapptesting.com/community">globalapptesting.com</a>)</td></tr>
+<tr><td>Company team</td><td>The official news page says <strong>100+</strong></td><td>Not the number of crowd testers, and not an employee count audited in this research. (<a href="https://www.globalapptesting.com/news">globalapptesting.com</a>)</td></tr>
+</table></div>
+
+<p>The platform has a current-projects page, November 2026 training-activity terms, and recent feature updates, indicating ongoing operations; but these do not prove its financial health or future assignment volume. (<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>2. How the work works: how does an ordinary person actually take part?</h2>
+
+<h3>2.1 Registration, entry assessment and review</h3>
+
+<p>The latest onboarding explanation lists three profile sections:</p>
+
+<ol>
+<li><strong>Account Settings</strong>: personal details such as full name;</li>
+<li><strong>Testing Settings</strong>: experience, available hours, languages;</li>
+<li><strong>Hardware &amp; Software</strong>: devices and platforms available for testing. An incomplete or inaccurate name may hinder account confirmation and payment. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</li>
+</ol>
+
+<p>The online assessment for the technical testing route checks:</p>
+
+<ul>
+<li>Basic QA knowledge;</li>
+<li>Written English expression;</li>
+<li>Understanding of the bug-reporting guidelines.</li>
+</ul>
+
+<p>The official allowance is <strong>two attempts</strong>. The full question bank, a fixed pass score, and pass rates by country or overall: <strong>not verified / no public data found</strong>. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<p>A terminology correction is also needed: <strong>in the relevant materials, GAT is usually the abbreviation of Global App Testing</strong>; this research found no evidence that "GAT" is an independently, uniformly named entry qualification certificate.</p>
+
+<h3>2.2 An important new rule: the non-technical route may be irreversible</h3>
+
+<p>According to a newer help-center explanation, after failing twice you can:</p>
+
+<ul>
+<li><strong>Retry after 45 days</strong>; or</li>
+<li>Fill in a form to join the <strong>non-tech crowd</strong>, taking part only in usability testing.</li>
+</ul>
+
+<p>That page specifically warns: <strong>once you join the non-tech crowd, you cannot switch back to the tech crowd.</strong> This is a choice beginners should judge carefully at registration, not switch casually just to get work sooner. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<p>This differs from some older third-party articles claiming "fail twice and you will never get another testing chance"; recommendation articles should follow the newer official explanation. (<a href="https://paidfromsurveys.com/tester-work-review">paidfromsurveys.com</a>)</p>
+
+<p>After passing the assessment, the official FAQ says profile review may take <strong>up to two business days</strong>; supplementary materials extend the review. Activation does not mean work is immediately available. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/202131901-I-passed-the-assessment-When-will-my-account-be-updated">gathelp.zendesk.com</a>)</p>
+
+<h3>2.3 Getting work is not a free task marketplace</h3>
+
+<p>The basic flow is:</p>
+
+<p><strong>Profile matching → receive an invitation / apply to a project → confirm a slot → obtain specifications and materials → execute → submit → review.</strong></p>
+
+<p>Public project pages allow applications, but some usability-survey projects explicitly state that testers cannot ask to join; only people matching the target profile are automatically invited. Many projects are also first-come, first-served. (<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<p>Invitation volume is mainly influenced by:</p>
+
+<ul>
+<li>Client demand that week;</li>
+<li>Actual location;</li>
+<li>Devices, operating systems and software environment;</li>
+<li>Skills and languages;</li>
+<li>The user profile a project needs;</li>
+<li>Report quality and rating. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</li>
+</ul>
+
+<p><strong>There is no published "average number of Japan assignments per week" or distribution of individual invitation frequency.</strong> The official site says the platform has new cycles every day; that does not mean every tester receives an invitation every day. (<a href="https://testerwork.com/">testerwork.com</a>)</p>
+
+<h3>2.4 Types of work and what they mean for beginners</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>The actual work</th><th>Main barriers / risks</th></tr>
+<tr><td>Functional / exploratory testing</td><td>Operate an app within a defined scope, look for functional defects, and submit reproducible reports and evidence.</td><td>It is not "report a bug because it feels awkward"; out-of-scope, duplicate, or under-evidenced reports may not be approved. (<a href="https://testerwork.com/exploratory-testing/">testerwork.com</a>)</td></tr>
+<tr><td>Test-case execution</td><td>Follow specified steps to check actual results against expected results, recording passes, failures and related evidence.</td><td>It looks mechanical, but skipped steps or wrongly marked passes affect delivery quality. (<a href="https://www.swiftsalary.com/platform/testerwork/">swiftsalary.com</a>)</td></tr>
+<tr><td>Usability testing</td><td>Answer experience questions, describing usability obstacles, pros and cons, and concrete examples.</td><td>Genuine human viewpoints are required; the official rules prohibit generating or rewriting answers with tools such as ChatGPT. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/9573396189842-Survey-Based-Usability-Testing-Step-by-Step">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Payment-flow testing</td><td>Check transaction flows such as payment details, authorization, charges, receipts and refunds.</td><td>Real payment instruments may be involved; you must confirm in advance whether you need to advance money and how refunds work, and must not assume the platform will reimburse you. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/33121024356754-Payment-Flow-Testing-What-You-Need-to-Know">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>KYC / identity-verification testing</td><td>Test identity-verification flows, which may involve personal data, ID documents and face verification.</td><td>The privacy risk is higher than in ordinary software testing; Japan currently appears among the publicly recruiting regions for such work. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/33120942017170-KYC-Flow-Testing-What-you-need-to-know">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>AI application testing</td><td>Follow specified prompts and steps to evaluate the accuracy, tone, clarity and content quality of answers.</td><td>You must not casually deviate from the script; short, generic evaluations may not be approved, and some tasks value domain knowledge. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/33250954736786-How-to-Test-AI-Tools-Effectively">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Bug verification</td><td>Re-verify, as requested, whether an existing issue is still present.</td><td>Must be completed before the deadline; it should not be understood as freely hunting for new bugs. (<a href="https://testerwork.com/exploratory-testing/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<p><strong>Beginners are advised to first consider tasks that require no real payment and no ID-document upload.</strong> This is this report's risk-management advice, not an official platform project grading.</p>
+
+<h3>2.5 Academy and tiers: Rated / Proven are another platform's names</h3>
+
+<p>TesterWork has announced the opening of its <strong>QA Academy</strong>, offering course-completion certificates; the November 2026 activity terms confirm certification names such as Functional, Payment and KYC. <strong>Whether completing a course necessarily increases invitations, by how much, and whether it is a mandatory condition for all projects: not verified.</strong> (<a href="https://changelog.testerwork.com/the-tester-work-qa-academy-is-officially-open%21-338737">changelog.testerwork.com</a>)</p>
+
+<p>The <strong>Rated / Proven</strong> you mentioned can actually be found in <strong>uTest's official rating explanation</strong>; they are not TesterWork tier names verified in this research. (<a href="https://support.utest.com/csp?id=kb_article_view&amp;sys_kb_id=80ff1f1ddb63bc10dccccf5e13961974">support.utest.com</a>)</p>
+
+<p>TesterWork's public Ranking Policy uses:</p>
+
+<p><strong>Bronze → Silver → Gold → Platinum → Diamond → Elite</strong></p>
+
+<p>That page lists base bug-pay multipliers of <strong>1.0×—2.0×</strong>, and says ratings are based on the last 30 days of activity and updated daily. A high rating may bring extra opportunities; duplicate, out-of-scope and low-quality reports lower the rating. <strong>The page lacks a clear version date; whether these multipliers still fully apply to a specific project should be confirmed on the invitation and account pages.</strong> (<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</p>
+
+<p>Also, the certification reward campaign of November 10–15, 2026 has already ended, and it covered only the six listed countries, <strong>not including Japan</strong>. Do not write that campaign as a reward Japanese readers can currently claim. (<a href="https://testerwork.com/terms-and-conditions-qa-academy-promo-nov-2026/">testerwork.com</a>)</p>
+
+<h3>2.6 Demotion, warnings and bans</h3>
+
+<p>Three situations should be distinguished:</p>
+
+<ul>
+<li><strong>Demotion for quality</strong>: duplicate bugs, out-of-scope issues, poor report quality. (<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</li>
+<li><strong>Warnings for fulfilment problems</strong>: accepting an invitation but not testing, missing deadlines, modifying a test account without instruction, executing instructions incorrectly, or an actual country of residence that does not match the profile. The community policy says warnings are usually removed after three months. (<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</li>
+<li><strong>Serious-violation risks</strong>: multiple accounts, impersonating an account, falsified profiles, leaking confidential material, unauthorized security attacks, and so on. The terms reserve the right to terminate accounts and cancel violators' receivables. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</li>
+</ul>
+
+<p>Clearly declining an invitation you cannot take part in, the official position says, <strong>will not affect your later invitation chances</strong>; do not accept cycles you cannot complete just to "stay active." (<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>3. Income, payment, and "no-work periods"</h2>
+
+<h3>3.1 How pay is calculated</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>Verified rule</th></tr>
+<tr><td>Per approved bug</td><td>The invitation lists the unit price; only approved reports are paid. For the same bug, usually only the first valid report is paid. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Fixed test-case / task amount</td><td>An invitation may list a fixed amount for completing test cases; delivery requirements still have to be met. It cannot be understood as "accept the invitation and get paid." (<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td></tr>
+<tr><td>Per test cycle</td><td>A cycle is a unit for organizing work and a settlement point; not every cycle pays all participants a uniform attendance fee. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Hourly</td><td><strong>Not verified as a uniform, platform-wide pay system</strong>. The "implied hourly rates" in individual reviews cannot be treated as an official hourly wage.</td></tr>
+</table></div>
+
+<h3>3.2 Public price ranges: no reliable, recommendable unified range was verified this time</h3>
+
+<p>This is an important data gap in this report.</p>
+
+<p>Official policy places concrete amounts inside project invitations; there is no published unified US-dollar price table applicable to Japanese beginners. Third-party articles contain personal averages, single-task examples and "below a certain amount" descriptions, but they are not minimum–maximum ranges on the same basis, nor do they represent current Japan projects. <strong>This report therefore does not stitch scattered figures into a seemingly precise income range.</strong> (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</p>
+
+<p>The only publicly verifiable figure is the <strong>rating multiplier range of 1.0×—2.0×</strong> above; it is not a US-dollar unit-price range, and it does not mean total income doubles. (<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</p>
+
+<p>For your information site, the suggested wording is:</p>
+
+<blockquote>
+<p>"Pay varies by project and is based on the per-approved-bug price or fixed task amount stated in the invitation; no published unified pay range applicable to Japan residents has been verified at this time."</p>
+</blockquote>
+
+<h3>3.3 Payment methods, timing and minimum amounts</h3>
+
+<p>The latest official FAQ lists three methods:</p>
+
+<ul>
+<li>PayPal;</li>
+<li>Upwork;</li>
+<li>Bank Transfer through Wise. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/202158251-What-are-the-supported-payment-methods">gathelp.zendesk.com</a>)</li>
+</ul>
+
+<p>The Wise official explanation here is that <strong>the platform pays out by bank transfer through Wise</strong>; a tester does not necessarily need to open a Wise account first, and can enter bank details via the payment email to receive the money, though identity verification may still be required. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/31152861021714-New-Payment-Method-Wise">gathelp.zendesk.com</a>)</p>
+
+<p>Payment is usually made <strong>within about two weeks after the entire cycle ends</strong>, not on a fixed countdown starting from when you finish your own tasks. The official minimum-payment explanation is <strong>at least US$5 per payment</strong>, but that explanation is somewhat old, and whether newer channels such as Wise have additional restrictions should be confirmed again. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</p>
+
+<p>The old terms of use also provide that people recruited through Upwork must receive payment via Upwork and cannot switch to PayPal at will; whether this restriction extends to Wise is <strong>not verified</strong>. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<h3>3.4 Why is income unstable? How common are no-work periods?</h3>
+
+<p>What can be confirmed:</p>
+
+<ol>
+<li>Workload varies week by week with client demand;</li>
+<li>An individual can only join projects matching conditions such as devices, location and skills;</li>
+<li>Even with an invitation, you may still miss the slot;</li>
+<li>If no approved bug is found, time invested may have no corresponding pay;</li>
+<li>The platform's terms guarantee no minimum number of projects. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</li>
+</ol>
+
+<p><strong>What cannot be confirmed</strong>: the average length, proportion and median of consecutive no-work periods, and the situation for Japan residents. Do not write "there are a few assignments every month" as a universal fact.</p>
+
+<p>The official advice is that if you still have no invitation one week after completing onboarding, you can contact Zendesk to have the account checked; this is only a troubleshooting suggestion, <strong>not a guarantee of an assignment within a week</strong>. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>4. Suitability for Japan residents: a focused assessment</h2>
+
+<h3>4.1 Japan can take part, but there is no evidence that "Japanese-language projects are plentiful"</h3>
+
+<p>The official site's current identity-verification project explicitly lists <strong>Japan</strong>, which is direct evidence supporting Japan residents' participation. On the other hand, the AI assistant recruiting-country list on the same page <strong>does not include Japan</strong>. Regions must be checked project by project; openness cannot be inferred for everything from a single project. (<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<p>Global App Testing's client side offers functional, language and cultural testing services across markets, but this research did not verify:</p>
+
+<ul>
+<li>A current list of Japanese-language projects specifically for Japan;</li>
+<li>The monthly number of Japan projects;</li>
+<li>The actual invitation uplift from Japanese-language ability;</li>
+<li>Japanese-language onboarding or complete Japanese support. (<a href="https://go.globalapptesting.com/lp/app-testing">go.globalapptesting.com</a>)</li>
+</ul>
+
+<p>The suitable formulation is therefore: <strong>"Residence in Japan may be a screening condition for some projects, and Japanese ability can be registered as it is, but an abundance of Japan / Japanese-language projects cannot be promised."</strong></p>
+
+<h3>4.2 Residence, nationality, age and tax status</h3>
+
+<p>The platform's terms prohibit falsifying one's location, and the community policy also treats a mismatch between actual country and profile as a warning matter. During travel, relocation or cross-border periods, you should update your profile first and confirm the project permits that location; you must not use a VPN to pretend to match a region. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>The terms of use require participants to be able to legally enter into contracts, and exclude minors under local law. Japan's age of majority has been <strong>18 since April 1, 2022</strong>; for information-site readers, the recommendation target should be stated explicitly as adults, and the age conditions of projects and payment services still apply. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>This research found no unified platform threshold of "must hold Japanese nationality" or "must be a particular kind of Japanese tax resident." <strong>The specific requirements for submitting a Japanese tax number and the account back-office flow: not verified</strong>; these should not be confused with the payment services' own requirements.</p>
+
+<h3>4.3 Receiving payment in Japan: institutionally feasible, not tested end to end</h3>
+
+<p><strong>The PayPal route</strong></p>
+
+<p>PayPal Japan officially provides receiving and bank-withdrawal services. Scenarios such as withdrawal to a bank require identity confirmation, and receiving money from overseas also involves a <strong>My Number</strong> submission requirement; name, address and ID documents must match. (<a href="https://www.paypal.com/jp/webapps/mpp/support/ekyc-personal">paypal.com</a>)</p>
+
+<p>Note:</p>
+
+<ul>
+<li>US-dollar pay does not equal net yen income converted at the market mid-rate;</li>
+<li>PayPal's currency conversion includes its prescribed exchange-rate markup;</li>
+<li>Goods/services pay should not be costed as a free friends-and-family transfer. (<a href="https://www.paypal.com/jp/webapps/mpp/personal/paypal-fees">paypal.com</a>)</li>
+</ul>
+
+<p><strong>The Wise bank-transfer route</strong></p>
+
+<p>Wise's official materials explain that yen can be sent to Japanese bank accounts, and the platform also provides a Wise bank-transfer receiving mechanism. This supports the feasibility of receiving payment in Japan, but <strong>which currencies, fees and arrival times TesterWork actually offers Japanese accounts is untested and not verified in this research</strong>. (<a href="https://wise.com/help/articles/2932156/guide-to-jpy-transfers/PjtVKCYckC.csv">wise.com</a>)</p>
+
+<p>It is best to confirm the following with the platform before registering:</p>
+
+<ol>
+<li>Whether a Japanese account can select Bank Transfer / JPY;</li>
+<li>Who bears, respectively, the platform pay, payment fees and conversion costs;</li>
+<li>What format the bank account name should take;</li>
+<li>How payment is reissued if verification of payment details fails.</li>
+</ol>
+
+<h3>4.4 Residence status: more important than platform registration eligibility</h3>
+
+<p>For foreign nationals living in Japan, <strong>being able to register does not mean being legally able to engage in paid activity</strong>.</p>
+
+<p>Japan's immigration authorities explain that income-earning activity beyond the scope permitted by one's status of residence requires, in principle, prior permission to engage in activity other than that permitted; permanent residents, long-term residents and the like are not subject to the same employment-activity restrictions. Just because the paying company is overseas, it cannot be assumed that Japanese residence rules do not apply. (<a href="https://www.moj.go.jp/isa/applications/procedures/shikakugai_00001.html?hl=ja&amp;lang=sq">moj.go.jp</a>)</p>
+
+<p>For international students in particular, the immigration authorities explicitly state that commissioned / contracted work whose standard working hours are unclear and hard to confirm objectively may require <strong>individual permission</strong>, and cannot be self-judged on the basis of "no more than 28 hours per week" alone. TesterWork's pay-per-result format is worth confirming with the immigration authorities in advance. (<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html?hl=en&amp;lang=st">moj.go.jp</a>)</p>
+
+<h3>4.5 Taxes and side-income filing</h3>
+
+<p>The platform's terms leave responsibility for local income and tax filing to the tester. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>Japanese readers must avoid the misconception that "under ¥200,000 is always tax-free":</p>
+
+<ul>
+<li>The National Tax Agency's explanation as of <strong>April 1, 2026</strong> is that, for salaried workers meeting specific conditions, other income totalling more than ¥200,000 may trigger an income-tax filing; this is not a tax-exemption line applicable to everyone. (<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?awd_text_kaikei=">nta.go.jp</a>)</li>
+<li>Even if no income-tax return is required, a resident-tax return may still be necessary. Saitama City's explanation, updated <strong>April 1, 2026</strong>, explicitly reminds readers of this; details should be checked with the municipality of residence. (<a href="https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html">city.saitama.lg.jp</a>)</li>
+</ul>
+
+<p>It is advisable to keep records of approved pay, amounts received, fees and transaction evidence; income classification, timing of recognition and expense deductions should be confirmed with the tax authorities or a tax accountant according to one's circumstances.</p>
+
+<hr>
+
+<h2>5. Real-world reputation: what can be confirmed, and what cannot?</h2>
+
+<h3>5.1 The evidence boundary</h3>
+
+<p>This research found the correct Trustpilot review target, <strong>testers.testerwork.com</strong>, which showed <strong>139 reviews</strong> at the time of retrieval; however, the accessible content did not fully present the score, star distribution or individual comments, so:</p>
+
+<ul>
+<li><strong>Trustpilot's current overall rating: not verified;</strong></li>
+<li><strong>It is not possible to reliably list 2–3 positive and negative comments from that site.</strong></li>
+</ul>
+
+<p>Another platform's rating must not be passed off as Trustpilot's, and similarly named platforms such as Testerup or The Tester must not be mixed in. (<a href="https://www.trustpilot.com/review/testers.testerwork.com">trustpilot.com</a>)</p>
+
+<p>The Reddit search did not obtain reliably citable original discussions, so <strong>Reddit's overall tendency and representative comments: not verified</strong>. A third-party article claiming it "often appears on Reddit" is not the same as having verified the original posts. (<a href="https://worthysidehustles.blogspot.com/2026/09/tester-work-review-legit.html">worthysidehustles.blogspot.com</a>)</p>
+
+<p>What follows lists other public evaluations that can actually be checked, clearly distinguishing user self-reports, aggregator excerpts and research-style reviews.</p>
+
+<h3>5.2 Three types of representative positive opinions</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Opinion</th><th>Source and limits</th></tr>
+<tr><td>Project support and explanations are clear, and test cases have enough execution time</td><td>A Glassdoor historical aggregator page lists this among the strengths mentioned in common across multiple user comments. The page is not a sample of current Japanese users, and the original review dates were not fully verified. (<a href="https://www.glassdoor.co.uk/Reviews/Tester-Work-staff-Reviews-EI_IE1494825.0%2C11_KH12%2C17.htm">glassdoor.co.uk</a>)</td></tr>
+<tr><td>Useful learning materials are provided</td><td>Another positive opinion from the same Glassdoor aggregator page. It can only support "some people value the training materials," not prove that every newcomer receives sufficient guidance. (<a href="https://www.glassdoor.co.uk/Reviews/Tester-Work-staff-Reviews-EI_IE1494825.0%2C11_KH12%2C17.htm">glassdoor.co.uk</a>)</td></tr>
+<tr><td>For careful people who enjoy testing software, it can be an occasional extra-income opportunity</td><td>The EarnWithMike / PaidFromSurveys YouTube introduction explicitly holds this conditional positive judgment, while stressing that tasks are not guaranteed. The video's specific publication date was not verified; this research checked only the public description and did not watch it in full. (<a href="https://www.youtube.com/watch?v=ZdWYv4nJNFg">youtube.com</a>)</td></tr>
+</table></div>
+
+<h3>5.3 Three types of representative negative opinions</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Opinion</th><th>Source and limits</th></tr>
+<tr><td>After accepting the rules and applying to multiple projects, still received no actual work and no clear rejection notice</td><td>Self-reports by users such as Aleksandr and El Ragnarrok shown on the RatingFacts aggregator page. The page shows only a relative time, "2 years ago"; the exact publication dates were not verified. (<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</td></tr>
+<tr><td>The understanding of fixed pay / delivery route in the invitation did not match the final review outcome, and a rejected bug wasted time</td><td>The self-report of Khalil Bouhlal on the same page. The project invitation, full test specification and both sides' communications were not seen, so this cannot be used to judge that the platform maliciously withheld payment. (<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</td></tr>
+<tr><td>The work actually required is more complex than ordinary product-experience testing, and the pay does not match the effort</td><td>An explicit subjective evaluation by the PaidFromSurveys author; not a statistical conclusion, and not Japan-based measured data. (<a href="https://paidfromsurveys.com/tester-work-review">paidfromsurveys.com</a>)</td></tr>
+</table></div>
+
+<p>There are also serious allegations about unrefunded advances and ID-document / personal-data risks, but this research has no independently verified material on them. <strong>These should be treated as risk signals, not as proven fraud or data-breach events.</strong> (<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</p>
+
+<h3>5.4 The overall tendency on YouTube</h3>
+
+<p>Most YouTube content found in the search consists of tutorials or reviews on "is the platform legitimate," "how to register" and "can you make money." Some authors explicitly base their content on public research, and some videos carry promotions for other money-making courses; therefore, a "payment proof" in a video title cannot be taken directly as verified payment evidence. (<a href="https://www.youtube.com/watch?v=0pRlRi9sRvk">youtube.com</a>)</p>
+
+<p>The tendency that can be reliably summarized is: <strong>some content considers the platform genuine and worth trying, while stressing qualification screening and the absence of any task guarantee; independent, long-term, Japan-resident measured evidence is insufficient.</strong> A statistical conclusion such as "most YouTubers recommend it" should not be given. (<a href="https://www.youtube.com/watch?v=ZdWYv4nJNFg">youtube.com</a>)</p>
+
+<h3>5.5 The complaint themes most worth flagging</h3>
+
+<p>What recurs in the currently visible evaluations is: <strong>no work / applications with no result, report rejections, inconsistent understanding of pay conditions, slow responses, and real-payment or identity-data risks</strong>. There is not enough data to judge the share of each complaint type. (<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</p>
+
+<p>Among these, the platform itself confirms that duplicate reports are one of the most common rejection reasons, occurring at nearly twice the frequency of any other single reason; this shows "duplicate bugs" are not a marginal issue, though it does not mean every rejection is disputed. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733519-Bug-Rejection-Reasons-How-to-Avoid-Them">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>6. Points in the terms that disadvantage testers</h2>
+
+<p>The following is a risk summary of the public terms; <strong>it is not a legal opinion on whether those terms are enforceable in Japan</strong>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Key point in the terms</th><th>Practical impact on an ordinary person</th></tr>
+<tr><td>No minimum number of projects is guaranteed; termination powers are broad, and violators may lose receivables</td><td>An account cannot be treated as a stable employment contract; disputes should be handled promptly while there is unpaid pay. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>Clients may accept or reject deliverables, and the platform's disclaimer for client rejections is broad</td><td>Submission does not equal payment; the rules for handling rejection disputes are mainly set by the platform. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>The platform claims ownership of content posted on the site and imposes strict confidentiality requirements</td><td>Without permission, do not put client names, screenshots, bugs or test materials into blogs or portfolios. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>The NDA requires data security, secure deletion of test data within seven days of upload, and prohibits private cloud backups</td><td>Screen recordings on your own machine auto-syncing to a personal cloud can itself create risk; evidence should be handled according to project instructions. (<a href="https://testerwork.com/non-disclosure-agreement/">testerwork.com</a>)</td></tr>
+<tr><td>The NDA continues for five years after the last test cycle and includes online audit / monitoring language</td><td>Leaving the platform does not end the confidentiality obligation immediately; the specific monitoring tools and scope were not verified. (<a href="https://testerwork.com/non-disclosure-agreement/">testerwork.com</a>)</td></tr>
+<tr><td>The NDA adopts English law and the exclusive jurisdiction of the English courts</td><td>Cross-border rights enforcement may be inconvenient for Japan residents; this clause expressly belongs to the NDA, and whether other disputes are exactly the same was not verified. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<p><strong>Inconsistency between documents is also a risk point.</strong> The old terms list only PayPal / Upwork, while the new help center has added Wise; the public terms' strict limits on screenshots must also be read together with the rules permitting the submission of screenshots, videos and other evidence in formal testing. When facing a conflict, obtain written confirmation from the project manager rather than choosing the looser interpretation yourself. (<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>7. Mechanism positioning compared with uTest and Test IO</h2>
+
+<p>Only verifiable mechanisms are compared, not unverifiable income levels.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Dimension</th><th>TesterWork</th><th>uTest</th><th>Test IO</th></tr>
+<tr><td>Entry point</td><td>Primarily profile-matching invitations, plus applications to public projects. (<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</td><td>The official site has entry points such as Projects and Resources; project eligibility still has to be met. (<a href="https://www.utest.com/">utest.com</a>)</td><td>There is a general testing entry point and applications for dedicated projects; filling in a questionnaire does not guarantee selection. (<a href="https://academy.test.io/en/articles/6364443-project-onboarding">academy.test.io</a>)</td></tr>
+<tr><td>Beginner training</td><td>The technical route has QA / English assessments; there is also a non-technical route and the QA Academy. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td><td>The Academy provides skills and platform-operation courses and practice cycles. (<a href="https://support.utest.com/csp?id=kb_article_view&amp;sysparm_article=KB0010059">support.utest.com</a>)</td><td>Regular client cycles require training to be completed; some Campaigns do not require the full onboarding first. (<a href="https://academy.test.io/en/articles/6679816-quick-start-guide">academy.test.io</a>)</td></tr>
+<tr><td>Rating names</td><td>Bronze through Elite; the public page lists pay multipliers. (<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</td><td>Starts at Unrated, then Rated, Proven, Bronze, Silver, Gold; different test types may have different tiers. (<a href="https://support.utest.com/csp?id=kb_article_view&amp;sys_kb_id=80ff1f1ddb63bc10dccccf5e13961974">support.utest.com</a>)</td><td>This research did not verify a unified tier table directly corresponding to the other two.</td></tr>
+<tr><td>Barrier for an ordinary person</td><td>The functional route needs basic QA and English writing; the non-technical route still requires valid feedback. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td><td>There is a structured learning entry point; it cannot be inferred from this that there is no barrier or that invitations are guaranteed. (<a href="https://support.utest.com/csp?id=kb_article_view&amp;sysparm_article=KB0010059">support.utest.com</a>)</td><td>The official position is that no prior experience is needed, but the training stage is a necessary condition of the regular route. (<a href="https://academy.test.io/en/articles/6679816-quick-start-guide">academy.test.io</a>)</td></tr>
+</table></div>
+
+<p><strong>TesterWork's relative strength</strong> is having a clear non-technical usability route and publicly recruiting participants in Japan; <strong>its relative weaknesses</strong> are the non-technical route's switching restriction, uncontrollable invitation supply, and old/new inconsistencies in some rules pages. The "strengths / weaknesses" here are editorial evaluations based on the mechanisms above, not a ranking of user success rates. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>8. Who it suits, the timeline to first income, and three big pitfalls</h2>
+
+<h3>8.1 Who is it suited to?</h3>
+
+<p>This report recommends it to:</p>
+
+<ul>
+<li>People with a main income who can treat test pay as a take-it-or-leave-it supplement;</li>
+<li>People willing to learn basic testing methods, able to read English instructions and write clear reports;</li>
+<li>Careful, patient people who can accept rework or rejection;</li>
+<li>People who already have suitable devices and do not need to buy hardware in advance for "possible work";</li>
+<li>People whose residence-status, payment and tax questions are already confirmed.</li>
+</ul>
+
+<p>People for whom it is not recommended as a main option:</p>
+
+<ul>
+<li>People who urgently need stable cash flow;</li>
+<li>People who want to earn pay by clicking a few times and writing a one-line opinion;</li>
+<li>People who cannot respond to invitations promptly or keep deadlines;</li>
+<li>People unwilling to provide any identity information yet planning to join KYC projects;</li>
+<li>People who want generative AI to write experience answers for them automatically.</li>
+</ul>
+
+<p>The above are suitability suggestions based on the platform's assessment, delivery, invitation and identity-project requirements, not predictions of any individual's income. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<h3>8.2 From registration to first income: only a "conditional timeline" can be given</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Stage</th><th>Verifiable time / realistic limits</th></tr>
+<tr><td>Registration, profile completion, learning</td><td>There is no reliable completion duration applicable to all beginners; read the report guidelines before taking the assessment. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Profile review after the assessment</td><td>The official position is that it may take up to two business days; supplementary materials extend it. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/202131901-I-passed-the-assessment-When-will-my-account-be-updated">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Waiting for an invitation and obtaining a slot</td><td><strong>No reliable time ceiling</strong>; if there is no invitation after one week you can contact support, but there is no guarantee of work afterwards. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Execution and review</td><td>Depends on the cycle deadline, task completion and review outcome. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010920059-Outcomes-What-Happens-to-Your-Issue-After-Submission">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Receiving payment</td><td>Usually within about two weeks after the cycle ends; minimum payout amounts, detail verification and payment channels may delay the funds actually becoming usable. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+</table></div>
+
+<p><strong>It cannot be reliably promised that "you will get your first money two weeks after registering."</strong> The two weeks is mainly the settlement time after completing a valid project; the invitation wait before that is entirely uncertain.</p>
+
+<h3>8.3 The three easiest pitfalls to fall into</h3>
+
+<p><strong>Pitfall 1: Treating a screening questionnaire / invitation as already having obtained paid work.</strong><br>
+Confirm the actual slot, task type, amount and delivery conditions before starting to invest time; being interested is not the same as being selected. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/202024312-What-is-the-onboarding-process-like">gathelp.zendesk.com</a>)</p>
+
+<p><strong>Pitfall 2: Focusing only on finding bugs, without checking duplication, scope and evidence.</strong><br>
+Read the Tester Spec and known issues first; a "genuinely existing defect" may still go unpaid because it is out of scope or a duplicate. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733519-Bug-Rejection-Reasons-How-to-Avoid-Them">gathelp.zendesk.com</a>)</p>
+
+<p><strong>Pitfall 3: Treating payment / ID-document tasks as ordinary zero-cost tests.</strong><br>
+Before accepting, confirm the real charges, advances and refund rules, examine the consent forms and the use of ID and face data, and resolve residence-status and payment-verification questions first. (<a href="https://gathelp.zendesk.com/hc/en-us/articles/33121024356754-Payment-Flow-Testing-What-You-Need-to-Know">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>9. Final publication advice for your information site</h2>
+
+<p>It is recommended to place it in the <strong>"skills-based side-job platforms that do not guarantee workload"</strong> category, not in the "stable work-from-home job listings" category.</p>
+
+<p>The following recommendation copy can be used:</p>
+
+<blockquote>
+<p><strong>TesterWork is a crowdtesting platform operated by the UK's SPA Worldwide LTD and belonging to the Global App Testing family, with publicly open projects that Japan residents can apply to. It suits people willing to learn testing methods and able to submit deliverables seriously following English instructions, but invitations and income are not guaranteed. Pay is based on the specific invitation and approved deliverables; before joining projects involving real payments, ID documents or face verification, be sure to confirm the funds, privacy, residence-status and payment conditions.</strong> (<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</p>
+</blockquote>
+
+<p><strong>Before formal publication, it is still recommended to confirm the following five unverified items with the platform in writing:</strong></p>
+
+<ol>
+<li>Whether a new Japanese account can directly choose the non-technical route, and the switching restrictions;</li>
+<li>Whether Japan / Japanese-language projects currently continue to exist;</li>
+<li>Wise / JPY receiving support and fees for Japanese banks;</li>
+<li>Whether the US$5 payment threshold applies to all new channels;</li>
+<li>The payment-testing reimbursement policy, and data retention and deletion rules for identity projects.</li>
+</ol>
+
+<p><strong>The main shortcomings of this research</strong> are: Trustpilot's individual reviews and current rating could not be fully checked, no reliable original Reddit posts were obtained, there is no end-to-end test by a Japan resident, and there is no publicly verifiable price range for Japan projects. The existing evidence is sufficient to support "genuinely operating and worth trying conditionally," but <strong>insufficient to support "Japanese beginners can easily get work" or "a certain amount can be earned steadily."</strong></p>
+
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
