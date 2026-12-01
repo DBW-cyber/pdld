@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCM ファンドマネジャーチームと投資手法 深度調査レポート</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>WCM ファンドマネジャーチームと投資手法 深度調査レポート</h1>
+  <div class="subtitle">WCM Investment Management 及びグローバル成長戦略の深度調査報告</div>
+  <div class="meta">日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：<a href="chatgpt-wcm-team-report-2026-12-01.zh.html">中文</a> ｜ <strong>日本語</strong> ｜ <a href="chatgpt-wcm-team-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>調査截止日：2026年12月1日。</strong><br>
+本レポートは、WCMおよびNatixisの公式資料、日本のファンド目論見書と運用報告書、WCMのForm ADV開示、そしてインタビューの原掲載ページを優先的に用いた。資料ごとに統計日が異なるため、以下それぞれ明記する。</p>
+
+<h2>一、まず結論から</h2>
+
+<p><strong>私の判断はこうだ：WCMには、引き続き検証を続け、条件付きで長期的に信頼するに足る組織的基盤と投資手法がある。しかし現存する公開証拠は「無条件の信頼」を裏づけるには足りない。とりわけ、WCMチームへの信頼を、そのままあなたが保有する日本の毎月分配型ファンドへの承認と同一視してはならない。</strong></p>
+
+<p>判断は三つの層に分けるべきである：</p>
+
+<div class="table-wrap"><table>
+<tr><th>判断対象</th><th>今回の調査結論</th></tr>
+<tr><td>WCMという投資運用機関</td><td>強い肯定的証拠がある：長期の事業継続、従業員および元従業員による保有、投資の自主権、シニア人材の継続。ただし「中核チームは10年間誰も離れていない」わけではない</td></tr>
+<tr><td>Select Global Growth戦略</td><td>手法に識別性があり、静的な質ではなく変化を重視する。ただし能動的リスクは大きく、公開資料だけでは長期composite実績と容量を完全に検証できない</td></tr>
+<tr><td>日本の「予想分配金提示型」商品</td><td>確かにWCMが実質的な投資運用を担うが、年率2%近い費用、毎月分配、円為替リスクがあり、独立に評価すべきである</td></tr>
+</table></div>
+
+<p>上記の判断を支える主な事実は次のとおりである：WCMは独立した経営と投資プロセスを保持している；Select Global Growthは、企業が「誤解されている」状態から市場の認めるリーダーへ移る段階に特に注目する；日本の商品の信託報酬は年率1.958%で、原則として円への為替ヘッジは行わない。一方、長年の中核人物Kurt Winrichは2021年に退任を発表した。(<a href="https://natixis.groupebpce.com/wp-content/uploads/2022/08/pr_natixis_im_wcm.pdf">natixis.groupebpce.com</a>)</p>
+
+<p><strong>最も重要なデューデリジェンス上の欠落：今回は、完全に検証可能なSelect Global Growthの最新GIPS composite開示を取得できなかった。したがって、直近1／3／5／10年のcompositeリターン、最大ドローダウン、戦略規模の推移曲線に、責任をもって数字を入れることはできない。</strong></p>
+
+<hr>
+
+<h2>二、まず確認：あなたが保有しているのはどのWCM戦略か？</h2>
+
+<h3>2.1 日本のファンドに対応するのはSelect Global Growth</h3>
+
+<p>あなたが保有するファンドは：</p>
+
+<blockquote>
+<p>日本の公募ファンド<br>
+→ <strong>WCM セレクト グローバル グロース株式マザーファンド</strong><br>
+→ グローバル株式</p>
+</blockquote>
+
+<p>を通じて投資している。日本の目論見書は、株式等の投資指図権限を<strong>WCM Investment Management, LLC</strong>に委託し、目標保有銘柄数は約30〜50銘柄であることを明記している。出典：2026年11月25日交付目論見書。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<p>したがって、重点的に調査すべきは<strong>Select Global Growth、略称SGG</strong>であり、漠然とした「WCMグローバル成長」ではない。</p>
+
+<h3>2.2 WCMの他の戦略の実績を混用しないこと</h3>
+
+<p>WCMには同時に次の戦略が存在する：</p>
+
+<ul>
+<li>Focused Growth International；</li>
+<li>Quality Global Growth；</li>
+<li>Select Global Growth；</li>
+<li>Emerging Markets；</li>
+<li>International Small Cap Growth等の戦略。</li>
+</ul>
+
+<p>WCMの2026年Form ADVは<strong>Quality Global GrowthとSelect Global Growthを分けて記載</strong>している。後者は特に「narrative inflection」、すなわち企業のファンダメンタルズと市場の認識に転換点が訪れる段階を強調する。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<p><strong>意味するところ：</strong>ネット上に現れる「WCMグローバル成長の10年リターン」は、まず戦略名を確認しなければならない。Quality Global Growthの実績は、あなたのファンドに対応するSGGの実績の代わりにはならない。米国ファンド、ルクセンブルク・ファンド、日本ファンドのリターンも直接入れ替えることはできない。</p>
+
+<hr>
+
+<h2>三、会社・所有構造とNatixisとの関係</h2>
+
+<h3>3.1 会社の基本情報</h3>
+
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>確認結果</th><th>出典および日付</th></tr>
+<tr><td>創立年</td><td><strong>1976年</strong></td><td>WCM Form ADVおよびNatixisの会社紹介</td></tr>
+<tr><td>本社</td><td>米国カリフォルニア州Laguna Beach</td><td>Natixisの会社紹介</td></tr>
+<tr><td>確認可能な最新の会社公表AUM</td><td><strong>1,324億米ドル</strong>、2026年9月30日時点</td><td>Natixisの会社ページ</td></tr>
+<tr><td>前期の会社公表AUM</td><td><strong>1,339億米ドル</strong>、2026年6月30日時点</td><td>Natixisの会社ページ</td></tr>
+<tr><td>2025年末の全権運用資産</td><td><strong>96,632百万米ドル</strong></td><td>WCM 2026年Form ADV</td></tr>
+<tr><td>2025年末のUMAモデル・ポートフォリオ・サービス資産</td><td><strong>20,172百万米ドル</strong>、別掲</td><td>同上</td></tr>
+</table></div>
+
+<p>会社の設立、本社、2026年9月末のAUMはNatixisの公式紹介に、2025年末の全権資産とモデル・サービス資産はWCM自身の開示に基づく。<strong>これらの口径を直接つなげて同一口径の成長曲線にすることはできない。</strong>(<a href="https://www.im.natixis.com/en-intl/about/investment-managers-and-capabilities/wcm-investment-management">im.natixis.com</a>)</p>
+
+<p>特に注意すべきは、Natixisのページの脚注が、そのAUMにはモデル・サービス資産やその他の非規制AUMが含まれる場合があると説明している点である。したがって、<strong>会社の宣伝AUMとSEC規制資産の口径が一致しないことは、自動的に開示の誤りを意味しない</strong>が、調整（対照）説明を取得する必要がある。(<a href="https://www.im.natixis.com/en-us-offshore/about/investment-managers-and-capabilities/wcm-investment-management">im.natixis.com</a>)</p>
+
+<h3>3.2 所有構造：従業員が支配するが、全員が均等に保有するわけではない</h3>
+
+<p>WCMの2026年Form ADVの開示：</p>
+
+<ul>
+<li>主要株主には<strong>Kurt Winrich、Paul Black</strong>が含まれる；</li>
+<li>その他の主要株主には<strong>Sloane Payne、Michael Trigg、Sanjay Ayer</strong>が含まれる；</li>
+<li>上記の人々が合計で会社の約75%を支配する；</li>
+<li>株式は<strong>Thalia Street Partners LLC</strong>を通じて保有される；</li>
+<li>株主には現職および元の従業員が含まれる。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</li>
+</ul>
+
+<p>NatixisのSGG紹介は別途、2026年6月30日時点でWCMには<strong>99名の人員がおり、そのうち67名が所有者</strong>であると開示している。これは従業員持分の範囲が広いことを示すが、67名が同じ経済的権益や議決権を持つことを意味しない。(<a href="https://www.im.natixis.com/en-sg/investments/equities/wcm-select-global-growth-equity">im.natixis.com</a>)</p>
+
+<p><strong>私の評価：</strong>この構造は長期的なインセンティブに資するが、「広範な従業員持分」と「少数のシニア株主への支配権の集中」は同時に成り立ちうる。退職した株主の議決権、株式の買戻し、次世代パートナーへの承継メカニズムをさらに確認すべきである。</p>
+
+<h3>3.3 Natixisとの関係</h3>
+
+<p>2018年7月11日に公表された取引の枠組みは次のとおりである：</p>
+
+<ul>
+<li>NatixisがWCMの<strong>24.9%の少数持分</strong>を取得；</li>
+<li>限定的な例外を除き、グローバルな独占的第三者販売パートナーとなる；</li>
+<li>WCMは事業運営、投資哲学、投資プロセス、企業文化の自主権を保持する。(<a href="https://natixis.groupebpce.com/wp-content/uploads/2022/08/pr_natixis_im_wcm.pdf">natixis.groupebpce.com</a>)</li>
+</ul>
+
+<p>2026年のWCM Form ADVも、Natixisが少数持分を保有し、双方の経営管理が独立していることを確認している。<strong>2026年12月1日時点でなお正確に24.9%を保有しているか：未確認。24.9%は2018年の公表比率であり、現在の正確な比率としてそのまま扱うことはできない。</strong>(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<p><strong>これはNatixisが投資収益を保証するものではなく、NatixisがSGGの銘柄選択を直接決めるものでもない。</strong></p>
+
+<hr>
+
+<h2>四、投資チーム：戦略の責任者と共有チームは分けて見る</h2>
+
+<h3>4.1 中核メンバー一覧</h3>
+
+<p>Natixisの現在のSGG商品ページに明記されているファンドマネジャーは：</p>
+
+<ul>
+<li><strong>Sanjay Ayer</strong></li>
+<li><strong>Michael Hayward</strong></li>
+</ul>
+
+<p>両名とも、2021年から当該ルクセンブルク・ファンドを運用していると記載されている。<strong>これは当該ファンドの運用任期を証明するものであって、同年からSGG composite全体を運用していることを証明するものではない。</strong>(<a href="https://www.im.natixis.com/en-us-offshore/funds/fund-details.wcm-select-global-growth-equity-fund.LU2169559940">im.natixis.com</a>)</p>
+
+<p>以下に、SGGの責任者と、WCMのグローバル・ファンダメンタル成長プラットフォームのシニア投資メンバーを挙げる。共有プラットフォームのメンバー全員を日本ファンドの共同マネジャーとみなすことはできない。SGGに対する正式な議決権・最終決定権については、運用会社から組織図の提供を受けて確認する必要がある。</p>
+
+<h3>チームメンバー表</h3>
+
+<p>人員ページに公表日が記されていないものは、確認日はいずれも2026年12月1日。歴史資料については別途日付を記す。</p>
+
+<div class="table-wrap"><table>
+<tr><th>氏名</th><th>職務</th><th>WCM加入年</th><th>以前の経歴の要点</th><th>担当事項</th></tr>
+<tr><td><strong>Paul Black</strong></td><td>ポートフォリオマネジャー、共同CEO</td><td><strong>1989</strong></td><td>Wells Fargoのプライベートバンク部門およびBank of Americaのポートフォリオマネジャー；各期間の開始・終了年は未確認</td><td>グローバル・ファンダメンタル成長戦略のポートフォリオ運用、会社の方向性、顧客対応；SGGの正式な任期は未確認</td></tr>
+<tr><td><strong>Mike／Michael Trigg</strong></td><td>ポートフォリオマネジャー、共同CEO</td><td><strong>2006</strong></td><td>Morningstarの株式アナリストでModel Growth Portfolioを運用；それ以前はMotley Foolのアナリスト</td><td>グローバル・ファンダメンタル成長戦略のポートフォリオ運用および株式調査；SGGの正式な任期は未確認</td></tr>
+<tr><td><strong>Sanjay Ayer</strong></td><td>ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2007</strong></td><td>Morningstarの株式アナリスト（カジノ、クルーズ、オンライン旅行を担当）；それ以前はJ. &amp; W. Seligmanのパフォーマンスアナリスト</td><td><strong>SGGの明記された責任者</strong>；ポートフォリオ運用および株式調査</td></tr>
+<tr><td><strong>Michael Hayward</strong></td><td>ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2020</strong></td><td>Investec Asset Managementロンドンのポートフォリオマネジャー／株式リサーチアナリスト；RMB Asset Managementヨハネスブルグの株式アナリスト；Deloitteのアクチュアリーコンサルタント</td><td><strong>SGGの明記された責任者</strong>；グローバル・ファンダメンタル成長のポートフォリオ運用および調査</td></tr>
+<tr><td><strong>Mike／Michael Tian</strong></td><td>ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2012</strong></td><td>Morningstarのシニア株式アナリスト、株式ストラテジスト；モート（堀）のトレンド手法の開発に参加し、Opportunistic Investorのポートフォリオとニューズレターを運用</td><td>グローバル・ファンダメンタル成長のポートフォリオ運用および調査；SGGにおける具体的な責任は未確認</td></tr>
+<tr><td><strong>Greg Ise</strong></td><td>ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2014</strong></td><td>Rainier Investment Managementのシニア国際リサーチアナリスト；Allianz Global Investorsのバイスプレジデント、アナリスト</td><td>グローバル・ファンダメンタル成長のポートフォリオ運用および調査；SGGにおける具体的な責任は未確認</td></tr>
+<tr><td><strong>Jon／Jonathan Tringale</strong></td><td>WCM公式サイト：ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2015</strong></td><td>Wedbush Securitiesのトレーディング部門アナリスト；Gerson Lehrman Groupのバイスプレジデント</td><td>グローバル・ファンダメンタル成長のポートフォリオ運用；SGGにおける具体的な責任は未確認</td></tr>
+<tr><td><strong>Tamara Manoukian</strong></td><td>ポートフォリオマネジャー、ビジネスアナリスト</td><td><strong>2017</strong></td><td>Thornburgの副ポートフォリオマネジャー／株式アナリスト；Greenwood Investmentsの投資アナリスト</td><td>グローバル成長プラットフォームのポートフォリオ運用および調査；SGGにおける具体的な責任は未確認</td></tr>
+</table></div>
+
+<p>上記の名簿と職務は、WCMの人員ページ、Natixisの個人経歴、および提携運用機関AGPが公表した経歴に基づく。注意点として、Natixisの一部旧ページは今もTriggをPresident、BlackをCEOと記しているが、WCMの現在の人員ページは両名を共同CEOとしている。本表では現在の会社職務についてWCM公式サイトを優先した。(<a href="https://www.wcminvest.com/people">wcminvest.com</a>)</p>
+
+<h3>4.2 学歴、キャリアの起点と運用任期</h3>
+
+<div class="table-wrap"><table>
+<tr><th>人物</th><th>確認可能な学歴</th><th>投資キャリアの総年数</th><th>SGGの運用年数</th></tr>
+<tr><td>Paul Black</td><td>公式経歴ではCalifornia State University, San Diego、金融学BS</td><td>公式には「30年超」とのみ記載；正確な起点、本レポート日時点の総年数は<strong>未確認</strong></td><td><strong>未確認</strong></td></tr>
+<tr><td>Mike Trigg</td><td>Saint Louis University、金融学BS</td><td>正確な起点および総年数は<strong>未確認</strong></td><td><strong>未確認</strong></td></tr>
+<tr><td>Sanjay Ayer</td><td>Johns Hopkins、経済学BA、応用数学BA；CFA</td><td>公式商品ページに<strong>2002年に投資キャリアを開始</strong>と記載；正確な月日および総年数は未確認</td><td>ルクセンブルクSGGファンドを<strong>2021年から運用</strong>；compositeの任期は未確認</td></tr>
+<tr><td>Michael Hayward</td><td>Witwatersrand大学、統計学BSc、アクチュアリー学優等BSc</td><td><strong>2009年に投資キャリアを開始</strong>；正確な総年数は未確認</td><td>ルクセンブルクSGGファンドを<strong>2021年から運用</strong>；compositeの任期は未確認</td></tr>
+<tr><td>Mike Tian</td><td>University of Illinois Urbana-Champaign、金融学BS；CFA</td><td>AGPが2020年11月25日に開示した起点は<strong>2006年</strong>；正確な総年数は未確認</td><td><strong>未確認</strong></td></tr>
+<tr><td>Greg Ise</td><td>University of Kansas、経営学BS；UC Berkeley、MBA；CFA</td><td>AGPが2019年9月19日に開示した起点は<strong>2001年</strong>；正確な総年数は未確認</td><td><strong>未確認</strong></td></tr>
+<tr><td>Jon Tringale</td><td>今回取得した公式ウェブページのテキストでは学歴が完全には表示されず、<strong>未確認</strong></td><td>公式経歴に記載の起点は<strong>2008年</strong>；正確な総年数は未確認</td><td><strong>未確認</strong></td></tr>
+<tr><td>Tamara Manoukian</td><td>今回は完全で検証可能な学歴資料を取得できず、<strong>未確認</strong></td><td>AGPが2022年3月18日に開示した起点は<strong>2005年</strong>；正確な総年数は未確認</td><td><strong>未確認</strong></td></tr>
+</table></div>
+
+<p>出典はそれぞれ個人の公式経歴、SGGの商品マネジャー情報、AGPの過去の経歴である。ここでは「現在の年から開始年を引く」ことで正確な在職年数を装うことはせず、WCMへの加入年をSGGの運用開始年とみなすこともしなかった。(<a href="https://www.im.natixis.com/en-sg/about/biographies/portfolio-managers/paul-black">im.natixis.com</a>)</p>
+
+<h3>完全な職歴に関する調査の限界</h3>
+
+<p><strong>8名全員について、機関ごと・職位ごと・開始終了年月までの完全な職歴は未確認である。</strong>公式の略歴は以前の機関と職位を挙げるにとどまり、期間ごとの日付がないことが多い。表には確認できる機関を記載し、タイムラインを自分で補うことはしなかった。</p>
+
+<p>これが、朝日Life／WCMに最新のマネジャー経歴と任期表の提供を求めるべき理由である。</p>
+
+<hr>
+
+<h2>五、個人の公開発言：誰に帰属できるか？</h2>
+
+<p>以下はいずれも要約であり、逐語引用ではない。また、完全な文字インタビューと、番組紹介のみを取得した場合とを区別する。</p>
+
+<h3>5.1 Paul Black</h3>
+
+<ol>
+<li><strong>堀（モート）の方向は現在の幅よりも重要である。</strong><br>
+企業の将来の競争優位が強まり続けられるかを研究すべきであり、現在の市場シェアが高く、キャッシュフローが良く、バリュエーションが安いというだけで質が高いと認定してはならない、と彼は考える。インタビューではNokiaを例に、静的な優位が浸食されうることを説明している。<br>
+<strong>出典：</strong>Natixis《Can outperformance become a habit?》、<strong>2026年10月16日</strong>。(<a href="https://www.im.natixis.com/en-intl/insights/equities/2026/can-outperformance-become-a-habit">im.natixis.com</a>)</li>
+<li><strong>企業文化は投資分析の重要な構成要素であり、付随的な経営スローガンではない。</strong><br>
+<strong>出典：</strong>《What Got You There》EP312、<strong>2022年8月21日</strong>。今回は番組紹介を取得し、テーマは確認できた；具体的な論証とタイムスタンプは<strong>未確認</strong>。(<a href="https://whatgotyouthere.com/312-paul-black-ceo-of-wcm-investment-management-on-creating-a-winning-culture/">whatgotyouthere.com</a>)</li>
+</ol>
+
+<h3>5.2 Sanjay Ayer</h3>
+
+<ol>
+<li><strong>SGGは、企業が「誤解されている」状態から公認のリーダーへ移る2〜5年の段階を重点的に捉える。</strong><br>
+これは、成熟した優良企業を単に保有するよりも、ファンダメンタルズと市場の認識が同時に変化することを重視するものである。<br>
+<strong>出典：</strong>Natixisの上記インタビュー、<strong>2026年10月16日</strong>。(<a href="https://www.im.natixis.com/en-intl/insights/equities/2026/can-outperformance-become-a-habit">im.natixis.com</a>)</li>
+<li><strong>AIの機会を大手チップ企業だけと理解すべきではない。</strong><br>
+彼はデータセンターのボトルネックに沿って機会を探すことを述べている：ネットワーク機器、電力設備、ガスタービン建設、電気・空調サービスであり、Celestica、Siemens Energy、Comfort Systems、Arganなどの例を挙げている。<br>
+<strong>出典：</strong>Natixis《How WCM thrives in times of change》、<strong>2026年7月29日</strong>。(<a href="https://www.im.natixis.com/en-gb/insights/equities/2026/how-wcm-thrives-in-times-of-change">im.natixis.com</a>)</li>
+<li><strong>長期の追い風を永久の企業品質と誤解してはならない。</strong><br>
+彼はラグジュアリーとITサービスについて論じ、パンデミック後の需給と消費の変化が、以前は長く通用した経験則を崩す可能性があるとしている。<br>
+<strong>出典：</strong>同上、<strong>2026年7月29日</strong>。(<a href="https://www.im.natixis.com/en-gb/insights/equities/2026/how-wcm-thrives-in-times-of-change">im.natixis.com</a>)</li>
+</ol>
+
+<h3>5.3 Mike Trigg</h3>
+
+<ol>
+<li><strong>文化の評価には、文化と戦略の適合、文化の強度、適応能力が含まれる。</strong><br>
+<strong>出典：</strong>WCMの自社ポッドキャスト《Defy the Fade》の《Why Culture Matters》、<strong>2022年6月28日</strong>、文化アナリストJB Hornerと共に参加。この三項目の枠組みは番組説明で確認できる；今回は完全な逐語稿を取得しておらず、各項目の細部をTriggとHornerのどちらに帰属させるかは分けられない。(<a href="https://podtail.com/en/podcast/defy-the-fade/why-culture-matters/">podtail.com</a>)</li>
+<li><strong>困難な時期には、堀の「軌跡」を改めて強化し、調査プロセスを再整備する必要がある。既存のラベルを繰り返すだけではいけない。</strong><br>
+<strong>出典：</strong>《Capital Allocators》EP467、TriggとAyerの共同インタビュー、<strong>2025年10月27日</strong>。今回は原番組の紹介を取得し、これらの調整とAI調査ツールについて論じられたことは確認できた；一文ごとの個人への帰属は<strong>未確認</strong>。(<a href="https://www.capitalallocators.com/podcast/the-discipline-of-getting-better-at-wcm/">capitalallocators.com</a>)</li>
+</ol>
+
+<h3>5.4 その他のメンバー</h3>
+
+<p><strong>Michael Hayward、Mike Tian、Greg Ise、Jon Tringale、Tamara Manoukian</strong>については、十分に完全で、明確に署名され、日付の付いた投資インタビュー／株主レターを今回は取得できず、個人の投資観を確実に項目ごとに要約できないため、いずれも<strong>「未確認」</strong>と記す。</p>
+
+<p>同じチームに属するという理由で、BlackやAyerの発言を、各人が独立に表明した見解として扱うことはできない。</p>
+
+<hr>
+
+<h2>六、投資手法：三つの柱はどう実装されるか？</h2>
+
+<h3>6.1 第一の柱：堀（モート）の軌跡</h3>
+
+<p>WCMが注目するのは：</p>
+
+<blockquote>
+<p>「この会社は今いちばん優れているか？」</p>
+</blockquote>
+
+<p>ではなく：</p>
+
+<blockquote>
+<p>「競合に対する優位は強まっているか、そして市場はその変化をまだ十分に認識していないか？」</p>
+</blockquote>
+
+<p>日本の目論見書が挙げるスクリーニング指標には次が含まれる：</p>
+
+<ul>
+<li>高い、または上昇中の投下資本利益率；</li>
+<li>低負債または無負債；</li>
+<li>高い、または拡大中の利益率；</li>
+<li>持続可能な成長；</li>
+<li>強まりつつある参入障壁；</li>
+<li>魅力的なバリュエーション。</li>
+</ul>
+
+<p>出典：目論見書に記載の<strong>2026年8月末</strong>時点の投資プロセス。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<p>SGGはさらに、こうした判断を「市場の認識の転換点」の段階に用いるのであって、すでに広く認められた優良企業を探すだけではない。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<p><strong>私の評価：</strong>この枠組みは、チームが伝統的な成長投資家があまり注目しない工業、エネルギー設備、変革期の企業を買うことがある理由を説明する。ただし判断の難度も上がる：一時的な利益の反発が、必ずしも恒久的な競争優位の改善とは限らない。</p>
+
+<h3>6.2 第二の柱：企業文化</h3>
+
+<p>確認可能な文化の枠組みには次が含まれる：</p>
+
+<div class="table-wrap"><table>
+<tr><th>次元</th><th>答えるべき問い</th></tr>
+<tr><td>文化と戦略の適合</td><td>企業内部の行動は、その競争優位と成長目標に資しているか？</td></tr>
+<tr><td>文化の強度</td><td>企業の価値観は組織で実際に実行されているか、それとも宣伝資料の中にだけ存在するのか？</td></tr>
+<tr><td>適応能力</td><td>外部環境が変わるとき、会社は学習し適応できるか？</td></tr>
+</table></div>
+
+<p>この三次元の枠組みはWCMのポッドキャスト説明に基づく。Natixisの商品紹介は、WCMが社内の文化アナリストを用い、投資前に企業文化を調査することを確認している。(<a href="https://podtail.com/en/podcast/defy-the-fade/why-culture-matters/">podtail.com</a>)</p>
+
+<p><strong>未確認の実行細目：</strong></p>
+
+<ul>
+<li>統一された定量スコアと最低合格ラインがあるか；</li>
+<li>1社につき現職／退職従業員を何人インタビューするか；</li>
+<li>文化調査に独立した拒否権があるか；</li>
+<li>経営陣インタビューと従業員フィードバックの衝突をどう処理するか；</li>
+<li>文化スコアの歴史的な予測能力。</li>
+</ul>
+
+<p><strong>私の評価：</strong>文化調査は実在し識別可能なプロセス上の特色だが、公開証拠だけでは、それ自体がどれだけの独立した超過収益を生むかは証明できない。投資前に書き留め、事後に検証できる文化調査の事例を求めるべきであり、成功した企業の事後の物語だけを見るべきではない。</p>
+
+<h3>6.3 第三の柱：グローバルな長期の追い風</h3>
+
+<p>Ayerの公開事例が示すように、チームは構造変化に沿って産業のボトルネックを追跡し、大きなテーマを一つ買うだけではない：</p>
+
+<blockquote>
+<p>AI支出の増加<br>
+→ ネットワークと電力のボトルネック<br>
+→ 電力設備と建設<br>
+→ 希少な技能労働者のサービス</p>
+</blockquote>
+
+<p>これは2026年7月29日のインタビューで述べられた具体的な銘柄選択の経路である。(<a href="https://www.im.natixis.com/en-gb/insights/equities/2026/how-wcm-thrives-in-times-of-change">im.natixis.com</a>)</p>
+
+<p><strong>重要なリスク：</strong>異なる銘柄が同じ最終需要を共有することがある。したがって、「テクノロジー株ではなく工業株を買った」ことが、必ずしもAI関連リスクを下げるわけではない。</p>
+
+<hr>
+
+<h2>七、ポートフォリオ構築、売買規律とリスク管理</h2>
+
+<h3>7.1 確認可能な事項と未確認の事項</h3>
+
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>調査結果</th></tr>
+<tr><td>目標保有銘柄数</td><td>日本の目論見書：<strong>約30〜50銘柄</strong></td></tr>
+<tr><td>1銘柄のウェイトの硬い上限</td><td><strong>未確認</strong>。現在の最大保有を制度上の上限とみなすことはできない</td></tr>
+<tr><td>初期の建玉比率</td><td><strong>未確認</strong></td></tr>
+<tr><td>分割建玉のペース</td><td><strong>未確認</strong></td></tr>
+<tr><td>バリュエーション手法と最低期待リターンのハードル</td><td>バリュエーションを考慮することは公に確認できるが、具体的なモデル、ハードルは<strong>未確認</strong></td></tr>
+<tr><td>年間回転率</td><td>公式には長期・低回転とされる；SGG compositeの最新および過去の実績数字は<strong>未確認</strong></td></tr>
+<tr><td>現金の硬い上限／目標レンジ</td><td><strong>未確認</strong></td></tr>
+<tr><td>機械的な損切り制度</td><td><strong>未確認</strong></td></tr>
+<tr><td>リスクファクター上限、流動性日数上限</td><td><strong>未確認</strong></td></tr>
+</table></div>
+
+<p>保有範囲と銘柄選択／売却のプロセスは日本の2026年11月25日目論見書に基づく。「長期、低回転」という記述は公式SGG資料に基づくが、実際の回転率を検証したことを意味しない。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<h3>7.2 実際の集中度のサンプル</h3>
+
+<p>ルクセンブルクSGGファンド、<strong>2026年8月31日</strong>時点：</p>
+
+<ul>
+<li><strong>33の発行体</strong>；</li>
+<li>上位10銘柄の合計<strong>46.5%</strong>；</li>
+<li>Siemens Energy <strong>7.4%</strong>；</li>
+<li>Rolls-Royce <strong>6.8%</strong>；</li>
+<li>株式<strong>93.6%</strong>；</li>
+<li>現金<strong>6.4%</strong>。</li>
+</ul>
+
+<p>これは特定ファンドの保有スナップショットであり、<strong>SGGの全口座に共通する硬い制限でも、日本ファンドの正確な保有表でもない。</strong>(<a href="https://api-esb.im.natixis.com/adobe-aem-fund-explorer/api/files?did=a0R6M00000R5CujUAF">api-esb.im.natixis.com</a>)</p>
+
+<h3>7.3 買いと売りの規律</h3>
+
+<p>日本の目論見書が明記する売却理由は次のとおりである：</p>
+
+<ol>
+<li>参入障壁の弱体化；</li>
+<li>より魅力的な投資機会；</li>
+<li>企業文化の評価の低下；</li>
+<li>バリュエーションの高さ。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</li>
+</ol>
+
+<p>実際の取引は、会社のファンダメンタルズの悪化ではなく、ポートフォリオのリスクのために行われることもある。例えば2025年第4四半期のレポートは次を開示している：</p>
+
+<ul>
+<li>GE Vernovaを売却し、ガスタービンと電化への総エクスポージャーを管理；</li>
+<li>Monday.comを売却し、ソフトウェアとインターネットへのエクスポージャーを管理；</li>
+<li>Celestica、Tenet Healthcare、AppLovinのウェイトを調整；</li>
+<li>確信の高まりによりAmerican Healthcare REITとSeaを買い増し。(<a href="https://www.im.natixis.com/content/dam/natixis/products/international/fund-documents/intl/en/Quarterly%20Commentary%20-%20WCM%20Select%20Global%20Growth%20Equity%20Fund%20-%20Intl%20-%20EN%20-%2030122025.pdf">im.natixis.com</a>)</li>
+</ul>
+
+<p><strong>私の評価：</strong>これは、ポートフォリオが「優れた会社を買って二度と売らない」ものではないことを示している。その規律には、競争優位、文化、相対的な機会、バリュエーション、ポートフォリオのエクスポージャー管理が含まれる。</p>
+
+<h3>7.4 リスク管理は元本保証の仕組みではない</h3>
+
+<p>日本の目論見書によれば、WCMは専門のポートフォリオ担当者を配置し、ポートフォリオのリスクをリアルタイムで観察して日本の委託会社にフィードバックする。日本の管理会社側にも運用・管理・コンプライアンス部門が監督に参加する。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<p>しかし実際の変動は無視できない。ルクセンブルクSGGのI/A米ドルシェアクラスは、<strong>2026年8月31日</strong>時点で5年の標準偏差が<strong>26.80%</strong>、参照指数は<strong>15.71%</strong>、5年のトラッキングエラーは<strong>15.34%</strong>であり、資料はリスク指標が週次データで計算されていると説明している。(<a href="https://api-esb.im.natixis.com/adobe-aem-fund-explorer/api/files?did=a0R6M00000R5CujUAF">api-esb.im.natixis.com</a>)</p>
+
+<p><strong>したがって、SGGは低ボラティリティで守備的なグローバル株式の代替としてではなく、高アクティブリスクの株式戦略として理解すべきである。</strong></p>
+
+<hr>
+
+<h2>八、Morgan StanleyとBaillie Giffordとの手法比較</h2>
+
+<p>比較対象は具体的な戦略であるべきで、一つの会社の投資チーム全体を一つのスタイルとして扱うことはできない。</p>
+
+<div class="table-wrap"><table>
+<tr><th>次元</th><th>WCM Select Global Growth</th><th>MSIM International Equity／Global Quality</th><th>Baillie Gifford Global Alpha</th></tr>
+<tr><td>中核の問い</td><td>競争優位は強まっているか、市場は転換点をまだ認識していないか？</td><td>企業のキャッシュフロー、資本収益、フランチャイズの強靱さは複利を支えられるか？</td><td>企業は長期間にわたり持続的で平均を上回る利益成長を実現できるか？</td></tr>
+<tr><td>品質観</td><td>品質の変化の方向をより重視</td><td>キャッシュフローと経営の強靱さをより重視；International Equityにはバリュー機会も含まれる</td><td>長期の成長ポテンシャルと投資期間をより重視</td></tr>
+<tr><td>文化</td><td>明確で専門の文化調査という特色がある</td><td>経営の質に注目するが、WCMと同種の専任文化スコア体系は今回は未確認</td><td>WCMと同種の専任文化スコア体系は今回は未確認</td></tr>
+<tr><td>ポートフォリオの考え方</td><td>高い集中度、認識の転換点の探索、テーマ全体のエクスポージャー管理</td><td>Global Qualityは守備的な複利を重視；International Equityはバリュエーションに応じて複利株とバリュー機会の比率を調整</td><td>高いアクティブシェア、長い保有期間</td></tr>
+<tr><td>回転率の証拠</td><td>「低回転」という定性的記述；SGGの実績数字は未確認</td><td>今回は同一口径の数字を取得できず</td><td>公式の想定は通常<strong>20%未満</strong>だが、実際の各年が20%未満であることの保証ではない</td></tr>
+</table></div>
+
+<p>MSIM International Equityの公式説明によれば、同戦略は高品質の複利企業とバリュー機会の双方に投資し、主に米国以外の先進国市場に投資する。Global Qualityは資本集約度の低さ、持続的なキャッシュフロー、低レバレッジをより重視する。Baillie Gifford Global Alphaは2026年第3四半期のレポートで、長期の利益成長、約90%のアクティブシェア、通常20%未満の想定回転率を強調している。(<a href="https://www.morganstanley.com/im/en-gb/intermediary-investor/strategies/international-equity.html">morganstanley.com</a>)</p>
+
+<p><strong>私の総括：</strong></p>
+
+<ul>
+<li>WCM SGGは「変化の識別と認識の再評価」の戦略に近い；</li>
+<li>MSIM Global Qualityは「強靱さとキャッシュフローの複利」の戦略に近い；</li>
+<li>BG Global Alphaは「長期成長の実現」の戦略に近い。</li>
+</ul>
+
+<p>これは手法レベルの総括であり、リターンの順位ではない。三者は国の範囲、リスクエクスポージャー、商品手数料が異なる。</p>
+
+<hr>
+
+<h2>九、実績の検証：公開資料が証明できること、できないこと</h2>
+
+<h3>9.1 求められたcomposite実績：まだ完全に検証できない</h3>
+
+<div class="table-wrap"><table>
+<tr><th>期間</th><th>SGG compositeリターン</th><th>同時期のMSCI ACWI</th><th>結論</th></tr>
+<tr><td>直近1年</td><td>未確認</td><td>整合する口径を取得できず</td><td>他のファンドシェアで代替して記入しない</td></tr>
+<tr><td>直近3年</td><td>未確認</td><td>同上</td><td>同上</td></tr>
+<tr><td>直近5年</td><td>未確認</td><td>同上</td><td>同上</td></tr>
+<tr><td>直近10年</td><td>未確認</td><td>完全で整合する系列を取得できず</td><td>最悪の年で代替しない</td></tr>
+<tr><td>最大ドローダウン</td><td>未確認</td><td>完全で整合する系列を取得できず</td><td>最悪の年で代替しない</td></tr>
+<tr><td>composite設定日</td><td>公式には戦略は2011年に開始；正確な日付は未確認</td><td>—</td><td>正式な開示が必要</td></tr>
+</table></div>
+
+<p>Natixisの公式ページによれば、SGGは2011年の設定から<strong>2026年6月30日</strong>まで年率<strong>18.4%</strong>のリターンで、ベンチマークを<strong>7.7ポイント</strong>上回った。しかし同ページは戦略とファンドシェアの実績説明が混在し、composite開示は別途請求が必要である旨を示している。<strong>これは公式の宣伝数字として記録できるが、グロス／ネットのリターン、費用、口座構成の検証を終えたGIPSの結論として扱うことはできない。</strong>(<a href="https://www.im.natixis.com/en-sg/investments/equities/wcm-select-global-growth-equity">im.natixis.com</a>)</p>
+
+<p>2026年10月16日の別の記事は、設定来の年平均超過リターンを約7.3ポイントと記している。両者は統計日や口径が異なる可能性があり、今回は照合できなかったため、どちらが「正しい最終数字」かを自分で判定しない。(<a href="https://www.im.natixis.com/en-intl/insights/equities/2026/can-outperformance-become-a-habit">im.natixis.com</a>)</p>
+
+<h3>9.2 独立に確認できる商品実績のサンプル</h3>
+
+<p>以下は<strong>ルクセンブルクSGGファンドのI/A米ドルシェア</strong>であり、compositeでも日本ファンドでもない：</p>
+
+<p><strong>2026年8月31日時点、ファンド費用控除後、分配金再投資。1年以上は年率。</strong></p>
+
+<div class="table-wrap"><table>
+<tr><th>期間</th><th>ファンド</th><th>MSCI ACWI Net TR USD</th></tr>
+<tr><td>1年</td><td><strong>20.33%</strong></td><td><strong>22.35%</strong></td></tr>
+<tr><td>3年</td><td><strong>41.25%</strong></td><td><strong>20.48%</strong></td></tr>
+<tr><td>5年</td><td><strong>13.21%</strong></td><td><strong>10.88%</strong></td></tr>
+<tr><td>設定来：2021年4月26日以降</td><td><strong>15.69%</strong></td><td><strong>11.25%</strong></td></tr>
+<tr><td>10年</td><td>完全な10年のシェア履歴は存在しない</td><td>—</td></tr>
+</table></div>
+
+<p>出典：Natixis公式の2026年8月月次レポート。<strong>ここで採用しているのは検証可能な月次レポートの日付であり、これらの数字が2026年12月1日時点の最新リターンであると主張するものではない。</strong>(<a href="https://api-esb.im.natixis.com/adobe-aem-fund-explorer/api/files?did=a0R6M00000R5CujUAF">api-esb.im.natixis.com</a>)</p>
+
+<p>このデータが示す注意点は：<strong>3年の成績が突出していることは、5年の優位が同程度に大きいことを意味せず、直近1年もなおリードしていることを意味しない。</strong></p>
+
+<h3>9.3 最大ドローダウンをなぜ記入しないのか？</h3>
+
+<p>最大ドローダウンには完全な累積トータルリターン系列が必要であり、次を明示しなければならない：</p>
+
+<ul>
+<li>日次か月次か；</li>
+<li>費用控除前か控除後か；</li>
+<li>通貨；</li>
+<li>分配金再投資の有無；</li>
+<li>統計の開始日と終了日。</li>
+</ul>
+
+<p>今回はこれらの条件を満たすSGG compositeの系列を取得できなかったため、<strong>「未確認」</strong>とする。2022年の通年下落率、ファンド基準価額の最安値、ローリング1年の最悪リターンを最大ドローダウンと呼ぶことはできない。</p>
+
+<h3>9.4 規模の変化：会社、戦略、個別ファンドは分けて見る</h3>
+
+<h3>会社の規模の節目</h3>
+
+<div class="table-wrap"><table>
+<tr><th>日付</th><th>公式開示</th><th>口径</th></tr>
+<tr><td>2018年5月31日</td><td><strong>290億米ドル</strong></td><td>当年の取引公表AUM</td></tr>
+<tr><td>2025年12月31日</td><td><strong>96,632百万米ドル</strong></td><td>全権運用資産</td></tr>
+<tr><td>2026年6月30日</td><td><strong>1,339億米ドル</strong></td><td>Natixis公表AUM</td></tr>
+<tr><td>2026年9月30日</td><td><strong>1,324億米ドル</strong></td><td>同上</td></tr>
+</table></div>
+
+<p>これらの節目は会社の規模が顕著に拡大したという判断を支持するが、口径が異なるため、統一した成長率を計算すべきではない。(<a href="https://natixis.groupebpce.com/wp-content/uploads/2022/08/pr_natixis_im_wcm.pdf">natixis.groupebpce.com</a>)</p>
+
+<h3>SGG戦略の規模曲線</h3>
+
+<p><strong>未確認。</strong>会社の総AUMで代替することはできない。</p>
+
+<p>確認可能なルクセンブルクSGGファンドの規模は：</p>
+
+<ul>
+<li>2026年8月31日：<strong>1,349.3百万米ドル</strong>；</li>
+<li>2026年10月30日：<strong>12.3億米ドル</strong>。</li>
+</ul>
+
+<p>これは一つのファンドという器にすぎず、SGGの全口座を含むものではない。変化のすべてを申込み・解約で説明することもできない。(<a href="https://api-esb.im.natixis.com/adobe-aem-fund-explorer/api/files?did=a0R6M00000R5CujUAF">api-esb.im.natixis.com</a>)</p>
+
+<hr>
+
+<h2>十、日本版ファンド：構造、手数料と分配の仕組み</h2>
+
+<h3>10.1 運用構造</h3>
+
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>確認結果</th></tr>
+<tr><td>委託会社</td><td><strong>朝日ライフ アセットマネジメント株式会社</strong></td></tr>
+<tr><td>受託会社</td><td><strong>みずほ信託銀行株式会社</strong></td></tr>
+<tr><td>実質的な投資運用</td><td>WCM Investment Management, LLC</td></tr>
+<tr><td>構造</td><td>日本のファミリーファンド：子ファンドがマザーファンドに投資</td></tr>
+<tr><td>マザーファンド</td><td>WCM Select Global Growth株式マザーファンド</td></tr>
+<tr><td>設定日</td><td><strong>2021年10月13日</strong></td></tr>
+<tr><td>現在の信託期間</td><td><strong>無期限</strong></td></tr>
+<tr><td>円への為替ヘッジ</td><td>原則として行わない</td></tr>
+<tr><td>正式なベンチマーク</td><td>目論見書はファンドに<strong>ベンチマークがない</strong>と説明している</td></tr>
+</table></div>
+
+<p>以上は<strong>2026年11月25日目論見書</strong>に基づく。旧資料には2032年2月24日満了と記載されていたが、現在の資料では無期限に変わっており、旧い満了日を使い続けることはできない。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<h3>10.2 総手数料</h3>
+
+<div class="table-wrap"><table>
+<tr><th>コスト</th><th>2026年11月25日目論見書</th></tr>
+<tr><td>購入時手数料</td><td>上限<strong>税込3.3%</strong>、実際は販売会社が決定</td></tr>
+<tr><td>信託報酬</td><td><strong>年率 税込1.958%</strong></td></tr>
+<tr><td>委託会社報酬</td><td><strong>税抜1.05%</strong>、外部の運用委託先への報酬を含む</td></tr>
+<tr><td>販売会社報酬</td><td><strong>税抜0.70%</strong></td></tr>
+<tr><td>受託会社報酬</td><td><strong>税抜0.03%</strong></td></tr>
+<tr><td>信託財産留保額</td><td>なし</td></tr>
+<tr><td>直近に開示された総経費率</td><td><strong>年率換算1.97%</strong>、2026年2月26日〜8月25日</td></tr>
+</table></div>
+
+<p>総経費率には通常、<strong>購入時手数料、株式売買委託手数料、証券取引税は含まれない</strong>。したがって1.97%はあらゆる場合の完全な総コストではない。また1.958%に加えて、海外ファンドの運用報酬を二重に加えるべきでもない。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</p>
+
+<p>補足として、マザーファンドは<strong>2025年2月26日〜2026年2月25日</strong>の報告書で、売買委託手数料比率0.298%、証券取引税0.218%、その他費用0.022%を記載している。これは別の期間およびマザーファンドの口径であり、<strong>2026年下半期の1.97%に機械的に加えて当期の総経費率とすることはできない</strong>。ただし取引コストが存在しないわけではないことを示している。(<a href="https://www.alamco.co.jp/fund/WCM_ag/uh_WCM_ag_00000000.pdf">alamco.co.jp</a>)</p>
+
+<p><strong>私の評価：</strong>2%近い継続費用は、この商品を長期保有する判断における重要なハードルである。投資チームが優れていることは、費用によるリターンの目減りを自動的に解消しない。</p>
+
+<h3>10.3 「予想分配金提示型」は収益の約束ではない</h3>
+
+<p>ファンドは毎月決算を行い、決算日の前営業日の基準価額の水準に応じて目標分配金額を設定する。目論見書は次を明記している：</p>
+
+<ul>
+<li>分配は保証されない；</li>
+<li>分配は基準価額を引き下げる；</li>
+<li>当期に生じた収益を超えることがある；</li>
+<li>一部の保有者については、分配の一部または全部が実質的に元本の払い戻しとなる場合がある。(<a href="https://fund.monex.co.jp/pdf/prospectus/6831221A">fund.monex.co.jp</a>)</li>
+</ul>
+
+<p>したがって、評価には次を用いなければならない：</p>
+
+<blockquote>
+<p><strong>分配金再投資ベースのトータルリターンであり、分配率や基準価額だけの変化ではない。</strong></p>
+</blockquote>
+
+<p><strong>2026年8月25日</strong>時点の運用報告書によれば、当該分配型ファンドの純資産は<strong>545,197百万円</strong>、2026年2月26日〜8月25日の税引前・分配金再投資ベースのリターンは<strong>5.0%</strong>であった。(<a href="https://www.alamco.co.jp/fund/WCM_es/uh_WCM_es_00000000.pdf">alamco.co.jp</a>)</p>
+
+<p>あなたの目的が毎月のキャッシュフローではなく主に長期の資産形成であるなら、「資産成長型」と「分配型」の商品設計は分けて比較すべきである。転換するかどうかは、販売チャネル、税務上の立場、転換コストも考慮する必要があり、本レポートだけで決めることはできない。</p>
+
+<hr>
+
+<h2>十一、リスク、過去のアンダーパフォーマンスと論点</h2>
+
+<h3>11.1 キーパーソンリスクとチームの安定性</h3>
+
+<h3>確認済み：過去10年に中核人材の退出があった</h3>
+
+<p><strong>Kurt Winrichは2021年9月に年末の退任を発表した。</strong>彼はそれ以前、共同CEO兼ポートフォリオマネジャーであり、1984年にWCMに加入した。したがって「WCMの中核チームは過去10年間、誰も離職・退出していない」という主張は成り立たない。(<a href="https://www.pionline.com/money-management/wcm-investment-management-co-ceo-retire/">pionline.com</a>)</p>
+
+<p>ただし退任と異常な人材流出は同じではない。2026年のForm ADVは今もWinrichを主要所有者の一人として挙げており、<strong>日常の投資職務からの退出と、経済的所有権からの退出は分けて理解する必要がある</strong>ことを示している。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<h3>その他の人員の離職</h3>
+
+<p>今回は、過去10年に他の中核投資人員が離れていないことを証明できる完全な人員記録は見つからなかった。</p>
+
+<p>結論は次のとおりである：</p>
+
+<ul>
+<li>Winrichの退任：<strong>確認済み</strong>；</li>
+<li>その他の中核人員の完全な離職記録：<strong>未確認</strong>；</li>
+<li>日本のSGGマザーファンドの承継体制およびキーパーソン条項：<strong>未確認</strong>。</li>
+</ul>
+
+<p><strong>私の評価：</strong>長期の信頼は「ある創業型マネジャーが永遠に在職する」ことの上に築くべきではない。SGGについては、AyerとHaywardの共同意思決定の仕組み、代替人員、そしてBlack／Triggが日常業務から退いた後の組織の継続性を重点的に検証する必要がある。</p>
+
+<h3>11.2 規模と容量</h3>
+
+<p>容量リスクは重視に値する。SGGが探す機会の一部は、市場にまだ十分認識されていない、比較的小さい企業から生じる一方、会社全体の規模はすでに大きいからである。</p>
+
+<p>WCM自身のForm ADVも、口座規模の拡大に伴い、流動性の低い小型株へのエクスポージャーを下げなければならなくなる可能性があり、実績に影響しうることを認めている。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<p><strong>ただし、会社のAUMが1,324億米ドルであることだけでSGGが容量超過だと断定することはできない。</strong>次を取得する必要がある：</p>
+
+<ol>
+<li>SGGの全口座の総規模；</li>
+<li>WCMの戦略をまたいだ同一銘柄の合算保有；</li>
+<li>浮動株に対する保有比率；</li>
+<li>通常時とストレス時の売却日数；</li>
+<li>大口の純解約シナリオ；</li>
+<li>ハードクローズ／ソフトクローズの基準。</li>
+</ol>
+
+<p>現在のところ、上記の具体的なデータと容量の上限はいずれも<strong>未確認</strong>である。</p>
+
+<h3>11.3 明らかなアンダーパフォーマンスの期間</h3>
+
+<h3>2022年：直視すべきであり、単に市場の下落のせいにすべきではない</h3>
+
+<p>第三者であるYChartsのSGG独立口座ページは、2022年のリターンを<strong>−40.48%</strong>と記載している。しかし、そのcompositeへの帰属、グロス／ネットの費用口径は今回検証を終えていないため、<strong>この数字を確認済みのcomposite年間リターンとは認定しない</strong>。(<a href="https://ycharts.com/separate_accounts/S%3A0P0001MNKF">ycharts.com</a>)</p>
+
+<p>日本ファンドの原報告書で確認できるのは、<strong>2022年8月25日〜9月26日</strong>にファンドの基準価額が<strong>9.4%</strong>下落し、報告書の参考指数の下落が<strong>5.8%</strong>であったことである。これは実際にアンダーパフォームした商品レベルの証拠を提供するが、通年データでも最大ドローダウンのデータでもない。(<a href="https://www.alamco.co.jp/fund/WCM_es/re8kks000000cife-att/uhz_WCM_es_11_16.pdf">alamco.co.jp</a>)</p>
+
+<p>2025年10月27日のTriggとAyerの原ポッドキャスト紹介によれば、彼らは会社にとって長期にわたり最も困難だった実績の時期と、堀の軌跡への再注力、調査プロセスの再整備などの調整について論じた。<strong>今回は完全な要因分解表がないため、2022年の損失のすべてを金利、成長スタイル、あるいは特定の一銘柄で説明することはできない。</strong>(<a href="https://www.capitalallocators.com/podcast/the-discipline-of-getting-better-at-wcm/">capitalallocators.com</a>)</p>
+
+<h3>2025年3月</h3>
+
+<p>公式月次レポートは次を明記している：</p>
+
+<ul>
+<li>SGG composite：<strong>−6.59%</strong>；</li>
+<li>MSCI ACWI：<strong>−3.95%</strong>；</li>
+<li>主な足かせは銘柄選択効果であり、情報技術が明確なマイナス寄与となった。</li>
+</ul>
+
+<p>当該月次レポートは、今回取得したテキストの中でリターンの費用口径を完全には明確化していないため、この制約を残す。(<a href="https://www.im.natixis.com/content/dam/natixis/products/international/fund-documents/us-offshore/en/Monthly%20Commentary%20-%20WCM%20Select%20Global%20Growth%20Equity%20Fund%20-%20US%20Offshore%20-%20EN%20-%2030032025.pdf">im.natixis.com</a>)</p>
+
+<h3>2025年第4四半期</h3>
+
+<p>公式の四半期レポートは概数で次を開示している：</p>
+
+<ul>
+<li>SGGのネットリターンは約<strong>−2.3%</strong>；</li>
+<li>MSCI ACWIを約<strong>570ベーシスポイント</strong>下回った；</li>
+<li>業種配分と銘柄選択の双方が足かせとなった。</li>
+</ul>
+
+<p>ここでの概数は原レポートの開示であり、本レポートの推計ではない。(<a href="https://www.im.natixis.com/content/dam/natixis/products/international/fund-documents/intl/en/Quarterly%20Commentary%20-%20WCM%20Select%20Global%20Growth%20Equity%20Fund%20-%20Intl%20-%20EN%20-%2030122025.pdf">im.natixis.com</a>)</p>
+
+<h3>2026年8月までの直近1年</h3>
+
+<p>ルクセンブルクのI/A米ドルシェアは20.33%、指数は22.35%で、ここでもアンダーパフォーマンスが見られた。(<a href="https://api-esb.im.natixis.com/adobe-aem-fund-explorer/api/files?did=a0R6M00000R5CujUAF">api-esb.im.natixis.com</a>)</p>
+
+<p><strong>評価：</strong>長期の好成績は継続的なリードを意味しない。判断すべきは、アンダーパフォームしたときに競争優位の調査が反証されたのか、そしてポートフォリオにチームが以前認識していなかった共通リスクが生じたのか、である。</p>
+
+<h3>11.4 規制処分とコンプライアンス</h3>
+
+<p>WCMの2026年Form ADV Part 2Aの第9項は次を声明している：</p>
+
+<blockquote>
+<p>WCMおよびその経営陣は懲戒手続に関与していない。</p>
+</blockquote>
+
+<p>これはWCMの正式な開示であり、<strong>運用会社の声明</strong>として記録できる。今回はSEC IAPDの原ページとレポートへのアクセスに成功しなかったため、規制データベースの全面的な独立検証は完了していない。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<p>したがって結論は次のように書くべきである：</p>
+
+<ul>
+<li><strong>今回は確認可能なWCMの規制処分は見つからなかった；</strong></li>
+<li><strong>WCMは懲戒手続がないことを正式に声明している；</strong></li>
+<li><strong>「歴史上、規制／コンプライアンス問題が一切ない」ことは未確認。</strong></li>
+</ul>
+
+<p>さらに、開示書類は、複数の戦略が同一銘柄を同時に保有することで取引順序と配分に関する利益相反が生じうることを認め、注文の集約、配分方針、コンプライアンス審査で対処すると説明している。相反の存在が開示されていることは、違反がすでに発生したことを意味しないが、継続的に監督すべき事項に属する。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</p>
+
+<hr>
+
+<h2>十二、最終判断：どのような条件で長期的に信頼できるか？</h2>
+
+<h3>12.1 肯定的な証拠</h3>
+
+<p>私の評価では、次の事実が継続的な信頼と観察を支持する：</p>
+
+<ul>
+<li>従業員と元従業員が支配権を保ち、投資運用は外部の金融グループが直接主導していない；</li>
+<li>主要なシニア人材のWCM在職期間が長い；</li>
+<li>「堀の軌跡＋文化＋構造変化」の手法には明確な理論と実際の銘柄選択事例がある；</li>
+<li>公開資料は困難な時期とプロセスの調整を認めており、成功だけを見せているわけではない；</li>
+<li>ポートフォリオは銘柄をまたぐテーマ・エクスポージャーを管理しており、個別銘柄の物語だけを見ているわけではない。(<a href="https://elevationpoint.com/wp-content/uploads/2026/04/Form_ADV-Part-2A_WCM-March-2026.pdf">elevationpoint.com</a>)</li>
+</ul>
+
+<h3>12.2 無視できない留保事項</h3>
+
+<ul>
+<li><strong>SGGの正式なcomposite検証はなお不足している</strong>；</li>
+<li>文化調査の独立した予測能力は、公開された定量的な証明がまだない；</li>
+<li>実際の商品の変動はACWIを顕著に上回る；</li>
+<li>戦略の総容量と中小型株の流動性に関するデータが不足している；</li>
+<li>日本の商品の費用と分配の仕組みが、長期の資産形成効率を損なう可能性がある。(<a href="https://www.im.natixis.com/en-sg/investments/equities/wcm-select-global-growth-equity">im.natixis.com</a>)</li>
+</ul>
+
+<h3>12.3 朝日Life／WCMに求めるべき資料</h3>
+
+<p>長期の配分を大幅に増やすことを決める前に、次の書面資料の提供を求めることを勧める：</p>
+
+<ol>
+<li><strong>SGGの最新GIPS Composite Report</strong>：正確な設定日、口座の定義、グロス／ネットのリターン、費用の前提、年間の口座数、composite資産。</li>
+<li><strong>完全な月次トータルリターン系列</strong>：同一通貨のMSCI ACWIと組み合わせ、最大ドローダウンと回復期間も提供すること。</li>
+<li><strong>マネジャーの任期と意思決定権限の表</strong>：特にAyer、Haywardがいつcompositeの運用を開始したか、誰が最終決定権を持つか。</li>
+<li><strong>過去10年の中核人員の加入、退出、職責変更の記録</strong>。</li>
+<li><strong>容量レポート</strong>：戦略をまたぐ保有、浮動株比率、ストレス時の売却日数、クローズ基準。</li>
+<li><strong>2022年の振り返りと保有要因分解</strong>：スタイル、バリュエーション、利益予測の誤り、堀の判断の誤りを区別すること。</li>
+<li><strong>文化調査の事例</strong>：判断が成功した事例と失敗した事例を少なくとも一つずつ含むこと。</li>
+<li><strong>日本ファンドとSGG compositeの差異の照合</strong>：費用、現金、取引、為替、投資制限がそれぞれどれだけの差を生んだか。</li>
+</ol>
+
+<h3>私の最終的な立場</h3>
+
+<p><strong>WCMは「条件付きで長期的に信頼できる」リストには入れられるが、「検証も監督も不要」というリストには入れられない。</strong></p>
+
+<p>あなたにとって最も重要なのは、チームが優れた投資ストーリーを語れるかを改めて確認することではなく、次の三つの証拠を取得することである：</p>
+
+<blockquote>
+<p><strong>同一口径の長期ネット実績、困難な時期の真の要因分解、規模拡大後も実行可能な容量。</strong></p>
+</blockquote>
+
+<p>この三つがまだ揃っていない段階では、直近3年の優れたリターンや「企業文化」という特色だけを根拠に、この日本の分配型ファンドを長期で大きく保有すべきだという結論は出さない。</p>
+
+<hr>
+
+<h2>今回の調査で未解決の事項</h2>
+
+<p>会社の所有構造、中核となる経歴、SGGの手法、一部のファンド実績、日本の商品手数料、正式な懲戒声明は見つかった。しかし<strong>完全な職歴の年月、個人のSGG composite任期、最新の1／3／5／10年compositeリターン、最大ドローダウン、戦略規模の曲線、実際の回転率、硬い容量制限はなお未確認である</strong>。主な理由は、公開ウェブページが完全なデータを提供していないこと、一部の資料は運用会社への請求が必要なこと、そしてSECの原ページへの今回のアクセスが失敗したことである。以上の欠落を、他の戦略、他のシェア、推計数字で代替することはしない。</p>
+
+</div>
+<footer>
+<p>※本レポートは作成者（ChatGPT）の見解であり、内容の正確性を保証するものではありません。投資判断はご自身の責任でお願いします。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
