@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welo Data 深度調査レポート</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>Welo Data 深度調査レポート</h1>
+  <div class="subtitle">評価対象：日本・大阪在住で、海外リモート副業を検討する個人</div>
+  <div class="meta">日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：<a href="chatgpt-welo-report-2026-12-01.zh.html">中文</a> ｜ <strong>日本語</strong> ｜ <a href="chatgpt-welo-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>対象：日本・大阪在住で、海外リモート副業を検討する個人</strong>
+<strong>調査締切日：2026年12月1日</strong></p>
+<h2>読み方と核心結論</h2>
+<p>本レポートは、会社公式サイト、公式採用システム、公式ヘルプセンター、会社発表のプレスリリースを主な証拠とする。<strong>公開日が示されていないページは一律「2026-12-01 閲覧」と注記する。閲覧日は公開日ではない。</strong>採用ページにアクセスできることは、そのプロジェクトに今も空きがある、あるいは間もなく始まることを意味しない。</p>
+<p><strong>結論：条件付きで推奨。</strong>日本在住者には公式に掲載されたリモート参加の機会が確かにあり、公開された日本の收款メカニズムもある。ただし、これは「登録すればすぐタスクを受け取れる」オープンマーケットではない。応募、プロジェクト資格、タスク供給、課金と支払いは別の段階であり、どれか一つの成功を収入の確定と理解してはならない。(<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</p>
+<p>特に、古くなりやすい、あるいは単純化されすぎた三つの言い方を正しておく。</p>
+<ul>
+<li><strong>「Welo Data はブランドにすぎず、同名の法人はない」は正確ではない。</strong>2024年に Welocalize の新ブランドとして発表されたが、公式は現在 <strong>Welo Data, LLC</strong> のインボイス情報を掲載している。ブランドとしてのアイデンティティと法人の存在は両立しうる。(<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>「日本の岗位はすべて時給12ドル」は成り立たない。</strong>日本語広告評価のページはタスク制の報酬で、その時給換算を書いている。別の日本地図評価のページは異なる時間レートを公開している。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li><strong>「すべての支払いは一律14日で着金」は成り立たない。</strong>公式には Welo Data インボイスの14日サイトが書かれているが、同じページには一般サイト、バッチ支払い、日本法人向け特別ポリシーの説明も残っており、タスク完了後固定日数で着金すると理解してはならない。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>1. 会社と運営主体</h2>
+<h3>1.1 Welo Data、Welocalize、Welo Global の関係</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>問い</th>
+<th>確認済みの結論</th>
+<th>出典と情報日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Welo Data は最初何だったのか？</td>
+<td>Welocalize は発表稿で新ブランドと呼び、同時に事業部という表現も使い、業務は AI トレーニングデータ向けとされた。</td>
+<td><a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">会社発表稿／Business Wire</a>、2024-05-21。(<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</td>
+</tr>
+<tr>
+<td>なぜ今、採用ページは Welo Global と表示されるのか？</td>
+<td>会社は2026年にグループのブランド構造を調整し、Welo Global が親ブランドとなり、傘下に Welocalize、Welo Data、Park IP、Adapt などの顧客ブランドを含む。</td>
+<td>会社発表稿、Slator 掲載日 2026-04-07；<a href="https://www.weloglobal.com/resources/how-specialization-and-ai-are-reshaping-language-services/">グループ公式解説</a>、2026-04-24。(<a href="https://slator.com/welocalize-evolves-branding/">slator.com</a>)</td>
+</tr>
+<tr>
+<td>Welo Data と同名の法人はあるか？</td>
+<td>公式ヘルプセンターに <strong>Welo Data, LLC</strong> が掲載され、ニューヨークのインボイス住所と税番号が公開されている。</td>
+<td><a href="https://welodata.zendesk.com/hc/en-us/articles/53580791264276-Invoicing-to-Welo-Data-LLC">公式インボイスページ</a>、2026-09-15 更新。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580791264276-Invoicing-to-Welo-Data-LLC">welodata.zendesk.com</a>)</td>
+</tr>
+<tr>
+<td>大阪の貢献者は必ずどの会社と契約するのか？</td>
+<td><strong>未確認。一律には指定できない。</strong>公式には <strong>Welocalize, Inc.</strong> などの主体も掲載されている。インボイス主体は、発注書（PO）を発行する会社によって決まり、貢献者の居住地では決まらない。</td>
+<td><a href="https://welodata.zendesk.com/hc/en-us/articles/53580783005460-Invoicing-to-Welocalize-Inc-Welocalize-USA-or-Welocalize-CDLS">Welocalize, Inc. インボイスページ</a>、2026-12-01 閲覧。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783005460-Invoicing-to-Welocalize-Inc-Welocalize-USA-or-Welocalize-CDLS">welodata.zendesk.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>契約主体の正しい確認方法：</strong>実際のサービス契約、NDA／SLA の署名当事者、および Workday の発注書にある Company 欄を見ること。インボイス先は重要な手がかりだが、契約そのものの代わりにはならない。</p>
+<p>今回は独立に照合できる会社登記原本を取得できなかったため、<strong>Welo Data, LLC の設立日、登録州、株式構造、およびあなたが署名する貢献者契約の主体は、いずれも「未確認」</strong>である。公式のインボイス情報は、会社がその法人名を公開使用していることの証明にはなるが、上記の登記事実すべての証明にはならない。</p>
+<h3>1.2 Welocalize の設立、本社、公開沿革</h3>
+<ul>
+<li><strong>設立年：1997年。</strong>会社発表稿に明記。(<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>本社：米国ニューヨーク。</strong>公式採用紹介は本社をニューヨークと明記し、公式サイトの連絡先住所は <strong>136 Madison Avenue, 6th Floor, New York, NY 10016</strong>。情報日：2026-12-01 閲覧。(<a href="https://jobs.lever.co/weloglobal/51274fee-c4a6-4172-9d9a-ec2395ef8bdb">jobs.lever.co</a>)</li>
+<li><strong>業務：</strong>翻訳、ローカリゼーション、多言語コンテンツサービス。さらに AI データ生成、注釈、モデル評価、人間のフィードバックへ拡張。(<a href="https://www.welocalize.com/about/">welocalize.com</a>)</li>
+</ul>
+<p>公開規模は口径を区別すべきである。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公開数字</th>
+<th>正しい理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Welo Data 公式サイトは <strong>500,000+ curated experts</strong> と称する</td>
+<td>会社自称の専門家／貢献者ネットワークであり、正社員数ではなく、まして活動中の副業者数ではない。</td>
+</tr>
+<tr>
+<td>公式サイトは <strong>155+ locales</strong>、<strong>14+ secure facilities</strong> を掲げる</td>
+<td>言語／地域カバレッジと安全な納品施設の業務口径であり、これらの地域に常に個人向けリモートタスクがあることを意味しない。</td>
+</tr>
+<tr>
+<td>現在の公式 Welocalize 採用紹介は <strong>300以上の言語</strong> に対応すると述べる</td>
+<td>言語サービスのカバレッジ口径であり、locales や貢献者数と混用できない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>情報日：2026-12-01 閲覧。上記は会社の公開自述であり、独立した監査を受けていない。現在の従業員数、売上、日本の活動中貢献者数は <strong>未確認</strong>。(<a href="https://welodata.ai/">welodata.ai</a>)</p>
+<p><strong>簡略沿革：</strong></p>
+<ol>
+<li><strong>1997年：</strong>Welocalize 設立。(<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>2005年以降：</strong>Welo Data の会社紹介の自述では、関連する AI 業務の経験はこの時期まで遡れる。これは Welo Data ブランドや LLC の設立日ではない。(<a href="https://welodata.ai/company/">welodata.ai</a>)</li>
+<li><strong>2024-05-21：</strong>Welo Data 新ブランドを正式発表。公式サイトの別の紹介は <strong>2024-07-09</strong> 公開であり、後者を初回発表日と誤解してはならない。(<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>2026年4月：</strong>グループは Welo Global 親ブランド構造へ移行。(<a href="https://slator.com/welocalize-evolves-branding/">slator.com</a>)</li>
+</ol>
+<p>—</p>
+<h2>2. 仕事の仕組み</h2>
+<h3>2.1 個人の入口、登録、アカウント体系</h3>
+<p>以下 の公式入口から始めるのがよい。</p>
+<ul>
+<li><a href="https://jobs.lever.co/weloglobal?location=Japan">Welo Global 公式採用ボード——日本フィルター</a></li>
+<li><a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">Welo Data 公式ワークプラットフォーム紹介——Welo Works</a></li>
+<li><a href="https://welodata.ai/contact-us/">公式お問い合わせページ</a>は AI 貢献者を <strong>aitrainers.tech</strong> へ明確に案内している。情報日：2026-12-01 閲覧。(<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</li>
+</ul>
+<p>公式ヘルプセンターは今も <strong>AI Trainers Platform</strong> という名称を使い、新しいプラットフォーム紹介と評価ヘルプページは <strong>Welo Works</strong> を使っている。名称が違うだけで別会社や偽サイトと断定してはならない。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580984776596-Accessing-the-AI-Trainers-Platform">welodata.zendesk.com</a>)</p>
+<p><strong>確認済みの登録プロセス：</strong></p>
+<ol>
+<li>メールアドレスを入力；</li>
+<li>メールでワンタイムコード（OTP）を受け取る；</li>
+<li>プロフィールを入力し確認；</li>
+<li>機会を閲覧し、プロジェクト応募を開始；</li>
+<li>応募の段階に応じて、<strong>Okta シングルサインオン</strong> を作成または使用；</li>
+<li>プロジェクトごとに検証、評価、契約、財務オンボーディングを完了。<br />
+   出典：<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">公式登録ガイド</a>、2026-09-17 更新；プラットフォーム紹介は 2026-12-01 閲覧。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</li>
+</ol>
+<p><strong>アカウント制限：</strong>公式は、有効なアカウントは一つだけ、登録電話番号はシステム内で一意でなければならないと明記している。複数のメールアドレスで応募すると、現在または将来の応募に影響しうる。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</p>
+<h3>2.2 本人確認</h3>
+<p>二種類の確認を区別すべきである。</p>
+<ul>
+<li><strong>就労資格／不正防止の確認：</strong>Welo Works の公式紹介によれば、クライアントの仕事に触れる前に本人確認、資格スクリーニング、技能評価を経る。日本語広告の岗位はアクセス位置を自動チェックし、IP 隠蔽ツールを使わないよう求める。具体的な書類リストや、自撮り・顔認識を使うかどうかは <strong>未確認</strong>。(<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</li>
+<li><strong>收款 KYC：</strong>Hyperwallet の公式ヘルプには、政府発行の身分証、パスポートまたは運転免許証、および住所証明が挙げられ、最大で二点の本人確認書類が必要になる場合がある。これをもって就労資格の確認がまったく同じ手順だと断定はできない。出典更新日：2026-09-22。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53582358638356-Hyperwallet-F-A-Q">welodata.zendesk.com</a>)</li>
+</ul>
+<h3>2.3 仕事の種類と公式事例</h3>
+<p>下表のページはいずれも <strong>2026-12-01 閲覧</strong>。「サービス紹介」は現在個人に応募が開かれていることを示さない。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>種類</th>
+<th>公式事例</th>
+<th>確認範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>検索／地図の関連性評価</td>
+<td><a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">Maps Personalization Relevance Rater — Japanese (Japan)</a></td>
+<td>検索、活動履歴、場所のおすすめに基づき、関連性と実用性を判断する。日本リモートのフリーランスプロジェクト。(<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>広告評価</td>
+<td><a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">Ads Quality Rater — Japanese</a></td>
+<td>インターネット広告とユーザーのキーワード・意図との一致度を評価する。日英バイリンガルの仕事。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>言語データ、注釈、プロンプト</td>
+<td><a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">AI Trainers Network — Japanese</a></td>
+<td>公式紹介は注釈、評価、プロンプト作成。本質は人材プールへの応募であり、確定したタスクではない。(<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>AI／LLM とコーディングエージェント評価</td>
+<td><a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">Project Sceptrum — Japanese</a></td>
+<td>ソフトウェア工学タスクの指示文を翻訳／審査し、AI コーディングエージェントの言語横断パフォーマンス比較を支援。ページのプロジェクト時期は11月中旬を指し、<strong>現在も実際のプロジェクト参加者を受け付けているかは未確認</strong>。(<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>文字起こし、話者分離、音声データ</td>
+<td><a href="https://welodata.ai/">Welo Data サービス公式サイト</a></td>
+<td>公式紹介は音声の文字起こし、話者分離、録音収集、TTS 評価。今回は、大阪の個人が今すぐ応募できる日本語の文字起こし岗位は確認できなかった。(<a href="https://welodata.ai/">welodata.ai</a>)</td>
+</tr>
+<tr>
+<td>AI データ品質管理</td>
+<td><a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">Mandarin Quality Control Lead — Project Lyra</a></td>
+<td>ページは Japan、Contract、Remote と表示。中国語の品質管理とチームリーダー能力を求め、入門向け注釈岗位ではない。(<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.4 配分方式：岗位式とプロジェクト制の併存</h3>
+<p><strong>オープンな早い者勝ち市場ではない。</strong>公式によれば、貢献者はチームが選別・検証し、分野と言語でマッチングする。個人は機会を閲覧して応募できるが、任意のクライアントタスクを自分で引き受けることはできない。(<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<p>協力の形は複数ある。</p>
+<ul>
+<li><strong>長期・岗位式プロジェクト：</strong>日本語広告評価は長期プロジェクト、週最低5時間・最高20時間と書かれ、協力形態は業務委託／フリーランス。この時間範囲は課金可能な工時の保証ではない。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li><strong>段階的プロジェクト：</strong>日本の地図評価は、タスク依頼が動的に変わり、参加は最大三つのプロジェクトラウンドまでで、ラウンドの通知を待つ必要があると明記。(<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+<li><strong>人材プール：</strong>日本語 AI Trainers Network は質問に答えて人材プールに加わるもので、登録の成功を採用とみなしてはならない。(<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</li>
+</ul>
+<p>—</p>
+<h2>3. 審査と准入</h2>
+<h3>3.1 テストの形式、合格基準、再受験</h3>
+<p>公式 <a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">Assessment FAQ</a>（<strong>2026-11-16 更新</strong>）のルールは以下の通り。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>公式公開ルール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>デバイス</td>
+<td>ノートPC／デスクトップと Chrome または Edge を使用。スマートフォン、タブレットでは受験できない。</td>
+</tr>
+<tr>
+<td>計時</td>
+<td>各評価には制限時間がある。開いた時点で計時が始まり、セクション説明を読む時間も含む。一時停止して後で続けることはできない。</td>
+</tr>
+<tr>
+<td>試験中の行為</td>
+<td>評価ウィンドウを離れる・更新する、他のプログラム／タブを開く、マルチスクリーンや Ctrl+F 等のショートカットを使うことは禁止。</td>
+</tr>
+<tr>
+<td>違反の結果</td>
+<td>直ちに提出され、それまでの回答のみ保存される。違反は、早期再受験が認められる技術的障害には当たらない。</td>
+</tr>
+<tr>
+<td>合格基準</td>
+<td>プロジェクトごとに閾値が設定され、応募で指定された評価すべてに合格する必要がある。<strong>閾値、最高点、採点の詳細は非公開</strong>。</td>
+</tr>
+<tr>
+<td>成績フィードバック</td>
+<td>保存された個人の成績は見られるが、問題ごとの誤答フィードバックはない。XP は試験スコアではない。</td>
+</tr>
+<tr>
+<td>再受験</td>
+<td>評価完了から <strong>6か月</strong> 経過後に再受験を申請できる。本物の技術的問題はサポートチームに報告できるが、早期再受験が必ず認められるわけではない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>これらはプラットフォームの評価ルールであり、<strong>すべてのクライアントの外部資格試験にも同じ再受験ルールが適用されると直接推定してはならない</strong>。(<a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">welocalizetalent.zendesk.com</a>)</p>
+<p>プロジェクトのテストも異なる。たとえば Sceptrum は言語の短い練習とプログラミング技能評価を公開説明し、技能に応じて翻訳または審査の役割を割り当てる。統一した問題数、合格率、合格ラインは公開されていない。(<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</p>
+<p><strong>試験／準備時間に報酬が支払われるか：今回は統一ポリシーを確認できなかった。</strong>応募前にプロジェクトごとに確認すべきであり、研修、資格試験、待機時間がすべて課金されるとデフォルトで想定してはならない。</p>
+<h3>3.2 日本語と英語の要件：キー原文</h3>
+<p>以下はいずれも公式採用ページの原文。閲覧日 <strong>2026-12-01</strong>。</p>
+<h4>A. 日本語広告評価</h4>
+<blockquote>
+<p>「高い日本語力」<br />
+「高い英語力 （読み書き）」</p>
+</blockquote>
+<p>すなわち、高い日本語能力と、高い英語の読み書き能力が求められる。<strong>このページは CEFR、TOEIC、IELTS その他の数値等級を規定していない。B2、C1 へ自分で換算してはならない。</strong>(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<h4>B. 日本語 AI Trainers 人材プール</h4>
+<blockquote>
+<p>「日本語のネイティブまたはそれに近い流暢さ」<br />
+「英語力がある方」</p>
+</blockquote>
+<p>すなわち、日本語はネイティブまたはそれに近い流暢さ、加えて英語能力。具体的な英語の読み書き等級はここにはない。(<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</p>
+<h4>C. Sceptrum 日本語テクニカル言語プロジェクト</h4>
+<blockquote>
+<p>“Native or near-native writing in the target language, and strong reading ability in English.”</p>
+</blockquote>
+<p>この岗位は特に日本語のライティングと英語のリーディングを重視し、相応の翻訳／審査またはソフトウェアの背景も求める。<strong>英語の証明書や等級の門檻は公開されていない。</strong>(<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</p>
+<p><strong>あなたにとっての意味：</strong>「日本に住んでいる」ことと「日本語岗位の要件を満たす」ことは別である。中国語のネイティブであることは日本語能力の代わりにならず、英語も無視できる補助条件ではない。</p>
+<p>—</p>
+<h2>4. 収入の仕組み：公開情報のみ</h2>
+<h3>4.1 課金と岗位の公開レート</h3>
+<p><strong>今回確認できる「プラットフォーム統一レート」は存在しない。</strong>以下はいずれも特定の岗位ページの公開値であり、公開日は表示されておらず、閲覧日は <strong>2026-12-01</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>岗位</th>
+<th>公開された課金情報</th>
+<th>こう解釈してはならない</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日本・日本語広告評価</td>
+<td><strong>タスク制の報酬で、時給換算 約12ドル／時間</strong></td>
+<td>投入した1時間ごとに12ドルが支払われる保証ではない。速度、待機、不合格タスクをその換算がどう扱うか、ページは説明していない。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>日本・地図パーソナライゼーション関連性評価</td>
+<td>ページの給与欄に <strong>25ドル／時間</strong> と記載</td>
+<td>プラットフォームの一般水準ではない。プロジェクトには動的タスクとラウンド制限が書かれている。(<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>日本語 AI Trainers 人材プール</td>
+<td><strong>非公開</strong></td>
+<td>広告や地図の岗位レートを当てはめてはならない。(<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Sceptrum 日本語プロジェクト</td>
+<td>報酬はプログラミング言語によって異なるとされ、<strong>具体額は非公開</strong></td>
+<td>「paid project」という記述から単価や総収入を推算してはならない。(<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>中国語 Lyra 品質責任者</td>
+<td>今回読めた公式資料では金額の開示なし、<strong>非公開</strong></td>
+<td>他言語や一般注釈者のレートで代用してはならない。(<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 インボイスと支払いサイクル</h3>
+<p>公式フローは：<strong>発注書 PO → Workday でインボイスを作成／提出 → 支払予定日とステータスを確認 → 会社が支払い → 收款チャネルから出金</strong>。したがって「タスクを終える」「インボイスを提出する」「資金が Hyperwallet に入る」「日本の口座へ移す」は同一の時点ではない。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53581221837460-Workday-How-to-Access">welodata.zendesk.com</a>)</p>
+<p><a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">公式 Payment Terms</a>（<strong>2026-09-15 更新</strong>）には次の記載がある。</p>
+<ul>
+<li>一般インボイス：受領後 <strong>45日</strong>；</li>
+<li>イタリア、スペインの主体：受領後 <strong>60日</strong>；</li>
+<li><strong>Welo Data インボイス：受領後 14日</strong>。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</li>
+</ul>
+<p><strong>ただし同じページには混在した説明がある。</strong>後段ではインボイス満45日後の支払いバッチがなお記述され、日本法人の特別支払いポリシーへリンクしている。今回はその日本特別ポリシーの本文を取得できなかった。したがって、実際の契約／PO のサイトを財務チームに書面で確認すべきであり、14日を無条件の着金保証とみなしてはならない。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</p>
+<h3>4.3 支払い方法と最低出金額</h3>
+<ul>
+<li>公式の主要チャネルは <strong>Hyperwallet</strong>。一部の主体や Hyperwallet 非対応国では銀行電信送金を使う。</li>
+<li>PayPal は、一部地域で Hyperwallet 内の出金先として選べる手段にすぎない。</li>
+<li><strong>Wise：Welo Data の公式対応チャネルとしては未確認。</strong></li>
+<li><strong>最低出金額：非公開／今回は未確認。</strong></li>
+<li>Hyperwallet FAQ は、資金が入金されてから <strong>6か月</strong> 出金されないと、無主資金として口座から除かれる場合があると警告している。出典更新日：2026-09-22。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">welodata.zendesk.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>5. 日本在住者の参加可能性</h2>
+<h3>5.1 大阪住民は参加できるか？</h3>
+<p><strong>特定の日本プロジェクトには応募できるが、すべてのプロジェクトに参加を許されるわけではない。</strong></p>
+<ul>
+<li>日本語広告評価は日本国内にいることを求め、日本国外からの作業を認めず、採用プロセスでアクセス位置をチェックする。大阪はその日本居住範囲に含まれ、ページは東京に限定していない。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li>日本の地図プロジェクトは <strong>日本に所在し、日本で働く権利があること</strong> を求める。本レポートはあなたの在留資格その他の個人的条件を判断しない。(<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+<li>日本語人材プールの本文に挙がる居住国には日本が含まれる。タイトルにある Worldwide だけを見て、本文のリストを無視してはならない。(<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</li>
+</ul>
+<p>情報日：2026-12-01 閲覧。</p>
+<h3>5.2 日本語と中国語の機会</h3>
+<p><strong>日本語：</strong>日本の公式採用ボードには、広告評価、地図評価、地図品質審査、日本語人材プール、プロンプトエンジニアリング、専門家系の岗位が掲載されている。ただし、実際に空きがあるか、初心者向きかはページごとに確認すべきである。(<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</p>
+<p><strong>中国語：少なくとも一つの日本のリモート公式事例が見つかった。</strong></p>
+<ul>
+<li><strong>Mandarin Quality Control Lead — Project Lyra</strong>：Japan／Contract／Remote。中国語 AI データの品質管理、審査、チームリード向け。「中国語ができるだけ」で入れる初級の仕事ではない。(<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</li>
+<li><strong>Mandarin Chinese Linguistic Evaluator &amp; Functional Tester</strong>：東京の所在地を含み、ネイティブ級／完全バイリンガルの中国語と、英語で問題を明確に説明できることを求めるが、Welocalize Production に属する<strong>現場勤務で、明確にリモート不可</strong>。大阪の在宅副業の入口には適さない。(<a href="https://jobs.lever.co/weloglobal/51274fee-c4a6-4172-9d9a-ec2395ef8bdb">jobs.lever.co</a>)</li>
+</ul>
+<p>今回は「中国語のみ、専門経験不要、大阪からリモートで参加できる」入門岗位は確認できなかった。</p>
+<h3>5.3 日本の收款：公開されたメカニズム</h3>
+<p><a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">公式 Fees &amp; Payment Methods</a> の日本欄には、以下の Hyperwallet 出金方法が挙げられている（<strong>2026-12-01 閲覧</strong>）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日本の出金方法</th>
+<th>通貨</th>
+<th>ページ掲載の手数料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ローカル銀行振込</td>
+<td>JPY</td>
+<td>None</td>
+</tr>
+<tr>
+<td>PayPal 振込</td>
+<td>JPY</td>
+<td>None</td>
+</tr>
+<tr>
+<td>米ドル電信送金</td>
+<td>USD</td>
+<td>金額の <strong>2%</strong>、最低 <strong>10ドル</strong>、最高 <strong>30ドル</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>これは公式に日本の出金メカニズムがあることの証明になる。<strong>「None」はその表の掲載手数料にすぎず、為替スプレッド、收款銀行の手数料、その他のコストが存在しないことの証明ではない。</strong>最終的に使える方法は、検証通過後に表示されるあなたの Hyperwallet ページが正である。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">welodata.zendesk.com</a>)</p>
+<p>—</p>
+<h2>6. 評判とリスク</h2>
+<h3>6.1 第三者の評判——公式証拠とは分ける</h3>
+<h4>Trustpilot</h4>
+<p>2026-12-01 の今回の読み取り時点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ページ</th>
+<th>確認できる情報</th>
+<th>未確認の情報</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.trustpilot.com/review/welodata.ai">Welodata</a></td>
+<td>ページには <strong>11件のレビュー</strong>、未取得（unclaimed）のプロフィールと表示</td>
+<td>現在の星評価／TrustScore は読み取れた本文からは確認できなかった</td>
+</tr>
+<tr>
+<td><a href="https://www.trustpilot.com/review/welocalize.com">Welocalize</a></td>
+<td>ページには <strong>104件のレビュー</strong>、未取得のプロフィールと表示</td>
+<td>現在の星評価／TrustScore は確認できなかった</td>
+</tr>
+</tbody>
+</table></div>
+<p>したがって、他のレビューサイトが転載する星評価を、今回直接確認した結果としては扱わない。二つのプロフィールを Welo Data の単一スコアに合算することもできない。(<a href="https://www.trustpilot.com/review/welocalize.com">trustpilot.com</a>)</p>
+<h4>苦情と肯定的フィードバック：確認の程度は限定的</h4>
+<ul>
+<li><strong>アカウント停止、本人確認後のプロジェクト除外、評価ウィンドウの操作による失敗：</strong>検索では関連する Reddit の投稿タイトルが見つかるが、今回は完全な本文と会社の回答を取得できなかった。これらの苦情テーマが存在することだけは確認できるが、<strong>経緯、責任、発生割合は確認できない</strong>。評価操作の投稿の日付は 2025-01-31 と表示。(<a href="https://www.redditmedia.com/r/Welocalize/comments/1gbaggl/account_suspended_for_everyone_for_how_long/">redditmedia.com</a>)</li>
+<li><strong>タスクの減少、品質をめぐる報酬の争い、一部の研修が無給：</strong>第三者の RemoWork レビューがこれらのフィードバックを転述している。公式の調査ではなく、個別事例の事実は <strong>未確認</strong>。(<a href="https://remowork.life/blog/welo-data-review-is-it-legit-pay-rates-and-how-welo-works">remowork.life</a>)</li>
+<li><strong>肯定的な参考：</strong>同じレビューの著者は Lyra のスワヒリ語プロジェクトに参加したと自述し、オンボーディング、研修、本番コミュニケーションの経過を示し、そのプロジェクトでは研修に報酬があったと述べる。ページは 2026-10-17 更新と表示されるが、内部にはより古い検証注記も残る。著者の経験は <strong>独立には確認されておらず、日本のプロジェクトへ一般化できない</strong>。(<a href="https://remowork.life/blog/welo-data-review-is-it-legit-pay-rates-and-how-welo-works">remowork.life</a>)</li>
+</ul>
+<p>今回は YouTube の収入スクリーンショットや匿名のネットユーザーの報酬数字を収入の証拠としては使っていない。</p>
+<h3>6.2 規約と運用のリスク</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>リスク点</th>
+<th>公式に確認できる内容</th>
+<th>なお要確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>停止と申立て</td>
+<td>不正防止、本人確認、評価違反への対応がある。サポートチームは評価の技術的問題を調査できる。</td>
+<td>一般的なアカウント停止基準、事前通知、正式な申立て期限、資格回復、停止後の支払い処理は <strong>未確認</strong>。</td>
+</tr>
+<tr>
+<td>成果物とデータの権利</td>
+<td>公式 Documents ページでは、自分が署名した NDA／SLA をダウンロードできる。</td>
+<td>今回は完全な貢献者契約を取得できず、成果物の著作権移転、録音の許諾、肖像／音声の利用範囲などは <strong>未確認</strong>。</td>
+</tr>
+<tr>
+<td>秘密保持</td>
+<td>日本語広告の岗位は NDA／SLA の署名を求める。セキュリティヘルプは、個人のクラウドストレージ、未承認の機械翻訳、公共の LLM／AI エージェントを明確に制限する。</td>
+<td>プロジェクト固有の例外、秘密保持期間、損害賠償責任は実際の契約を読む必要がある。</td>
+</tr>
+<tr>
+<td>個人の活動データ</td>
+<td>日本の地図プロジェクトは、限定された活動履歴へのアクセスへの同意と同意書への署名を求める。同意条項はプロジェクトにより変わりうる。</td>
+<td>具体的な項目、保存期間、撤回と削除の仕組みは実際の同意書で確認する必要がある。</td>
+</tr>
+</tbody>
+</table></div>
+<p>出典：2026-12-01 閲覧；セキュリティヘルプは 2026-09-16 更新、評価 FAQ は 2026-11-16 更新。(<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<p><strong>公式サイトのクライアント向け規約を誤用してはならない。</strong>Welo Data の Legal Notice は主に Client が会社からサービスを購入する関係を規律するもので、個人貢献者に適用が確認された契約ではない。そこにあるクライアントの支払い、責任制限などの条項をそのまま自分に当てはめてはならない。(<a href="https://welodata.ai/legal-notice-legal-entities/">welodata.ai</a>)</p>
+<p><strong>VPN には文脈差がある。</strong>日本語広告の採用ページは IP 隠蔽ツールを使わないよう求める一方、一般のセキュリティヘルプは一部の作業環境で VPN を推奨する。一般のセキュリティ助言でプロジェクトの制限を自分で上書きせず、まずプロジェクトチームの書面説明を得るべきである。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<p>—</p>
+<h2>7. 位置づけと結論</h2>
+<h3>7.1 他のプラットフォームとの本質的な違い</h3>
+<p>以下は各プラットフォームの公式業務と参加メカニズムに基づく比較であり、<strong>収入ランキングではない</strong>。情報日は 2026-12-01 閲覧。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>プラットフォーム</th>
+<th>核心の仕事と成果物</th>
+<th>Welo Data との違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>ウェブサイト／App をテストし、欠陥を提出するかテストケースを実行する。承認された欠陥またはテスト実行に対して支払われる。</td>
+<td>主な成果物はソフトウェア QA の結果であり、AI の訓練／評価に必要な人間の判断データではない。(<a href="https://testerwork.com/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital AI Community</strong></td>
+<td>地域化された AI 評価と rater の仕事。関連性、広告、その他の評価プロジェクトを含む。</td>
+<td>Welo Data の検索／広告業務と大きく重なる。違いは工種そのものよりも、会社、プロジェクト、国、資格、契約にある。(<a href="https://jobs.telusdigital.com/jobs/17840988-quality-assurance-rater-english-united-kingdom">jobs.telusdigital.com</a>)</td>
+</tr>
+<tr>
+<td><strong>DataForce by TransPerfect</strong></td>
+<td>リモートのデータ収集、現地調査、長期の岗位など。収集プロジェクトは通常、品質チェックを経て支払いフローに入る。</td>
+<td>Welo Data と同様に短期プロジェクトと長期協力の両方を持つ。DataForce の公開コミュニティフローは、収集調査と長期ロールを明確に区別している。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>言語、プログラミング、専門分野の専門家が生成 AI の訓練と評価の入力を提供する。</td>
+<td>専門家型 AI トレーニングの位置づけがより際立つ。ただし Welo Data も技術・専門分野の専門家を募集しており、「Outlier は専門的、Welo Data は低技能」と単純には分けられない。(<a href="https://outlier.ai/">outlier.ai</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>より正確な位置づけ：</strong>Welo Data は、言語サービスの背景を持つ、管理された AI データ事業であり、関連性評価、言語データ、音声、LLM、専門家プロジェクトをカバーする。個人にとって、触れることになるのは通常、そのうち資格要件の明確な一つのプロジェクトであって、業務メニュー全体ではない。(<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<h3>7.2 三段階の判断</h3>
+<p><strong>あなたの現在の状況に対して：条件付きで推奨。</strong></p>
+<p>理由：</p>
+<ul>
+<li>日本在住のリモートプロジェクトと日本の振込メカニズムには公式の証拠がある；</li>
+<li>日本語、中国語、テクニカル言語の能力は、それぞれ異なる機会に対応しうる；</li>
+<li>ただし契約主体、具体的な課金、試験が有給かどうか、現在のタスク量、適用されるサイトは、実際のプロジェクトのレベルで確認しなければならない；</li>
+<li>一部のプロジェクトは活動履歴の授権を伴い、秘密保持と評価のルールは厳格である。(<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+</ul>
+<p>三段階の適用条件は以下の通りで、本レポートの評価上の提案である。</p>
+<ul>
+<li><strong>推奨：</strong>自分に合うプロジェクトの招待をすでに受け、契約、レート、課金の口径、支払い、データ授権の条項を確認し受け入れたうえで、必須ではない補完収入として扱う場合。</li>
+<li><strong>条件付きで推奨：</strong>まだ探索段階にあり、日本語／英語または中国語の専門能力があり、確認と応募に限られた時間を先に投じる意思がある場合。</li>
+<li><strong>推奨しない：</strong>固定の工時や速く安定した回収が必要な場合；スマートフォンしか使えない場合；実在地域の要件を満たせない場合；相応の本人確認／活動データ確認を受け入れられない場合。</li>
+</ul>
+<h3>7.3 向いている人と初心者が最も踏みやすい三つの落とし穴</h3>
+<p><strong>比較的向いている人：</strong>日本語の読み書きが堅実で、英語のルールを読め、日本の文化とネット環境に通じ、細部に注意でき、秘密保持の要件を守れ、プロジェクトの間歇を受け入れられる人。翻訳、ソフトウェア、品質管理、研究の背景がある人は、広告評価だけに目を向けず、専門プロジェクトにも注目する価値がある。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<p><strong>最もよくある三つの誤解：</strong></p>
+<ol>
+<li>
+<p><strong>人材プール登録、テスト合格、プロジェクト招待を、仕事を得たこととみなす。</strong><br />
+   公式の説明では、招待は資格を保証せず、プロジェクトごとに門檻がある。地図タスクは動的に割り当てられる。(<a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">welocalizetalent.zendesk.com</a>)</p>
+</li>
+<li>
+<p><strong>広告評価の換算時給を保証賃金とみなし、岗位の最高時間数を掛ける。</strong><br />
+   タスク制の課金では、投入時間と承認される課金可能な作業量は同じではない。他プロジェクトの時給を持ち込むこともできない。(<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+</li>
+<li>
+<p><strong>「便利なツール」で資格や秘密保持を壊す。</strong><br />
+   複数アカウント、評価ウィンドウの切替、IP 隠蔽、未承認の公共 AI や個人クラウドストレージの使用は、いずれも公式ルールと衝突しうる。(<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</p>
+</li>
+</ol>
+<h3>最後の提案：試験に時間を投じる前に、まず確認する</h3>
+<p>応募前に、公式チームへ以下を確認し、書面の回答を保存すること。</p>
+<ul>
+<li>実際にどの法人と契約するのか？</li>
+<li>現在、本番タスクがあるのか、それとも人材プールへの加入だけか？</li>
+<li>試験、研修、手戻り、待機は課金されるか？</li>
+<li>時間制かタスク制か。支払対象の仕事はどう判定されるか？</li>
+<li>PO の発行とインボイス提出の頻度は。適用されるサイトはどれか？</li>
+<li>日本の口座では、Hyperwallet のどの出金方法が使えるか？</li>
+<li>アカウント終了後、どう申立てし、承認済みの仕事をどう精算するか？</li>
+<li>録音、肖像、活動履歴が関わる場合、具体的に何を授権し、どれだけ保存されるか？</li>
+</ul>
+<p><strong>最終判断：大阪住民がリモート副業を探る候補チャネルにはなりうるが、実際のプロジェクト、契約、收款の確認を得るまでは、安定収入の予算に組み入れてはならない。</strong></p>
+<p>今回の公開調査では、あなたの貢献者契約、完全な申立てポリシー、日本法人の特別支払いポリシー、直接読み取れる Trustpilot の星評価を取得できなかった。これらの空白はそれぞれ「未確認」と標記しており、会社の規模や個別の成功事例で埋めてはならない。</p>
+</div>
+<footer>
+<p>※本レポートは作成者（ChatGPT）の見解であり、内容の正確性を保証するものではありません。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
