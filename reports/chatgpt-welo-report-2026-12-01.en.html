@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welo Data In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>Welo Data In-Depth Research Report</h1>
+  <div class="subtitle">Subject: an individual living in Osaka, Japan, considering overseas remote side work</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-welo-report-2026-12-01.zh.html">中文</a> ｜ <a href="chatgpt-welo-report-2026-12-01.html">日本語</a> ｜ <strong>English</strong></div>
+</div>
+
+<p><strong>For: an individual living in Osaka, Japan, considering overseas remote side work</strong>
+<strong>Research cut-off date: December 1, 2026</strong></p>
+<h2>How to read this report and the core conclusion</h2>
+<p>This report relies primarily on the company's official website, official recruiting system, official help center, and company press releases as evidence. <strong>Pages with no published date are uniformly marked "accessed 2026-12-01"; an access date is not a publication date.</strong> A job page still being reachable does not mean the project still has openings or is about to start.</p>
+<p><strong>Conclusion: conditionally recommended.</strong> There genuinely are officially listed remote participation opportunities for residents of Japan, and a publicly documented mechanism for receiving payment in Japan; but this is not an open marketplace where you "register and immediately receive tasks." Applying, project eligibility, task supply, billing, and payment are separate stages, and success at one stage must not be read as income already secured. (<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</p>
+<p>Three easily outdated or oversimplified claims deserve particular correction:</p>
+<ul>
+<li><strong>"Welo Data is only a brand, with no company of the same name" is not accurate.</strong> It was launched in 2024 as a new brand of Welocalize, but the official help center now lists invoicing details for <strong>Welo Data, LLC</strong>. A brand identity and a legal entity can exist at the same time. (<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>"All Japanese roles pay USD 12 per hour" does not hold.</strong> The Japanese ads rating page describes per-task pay that works out to roughly that hourly figure; another Japanese maps rating page publishes a different hourly rate. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li><strong>"All payments uniformly arrive in 14 days" does not hold.</strong> The official terms do state a 14-day term for Welo Data invoices, but the same page retains general terms, batch payments, and a special policy for the Japanese entity, so it cannot be read as a fixed number of days from task completion to arrival of funds. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>1. The company and operating entities</h2>
+<h3>1.1 The relationship between Welo Data, Welocalize, and Welo Global</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Verified conclusion</th>
+<th>Source and information date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What was Welo Data originally?</td>
+<td>In its launch release, Welocalize called it a new brand, while also using division language; the business targets AI training data.</td>
+<td><a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">Company release / Business Wire</a>, 2024-05-21. (<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</td>
+</tr>
+<tr>
+<td>Why do job pages now show Welo Global?</td>
+<td>In 2026 the company adjusted its group brand architecture: Welo Global became the parent brand, with client brands under it including Welocalize, Welo Data, Park IP, and Adapt.</td>
+<td>Company release, published by Slator on 2026-04-07; <a href="https://www.weloglobal.com/resources/how-specialization-and-ai-are-reshaping-language-services/">official group explanation</a>, 2026-04-24. (<a href="https://slator.com/welocalize-evolves-branding/">slator.com</a>)</td>
+</tr>
+<tr>
+<td>Is there a legal entity with the same name, Welo Data?</td>
+<td>The official help center lists <strong>Welo Data, LLC</strong>, and publishes a New York invoicing address and tax ID.</td>
+<td><a href="https://welodata.zendesk.com/hc/en-us/articles/53580791264276-Invoicing-to-Welo-Data-LLC">Official invoicing page</a>, updated 2026-09-15. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580791264276-Invoicing-to-Welo-Data-LLC">welodata.zendesk.com</a>)</td>
+</tr>
+<tr>
+<td>Which company will an Osaka contributor necessarily contract with?</td>
+<td><strong>Unverified; cannot be uniformly specified.</strong> The official pages also list entities such as <strong>Welocalize, Inc.</strong>; the invoicing entity depends on the company issuing the purchase order, not on where the contributor lives.</td>
+<td><a href="https://welodata.zendesk.com/hc/en-us/articles/53580783005460-Invoicing-to-Welocalize-Inc-Welocalize-USA-or-Welocalize-CDLS">Welocalize, Inc. invoicing page</a>, accessed 2026-12-01. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783005460-Invoicing-to-Welocalize-Inc-Welocalize-USA-or-Welocalize-CDLS">welodata.zendesk.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The correct way to verify the contracting party:</strong> look at the signatory on the actual service agreement and NDA/SLA, and the Company field on the Workday purchase order. The invoicing counterparty is an important clue, but it is no substitute for the contract itself.</p>
+<p>No independently checkable corporate registry original was obtained this time, so <strong>Welo Data, LLC's formation date, state of registration, ownership structure, and the counterparty to the contributor contract you would sign are all "unverified."</strong> The official invoicing information is sufficient to prove the company publicly uses that legal name, but not to prove all of the above registry facts.</p>
+<h3>1.2 Welocalize: founding, headquarters, and public history</h3>
+<ul>
+<li><strong>Founded: 1997.</strong> The company release states this explicitly. (<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>Headquarters: New York, USA.</strong> The official recruiting introduction explicitly places the headquarters in New York; the official site's contact address is <strong>136 Madison Avenue, 6th Floor, New York, NY 10016</strong>. Information date: accessed 2026-12-01. (<a href="https://jobs.lever.co/weloglobal/51274fee-c4a6-4172-9d9a-ec2395ef8bdb">jobs.lever.co</a>)</li>
+<li><strong>Business:</strong> translation, localization, and multilingual content services, extended into AI data generation, annotation, model evaluation, and human feedback. (<a href="https://www.welocalize.com/about/">welocalize.com</a>)</li>
+</ul>
+<p>Public scale figures must be read with their scopes distinguished:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Public figure</th>
+<th>Correct reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Welo Data site claims <strong>500,000+ curated experts</strong></td>
+<td>The company's self-reported expert/contributor network — not a headcount of regular employees, and even less a count of active side workers.</td>
+</tr>
+<tr>
+<td>The site claims coverage of <strong>155+ locales</strong> and <strong>14+ secure facilities</strong></td>
+<td>A business metric of language/region coverage and secure delivery facilities; it does not mean individual remote tasks always exist in those regions.</td>
+</tr>
+<tr>
+<td>The current official Welocalize recruiting introduction claims support for <strong>300+ languages</strong></td>
+<td>A language-services coverage metric; it must not be conflated with locales or contributor counts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Information date: accessed 2026-12-01. The above are the company's public self-descriptions, not independently audited; current employee count, revenue, and the number of active contributors in Japan are <strong>unverified</strong>. (<a href="https://welodata.ai/">welodata.ai</a>)</p>
+<p><strong>Brief timeline:</strong></p>
+<ol>
+<li><strong>1997:</strong> Welocalize founded. (<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>Since 2005:</strong> Welo Data's company introduction states that its related AI work experience can be traced back to this period; this is not the founding date of the Welo Data brand or the LLC. (<a href="https://welodata.ai/company/">welodata.ai</a>)</li>
+<li><strong>2024-05-21:</strong> The Welo Data brand was formally announced. Another introduction on the official site was published on <strong>2024-07-09</strong>; the latter should not be mistaken for the first announcement date. (<a href="https://www.businesswire.com/news/home/20240521212656/en/Welocalize-Launches-New-Brand-Welo-Data-to-Meet-the-Growing-Demand-for-High-Quality-Training-Data-in-AI-Development">businesswire.com</a>)</li>
+<li><strong>April 2026:</strong> The group moved to the Welo Global parent-brand architecture. (<a href="https://slator.com/welocalize-evolves-branding/">slator.com</a>)</li>
+</ol>
+<p>—</p>
+<h2>2. How the work works</h2>
+<h3>2.1 Individual entry points, registration, and the account system</h3>
+<p>It is advisable to start from these official entry points:</p>
+<ul>
+<li><a href="https://jobs.lever.co/weloglobal?location=Japan">Welo Global official job board — Japan filter</a></li>
+<li><a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">Welo Data official work platform introduction — Welo Works</a></li>
+<li>The <a href="https://welodata.ai/contact-us/">official contact page</a> explicitly directs AI contributors to <strong>aitrainers.tech</strong>. Information date: accessed 2026-12-01. (<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</li>
+</ul>
+<p>The official help center still uses the name <strong>AI Trainers Platform</strong>, while the newer platform introduction and assessment help pages use <strong>Welo Works</strong>. A difference in name alone is no basis for concluding they are different companies or fake sites. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580984776596-Accessing-the-AI-Trainers-Platform">welodata.zendesk.com</a>)</p>
+<p><strong>Verified registration process:</strong></p>
+<ol>
+<li>Enter an email address;</li>
+<li>Receive an email one-time passcode (OTP);</li>
+<li>Fill in and confirm personal details;</li>
+<li>Browse opportunities and start project applications;</li>
+<li>At the relevant application stage, create or use <strong>Okta single sign-on</strong>;</li>
+<li>Complete verification, assessments, agreements, and financial onboarding per project.<br />
+   Source: <a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">official onboarding guide</a>, updated 2026-09-17; platform introduction accessed 2026-12-01. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</li>
+</ol>
+<p><strong>Account limits:</strong> The official rules state you may have only one active account, and the registered phone number must be unique in the system; applying with multiple email addresses may affect existing or future applications. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</p>
+<h3>2.2 Identity verification</h3>
+<p>Two kinds of verification should be distinguished:</p>
+<ul>
+<li><strong>Work-eligibility / anti-fraud verification:</strong> The official Welo Works introduction states that before touching client work you pass identity verification, eligibility screening, and skills assessment; the Japanese ads role also automatically checks access location and asks you not to use IP-hiding tools. The specific document list, and whether selfies or facial recognition are used, are <strong>unverified</strong>. (<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</li>
+<li><strong>Payout KYC:</strong> Hyperwallet's official help lists government ID, a passport or driver's license, and proof of address; up to two identity documents may be required. It cannot be assumed that work-eligibility verification uses exactly the same process. Source updated 2026-09-22. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53582358638356-Hyperwallet-F-A-Q">welodata.zendesk.com</a>)</li>
+</ul>
+<h3>2.3 Types of work and official examples</h3>
+<p>All pages in the table below were <strong>accessed 2026-12-01</strong>; a "service introduction" does not mean recruiting is currently open to individuals.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Official example</th>
+<th>Verified scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search / maps relevance rating</td>
+<td><a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">Maps Personalization Relevance Rater — Japanese (Japan)</a></td>
+<td>Judging relevance and usefulness based on search, activity history, and place recommendations; a Japan-remote freelance project. (<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Ads rating</td>
+<td><a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">Ads Quality Rater — Japanese</a></td>
+<td>Evaluating how well internet ads match user keywords and intent; Japanese–English bilingual work. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Language data, annotation, prompts</td>
+<td><a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">AI Trainers Network — Japanese</a></td>
+<td>The official introduction covers annotation, evaluation, and prompt writing; in essence this is a talent-pool application, not confirmed tasks. (<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>AI/LLM and coding-agent evaluation</td>
+<td><a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">Project Sceptrum — Japanese</a></td>
+<td>Translating/reviewing software-engineering task instructions to help compare AI coding agents across languages. The page's project timing points to mid-November; <strong>whether it is still accepting actual project participants is unverified</strong>. (<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Transcription, speaker diarization, speech data</td>
+<td><a href="https://welodata.ai/">Welo Data services site</a></td>
+<td>The official introduction covers speech transcription, speaker diarization, recording collection, and TTS evaluation; no Japanese transcription role that an Osaka individual could apply to immediately was verified this time. (<a href="https://welodata.ai/">welodata.ai</a>)</td>
+</tr>
+<tr>
+<td>AI data quality management</td>
+<td><a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">Mandarin Quality Control Lead — Project Lyra</a></td>
+<td>The page is marked Japan, Contract, Remote, and requires Chinese quality-management and team-leadership ability; it is not an entry-level annotation role. (<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.4 Assignment model: role-based and project-based in parallel</h3>
+<p><strong>This is not an open grab-a-task marketplace.</strong> Officially, contributors are screened and verified by the team and matched by field and language; individuals can browse and apply for opportunities, but cannot claim arbitrary client tasks themselves. (<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<p>Different forms of engagement exist:</p>
+<ul>
+<li><strong>Long-term role-style projects:</strong> The Japanese ads rating role describes a long-term project, a minimum of 5 and a maximum of 20 hours per week, engaged as a contractor/freelancer. That time range is not a guarantee of billable hours. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li><strong>Phased projects:</strong> The Japanese maps rating role states that task requests change dynamically, participation is limited to at most three project rounds, and you must wait for round notifications. (<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+<li><strong>Talent pool:</strong> The Japanese AI Trainers Network asks you to answer questions to join a talent pool; successful registration must not be treated as being hired. (<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</li>
+</ul>
+<p>—</p>
+<h2>3. Assessment and admission</h2>
+<h3>3.1 Test format, pass standards, and retakes</h3>
+<p>The official <a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">Assessment FAQ</a>, <strong>updated 2026-11-16</strong>, gives rules including:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Official public rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>Use a laptop/desktop with Chrome or Edge; phones and tablets are not supported for assessments.</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Each assessment is timed; the clock starts when you open it, including time spent reading section instructions, and you cannot pause and finish later.</td>
+</tr>
+<tr>
+<td>Exam conduct</td>
+<td>You must not leave or refresh the assessment window, open other programs/tabs, use multiple screens, or use shortcuts such as Ctrl+F.</td>
+</tr>
+<tr>
+<td>Consequence of violations</td>
+<td>The assessment is submitted immediately, saving only the answers given so far; a violation is not a technical fault qualifying for an early retake.</td>
+</tr>
+<tr>
+<td>Pass standard</td>
+<td>Each project sets its own threshold, and all designated assessments in an application must be passed; <strong>thresholds, maximum scores, and scoring details are not public</strong>.</td>
+</tr>
+<tr>
+<td>Score feedback</td>
+<td>You can view your saved personal score, but no per-question error feedback is provided; XP is not the exam score.</td>
+</tr>
+<tr>
+<td>Retakes</td>
+<td>You may apply to retake <strong>6 months</strong> after completing an assessment; genuine technical problems can be reported to the support team, which does not guarantee an early retake.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the platform's assessment rules and <strong>cannot be directly assumed to govern every client's external qualification exam with the same retake rules</strong>. (<a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">welocalizetalent.zendesk.com</a>)</p>
+<p>Project tests also differ. For example, Sceptrum publicly describes a short language exercise and a programming skills assessment, assigning translation or review roles by skill; no unified question count, pass rate, or cut-off is published. (<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</p>
+<p><strong>Whether exam/preparation time is paid: no unified policy was verified this time.</strong> Ask project by project before applying; do not default to assuming training, qualification exams, or waiting time are all billable.</p>
+<h3>3.2 Japanese and English requirements: the key original wording</h3>
+<p>All of the following are verbatim from official job pages, accessed <strong>2026-12-01</strong>.</p>
+<h4>A. Japanese ads rating</h4>
+<blockquote>
+<p>「高い日本語力」<br />
+「高い英語力 （読み書き）」</p>
+</blockquote>
+<p>That is, a high level of Japanese ability and a high level of English reading and writing are required. <strong>The page specifies no CEFR, TOEIC, IELTS, or other numeric level; do not convert it into B2 or C1 yourself.</strong> (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<h4>B. Japanese AI Trainers talent pool</h4>
+<blockquote>
+<p>「日本語のネイティブまたはそれに近い流暢さ」<br />
+「英語力がある方」</p>
+</blockquote>
+<p>That is, native or near-native fluency in Japanese, plus English ability; no specific English reading/writing level is given here. (<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</p>
+<h4>C. Sceptrum Japanese technical-language project</h4>
+<blockquote>
+<p>"Native or near-native writing in the target language, and strong reading ability in English."</p>
+</blockquote>
+<p>This role particularly stresses Japanese writing and English reading, and also requires a corresponding translation/review or software background. <strong>No English certificate or level threshold is published.</strong> (<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</p>
+<p><strong>What this means for you:</strong> "living in Japan" and "meeting a Japanese role's requirements" are two different things. Being a native Chinese speaker does not substitute for Japanese ability; nor is English an auxiliary condition that can be ignored.</p>
+<p>—</p>
+<h2>4. Income mechanics: public information only</h2>
+<h3>4.1 Billing and published role rates</h3>
+<p><strong>There is no platform-wide rate that could be verified this time.</strong> All of the following are public values from specific job pages; no publication date is shown, and the access date is <strong>2026-12-01</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Published pay information</th>
+<th>How not to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese ads rating, Japan</td>
+<td><strong>Per-task pay, working out to about USD 12/hour</strong></td>
+<td>Not a guarantee of USD 12 for every hour invested; the page does not explain how that conversion treats speed, waiting, or rejected tasks. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Japanese maps personalization relevance rating</td>
+<td>The pay field on the page lists <strong>USD 25/hour</strong></td>
+<td>Not the platform's general level; the project describes dynamic tasks and round limits. (<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Japanese AI Trainers talent pool</td>
+<td><strong>Not published</strong></td>
+<td>Do not apply the ads or maps role rates to it. (<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Sceptrum Japanese project</td>
+<td>Pay is said to depend on the programming language; <strong>the specific amount is not published</strong></td>
+<td>Do not infer a unit price or total income from the words "paid project." (<a href="https://jobs.lever.co/weloglobal/aba8a2a0-cdb6-4607-aa59-a273af4e2231">jobs.lever.co</a>)</td>
+</tr>
+<tr>
+<td>Mandarin Lyra quality lead</td>
+<td>No amount was disclosed in the official material read this time; <strong>not published</strong></td>
+<td>Do not substitute rates for other languages or general annotators. (<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Invoicing and payment cycles</h3>
+<p>The official flow is: <strong>purchase order (PO) → create/submit an invoice in Workday → view the payable date and status → the company pays → transfer out via the payout channel.</strong> So "finishing a task," "submitting an invoice," "funds entering Hyperwallet," and "moving money to a Japanese account" are not the same point in time. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53581221837460-Workday-How-to-Access">welodata.zendesk.com</a>)</p>
+<p>The <a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">official Payment Terms</a>, updated <strong>2026-09-15</strong>, list:</p>
+<ul>
+<li>General invoices: <strong>45 days</strong> after receipt;</li>
+<li>Italian and Spanish entities: <strong>60 days</strong> after receipt;</li>
+<li><strong>Welo Data invoices: 14 days</strong> after receipt. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</li>
+</ul>
+<p><strong>But the same page contains mixed language:</strong> later text still describes payment batches after invoices age 45 days, and links to a special payment policy for the Japanese entity. The text of that Japanese special policy was not obtained this time. You should therefore have the finance team confirm in writing the terms that apply to your actual contract/PO, and not treat 14 days as an unconditional arrival guarantee. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53580783613076-Payment-Terms">welodata.zendesk.com</a>)</p>
+<h3>4.3 Payment methods and minimum payout</h3>
+<ul>
+<li>The main official channel is <strong>Hyperwallet</strong>; some entities, or countries Hyperwallet does not support, use bank wire transfer.</li>
+<li>PayPal is merely a transfer-out option available inside Hyperwallet in some regions.</li>
+<li><strong>Wise: not verified as an officially supported Welo Data channel.</strong></li>
+<li><strong>Minimum payout: not published / not verified this time.</strong></li>
+<li>The Hyperwallet FAQ warns that if funds sit <strong>six months</strong> without being withdrawn, they may be removed from the account as unclaimed funds. Source updated 2026-09-22. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">welodata.zendesk.com</a>)</li>
+</ul>
+<p>—</p>
+<h2>5. Eligibility for residents of Japan</h2>
+<h3>5.1 Can an Osaka resident take part?</h3>
+<p><strong>You can apply to specific Japan projects, but that does not mean you are cleared for all projects.</strong></p>
+<ul>
+<li>The Japanese ads rating role requires you to be in Japan, does not allow working from outside Japan, and the recruiting process checks access location. Osaka falls within its Japan residency scope, and the page does not limit it to Tokyo. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</li>
+<li>The Japanese maps project requires you to be <strong>located in Japan and have the right to work in Japan</strong>; this report does not judge your residence status or other personal conditions. (<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+<li>The body text of the Japanese talent pool lists Japan among the countries of residence; do not look only at the "Worldwide" in the title and ignore the list in the body. (<a href="https://jobs.lever.co/weloglobal/4f800f21-f75e-4721-add9-4cfbdbd60a98">jobs.lever.co</a>)</li>
+</ul>
+<p>Information date: accessed 2026-12-01.</p>
+<h3>5.2 Japanese and Chinese opportunities</h3>
+<p><strong>Japanese:</strong> The official Japan job board lists ads rating, maps rating, maps quality review, the Japanese talent pool, prompt engineering, and expert roles. Whether there are actual openings, and whether a role suits a beginner, must be checked page by page. (<a href="https://jobs.lever.co/weloglobal?location=Japan">jobs.lever.co</a>)</p>
+<p><strong>Chinese: at least one official Japan-remote example was found.</strong></p>
+<ul>
+<li><strong>Mandarin Quality Control Lead — Project Lyra</strong>: Japan / Contract / Remote, aimed at Chinese AI data quality management, review, and team leadership. Not an entry-level job where "knowing Chinese is enough." (<a href="https://jobs.lever.co/weloglobal/55bfdb6f-7dca-43f8-844c-2bbcc4e1776f/apply">jobs.lever.co</a>)</li>
+<li><strong>Mandarin Chinese Linguistic Evaluator &amp; Functional Tester</strong>: includes a Tokyo location, requires native-level/fully bilingual Chinese and the ability to explain issues clearly in English, but belongs to Welocalize Production and is <strong>on-site work, explicitly not remote</strong>. Not a suitable Osaka work-from-home side-job entry point. (<a href="https://jobs.lever.co/weloglobal/51274fee-c4a6-4172-9d9a-ec2395ef8bdb">jobs.lever.co</a>)</li>
+</ul>
+<p>No entry-level role verifiable this time that requires "Chinese only, no professional experience, remote from Osaka."</p>
+<h3>5.3 Receiving payment in Japan: the published mechanism</h3>
+<p>The Japan section of the <a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">official Fees &amp; Payment Methods</a> lists the following Hyperwallet transfer-out methods, <strong>accessed 2026-12-01</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Japan transfer-out method</th>
+<th>Currency</th>
+<th>Fee shown on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local bank transfer</td>
+<td>JPY</td>
+<td>None</td>
+</tr>
+<tr>
+<td>PayPal transfer</td>
+<td>JPY</td>
+<td>None</td>
+</tr>
+<tr>
+<td>USD wire transfer</td>
+<td>USD</td>
+<td><strong>2%</strong> of the amount, minimum <strong>USD 10</strong>, maximum <strong>USD 30</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>This proves an official transfer-out mechanism for Japan exists; <strong>"None" is only the fee shown in that table and does not prove the absence of exchange-rate spreads, receiving-bank fees, or other costs.</strong> The methods actually available to you are those shown on your Hyperwallet page after verification. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53582406879764-Fees-Payment-Methods">welodata.zendesk.com</a>)</p>
+<p>—</p>
+<h2>6. Reputation and risks</h2>
+<h3>6.1 Third-party reputation — kept separate from official evidence</h3>
+<h4>Trustpilot</h4>
+<p>As read this time, as of 2026-12-01:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Verifiable information</th>
+<th>Unverified information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.trustpilot.com/review/welodata.ai">Welodata</a></td>
+<td>The page shows <strong>11 reviews</strong> and an unclaimed profile</td>
+<td>The current star rating / TrustScore could not be verified from the readable body text</td>
+</tr>
+<tr>
+<td><a href="https://www.trustpilot.com/review/welocalize.com">Welocalize</a></td>
+<td>The page shows <strong>104 reviews</strong> and an unclaimed profile</td>
+<td>The current star rating / TrustScore could not be verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>Star ratings relayed by other review sites are therefore not treated as directly verified results here. Nor can the two profiles be merged into a single score for Welo Data. (<a href="https://www.trustpilot.com/review/welocalize.com">trustpilot.com</a>)</p>
+<h4>Complaints and positive feedback: limited verification</h4>
+<ul>
+<li><strong>Account suspensions, removal from projects after identity checks, failures caused by assessment-window operations:</strong> related Reddit post titles can be found in search, but the full text and the company's response were not obtained this time. Only the existence of these complaint themes can be confirmed; <strong>the course of events, responsibility, and frequency cannot be verified</strong>; the assessment-operation post is dated 2025-01-31. (<a href="https://www.redditmedia.com/r/Welocalize/comments/1gbaggl/account_suspended_for_everyone_for_how_long/">redditmedia.com</a>)</li>
+<li><strong>Fewer tasks, pay disputes over quality disagreements, some training unpaid:</strong> a third-party RemoWork review relays this feedback; it is not an official investigation, and the individual facts are <strong>unverified</strong>. (<a href="https://remowork.life/blog/welo-data-review-is-it-legit-pay-rates-and-how-welo-works">remowork.life</a>)</li>
+<li><strong>A positive reference:</strong> the same review's author states they took part in a Lyra Swahili project, shows the onboarding, training, and production communication experience, and says the training on that project was paid. The page is marked updated 2026-10-17 but also retains earlier verification notes internally. The author's experience is <strong>not independently verified and cannot be generalized to Japanese projects</strong>. (<a href="https://remowork.life/blog/welo-data-review-is-it-legit-pay-rates-and-how-welo-works">remowork.life</a>)</li>
+</ul>
+<p>No YouTube income screenshots or anonymous users' pay figures were used as income evidence this time.</p>
+<h3>6.2 Terms and operational risks</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk point</th>
+<th>What official sources confirm</th>
+<th>Still to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deactivation and appeals</td>
+<td>There is anti-fraud, identity verification, and handling of assessment violations; the support team can investigate assessment technical problems.</td>
+<td>General account-deactivation standards, advance notice, formal appeal deadlines, reinstatement of eligibility, and payment handling after deactivation are <strong>unverified</strong>.</td>
+</tr>
+<tr>
+<td>Rights in work product and data</td>
+<td>The official Documents page lets you download your own signed NDA/SLA.</td>
+<td>No complete contributor agreement was obtained this time; copyright transfer of work product, recording licenses, and the scope of portrait/voice use are <strong>unverified</strong>.</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>The Japanese ads role requires signing an NDA/SLA; the security help explicitly restricts personal cloud drives, unapproved machine translation, and public LLMs/AI agents.</td>
+<td>Project-specific exceptions, confidentiality periods, and liability must be read in the actual agreement.</td>
+</tr>
+<tr>
+<td>Personal activity data</td>
+<td>The Japanese maps project requires consent to access limited activity history and signing a consent form; consent terms may change by project.</td>
+<td>The specific fields, retention period, and withdrawal/deletion mechanisms must be checked in the actual consent form.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: accessed 2026-12-01; security help updated 2026-09-16, Assessment FAQ updated 2026-11-16. (<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<p><strong>Do not misuse the official site's client terms.</strong> Welo Data's Legal Notice mainly governs Clients purchasing services from the company; it is not a verified contract applicable to individual contributors. Client payment terms, liability limits, and the like in it must not be applied to yourself directly. (<a href="https://welodata.ai/legal-notice-legal-entities/">welodata.ai</a>)</p>
+<p><strong>VPN has contextual differences.</strong> The Japanese ads job page asks you not to use IP-hiding tools, while the general security help recommends VPNs in some work environments. Do not override a project restriction with general security advice on your own; obtain written clarification from the project team first. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<p>—</p>
+<h2>7. Positioning and conclusion</h2>
+<h3>7.1 The essential difference from other platforms</h3>
+<p>The comparison below is based on each platform's official business and participation mechanisms; <strong>it is not an income ranking</strong>. Information date: accessed 2026-12-01.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Core work and deliverables</th>
+<th>Difference from Welo Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>Testing websites/apps, submitting defects or executing test cases; paid per approved defect or test execution.</td>
+<td>The main deliverable is software QA results, not the human judgment data needed to train/evaluate AI. (<a href="https://testerwork.com/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital AI Community</strong></td>
+<td>Regionalized AI evaluation and rater work, including relevance, ads, and other evaluation projects.</td>
+<td>It overlaps heavily with Welo Data's search/ads business; the differences lie more in company, project, country, eligibility, and contract than in a completely different kind of work. (<a href="https://jobs.telusdigital.com/jobs/17840988-quality-assurance-rater-english-united-kingdom">jobs.telusdigital.com</a>)</td>
+</tr>
+<tr>
+<td><strong>DataForce by TransPerfect</strong></td>
+<td>Remote data collection, on-site research, long-term roles, etc.; collection projects usually enter the payment flow after quality checks.</td>
+<td>Like Welo Data it has both short projects and long-term engagement; DataForce's public community flow clearly distinguishes collection research from long-term roles. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Outlier</strong></td>
+<td>Language, programming, and domain experts provide generative-AI training and evaluation input.</td>
+<td>Its expert AI-training positioning is more pronounced; but Welo Data also recruits technical and domain experts, so it cannot be neatly split into "Outlier professional, Welo Data low-skill." (<a href="https://outlier.ai/">outlier.ai</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A more accurate positioning:</strong> Welo Data is a managed AI data business with a language-services background, covering relevance rating, language data, speech, LLMs, and expert projects. For an individual, what you actually encounter is usually one of those projects with clear eligibility requirements, not the whole business menu. (<a href="https://welodata.ai/welo-works-the-ai-training-worker-platform/">welodata.ai</a>)</p>
+<h3>7.2 The three-tier judgment</h3>
+<p><strong>For your current situation: conditionally recommended.</strong></p>
+<p>Reasons:</p>
+<ul>
+<li>There is official evidence for Japan-resident remote projects and a Japanese transfer mechanism;</li>
+<li>Japanese, Chinese, and technical-language abilities may each correspond to different opportunities;</li>
+<li>But the contracting entity, specific billing, whether exams are paid, current task volume, and the applicable payment terms must be confirmed at the level of the actual project;</li>
+<li>Some projects involve activity-history authorization, and confidentiality and assessment rules are strict. (<a href="https://jobs.lever.co/weloglobal/adc87abf-ed8c-40d9-b5b4-2c893d71525b">jobs.lever.co</a>)</li>
+</ul>
+<p>The three tiers' conditions are as follows; they are this report's evaluative suggestions:</p>
+<ul>
+<li><strong>Recommended:</strong> You have already received an invitation to a project that suits you, have checked and accepted the contract, rate, billing basis, payment, and data-authorization terms, and treat it as non-essential supplementary income.</li>
+<li><strong>Conditionally recommended:</strong> You are still exploring, have Japanese/English or Chinese professional ability, and are willing to invest limited time up front in verification and applications.</li>
+<li><strong>Not recommended:</strong> You need fixed hours or fast, stable cash recovery; can only use a phone; cannot meet genuine location requirements; or are unwilling to accept the corresponding identity/activity-data verification.</li>
+</ul>
+<h3>7.3 Who it suits, and the three pitfalls beginners most often hit</h3>
+<p><strong>Better suited to:</strong> people with solid Japanese reading and writing who can read English rules, know Japanese culture and the Japanese internet environment, are detail-oriented, can comply with confidentiality requirements, and can accept gaps between projects. Those with translation, software, quality-management, or research backgrounds may look at professional projects rather than only ads rating. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+<p><strong>The three most common misconceptions:</strong></p>
+<ol>
+<li>
+<p><strong>Treating talent-pool registration, passing a test, or a project invitation as having obtained work.</strong><br />
+   Official explanations state that an invitation does not guarantee eligibility and that each project has its own threshold; maps tasks are also assigned dynamically. (<a href="https://welocalizetalent.zendesk.com/hc/en-us/articles/14369932237463-Assessment-F-A-Q">welocalizetalent.zendesk.com</a>)</p>
+</li>
+<li>
+<p><strong>Treating the ads rating role's converted hourly figure as a guaranteed wage, then multiplying by the role's maximum hours.</strong><br />
+   With per-task billing, time invested and approved billable work are not the same; nor can another project's hourly rate be carried over. (<a href="https://jobs.lever.co/weloglobal/66c7a0de-67a3-49a2-b9d2-0e65780c296e">jobs.lever.co</a>)</p>
+</li>
+<li>
+<p><strong>Breaking eligibility or confidentiality with "convenient tools."</strong><br />
+   Multiple accounts, switching assessment windows, IP hiding, and unapproved use of public AI or personal cloud drives can all conflict with official rules. (<a href="https://welodata.zendesk.com/hc/en-us/articles/53579946286868-Onboarding-with-AI-Trainers">welodata.zendesk.com</a>)</p>
+</li>
+</ol>
+<h3>Final advice: ask clearly before investing exam time</h3>
+<p>Before applying, get written answers from the official team and keep them:</p>
+<ul>
+<li>Which legal entity will I actually contract with?</li>
+<li>Is there production work now, or am I only joining a talent pool?</li>
+<li>Are exams, training, rework, and waiting paid?</li>
+<li>Is it hourly or per task, and how is payable work determined?</li>
+<li>How often are POs issued and invoices submitted, and which payment terms apply?</li>
+<li>Which Hyperwallet transfer-out methods can a Japanese account use?</li>
+<li>After account termination, how do I appeal, and how is approved work settled?</li>
+<li>If recordings, likeness, or activity history are involved, exactly what is authorized, and for how long is it kept?</li>
+</ul>
+<p><strong>Final judgment: it can serve as a candidate channel for an Osaka resident exploring remote side work, but it should not be counted into a stable income budget before an actual project, contract, and payment receipt are confirmed.</strong></p>
+<p>This public investigation could not obtain your contributor contract, the complete appeals policy, the Japanese entity's special payment policy, or a directly readable Trustpilot star rating; those gaps are each marked "unverified" and must not be filled in by company size or individual success stories.</p>
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
