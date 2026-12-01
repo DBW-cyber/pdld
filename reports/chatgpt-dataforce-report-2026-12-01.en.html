@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataForce In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>DataForce In-Depth Research Report</h1>
+  <div class="subtitle">Subject: an individual living in Osaka, Japan, seeking data-related side work through overseas remote crowdsourcing platforms</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-dataforce-report-2026-12-01.zh.html">中文</a> ｜ <a href="chatgpt-dataforce-report-2026-12-01.html">日本語</a> ｜ <strong>English</strong></div>
+</div>
+
+<h2>How to read this report</h2>
+<ul>
+<li>This report relies mainly on the company's official website, official project pages, official privacy notices, government registries, and government help pages.</li>
+<li><strong>Date rule:</strong> where a clear publication or effective date exists, it is noted individually; where there is none, items are uniformly marked "no update date shown on the page; retrieved December 1, 2026." A retrieval date is not a project's publication date.</li>
+<li><strong>Recruitment-status rule:</strong> the existence of a page, or a retained "Apply Here," does not mean places are still open. The report distinguishes "application entry retained," "explicitly ended," and "current status not verified."</li>
+<li>Third-party information appears only in the reputation section and is not used as evidence for the company's identity, pay, or payment rules.</li>
+<li>This investigation did not log in to a personal account, submit an application, sign a contract, or actually receive payment; it therefore does not assess real acceptance rates, task volume, or payment success rates.</li>
+</ul>
+<p><strong>Conclusion first: conditionally recommended.</strong> DataForce can be used as a supplementary opportunity to be screened project by project, but registration success, a project's stated pay, or the label "long-term project" should not be treated as a guarantee of stable side income. Official Japanese projects do exist; however, eligibility, acceptance review, payment, and data-authorization conditions all need to be confirmed for each project. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h1>1. The company and its operating entity</h1>
+<h2>1.1 The relationship between DataForce and TransPerfect</h2>
+<p><strong>Verified: DataForce is TransPerfect's AI data solutions division, operating externally as "DataForce by TransPerfect."</strong></p>
+<p>An official TransPerfect press release uses the phrase <strong>"TransPerfect's AI data solutions division"</strong> directly. At the level of business organization, it should therefore be understood as a division and business brand, rather than identified as an independent company on the basis of its name alone.</p>
+<p><strong>Not verified: that an independent legal entity named DataForce exists which uniformly contracts all global individual projects.</strong></p>
+<p>Source: <a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">TransPerfect official press release</a>; page date March 27, 2025, news date in the text March 28, 2025. (<a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">transperfect.com</a>)</p>
+<h2>1.2 Formal entity and registration information</h2>
+<p>Three things must be distinguished: <strong>the business brand, the privacy-responsible entity, and the actual contracting and paying entity</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Verification result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity in DataForce's vendor privacy notice</td>
+<td><strong>TransPerfect Translations International Inc.</strong></td>
+</tr>
+<tr>
+<td>Contact address in the privacy notice</td>
+<td>1250 Broadway, 32nd Floor, New York, NY 10001</td>
+</tr>
+<tr>
+<td>US government supplier record</td>
+<td>GSA eLibrary lists <strong>TRANSPERFECT TRANSLATIONS INTERNATIONAL INC</strong>, with SAM UEI <strong>ZF6JSZTC6EB3</strong></td>
+</tr>
+<tr>
+<td>That entity's state company registration number, incorporation date, and current registration status</td>
+<td><strong>Not verified</strong>. A GSA supplier record is not a state company registration certificate</td>
+</tr>
+<tr>
+<td>The actual contracting and paying entity when a Japan-based individual joins each project</td>
+<td><strong>Not verified</strong>; to be determined by the signed documents, purchase order, or payment notice</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: <a href="https://dataforcecommunity.transperfect.com/privacy">DataForce Vendors privacy notice</a> and the official US GSA record; no update date shown on the page, retrieved December 1, 2026. The GSA address record is a different floor of the same Broadway address and should not be treated directly as the privacy notice address or the company's registered address. (<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<p>Other group regional entities can be found, but <strong>they cannot be directly identified as your contracting party when taking work in Japan</strong>:</p>
+<ul>
+<li>United Kingdom <strong>TRANSPERFECT TRANSLATIONS LIMITED</strong>: company number <strong>04195126</strong>, incorporated April 5, 2001; Companies House shows its status as <strong>Active</strong>, registered address First Floor, 5 Fleet Place, London, EC4M 7RD. The DataForce privacy notice lists it as the UK representative. (<a href="https://find-and-update.company-information.service.gov.uk/company/04195126">find-and-update.company-information.service.gov.uk</a>)</li>
+<li>The German official site's Imprint lists <strong>TransPerfect Translations GmbH</strong>, commercial registration number <strong>HRB 194771</strong>, registered at the Berlin registry court. This is a regional site's legal notice and cannot support an inference that Japanese projects are operated by the German company. (<a href="https://transperfect.com/imprint/">transperfect.com</a>)</li>
+</ul>
+<p>All registration information above was retrieved on December 1, 2026.</p>
+<h2>1.3 TransPerfect's history, headquarters, and scale</h2>
+<ul>
+<li><strong>Founded: 1992.</strong> The official history video page is dated July 1, 2022. (<a href="https://tv.transperfect.com/public/00000000-0000-0000-0000-000000000000/watch/250ebda8-a74c-4023-bc29-7d6bb3257b33">tv.transperfect.com</a>)</li>
+<li><strong>Global headquarters: New York; regional headquarters: London and Hong Kong.</strong></li>
+<li>The official 2025 results announcement states <strong>2025 billed revenue of US$1.32 billion</strong>, with offices in <strong>more than 150 cities</strong> worldwide. This figure is company-published billed revenue and should not be rewritten as audited net revenue.</li>
+<li><strong>Current headcount: not verified in this investigation.</strong></li>
+</ul>
+<p>Source dates for the results: page dated March 4, 2026, news date in the text March 5, 2026. (<a href="https://www.transperfect.com/press/transperfect-billed-revenues-increase/">transperfect.com</a>)</p>
+<h2>1.4 DataForce's business positioning and client types</h2>
+<p>DataForce is positioned as an enterprise AI data service, including multimodal data collection, annotation, user research, search/advertising/recommendation evaluation, generative AI training, and red-team testing. The industries officially listed include automotive, technology, finance, life sciences, manufacturing, retail, and travel. (<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<p><strong>Judgment: what you join is a contributor network for enterprise data projects, not a freelance marketplace where individuals sell services directly to end clients.</strong> This positioning judgment is based on its official business and hiring structure. In most individual project pages the specific client is referred to only as "our client"; where not disclosed, the client's identity should be recorded as <strong>undisclosed</strong>. (<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<p>—</p>
+<h1>2. How the work works</h1>
+<h2>2.1 Registration entry points, process, and account system</h2>
+<p>Entering through the following official entry points is recommended:</p>
+<ol>
+<li><a href="https://dataforcecommunity.transperfect.com/">DataForce Community home</a></li>
+<li><a href="https://dataforcecommunity.transperfect.com/projects">Project list</a></li>
+<li><a href="https://hub.transperfect.com/?registration-type=xbRRSJJKC5">DataForce registration entry on TransPerfect Hub</a></li>
+<li><a href="https://community.transperfect.com/jobs">Another official jobs site</a></li>
+</ol>
+<p>The official Hub registration page shows "Welcome to DataForce" and offers account creation and sign-in options; project pages usually ask you to click "Apply Here" — existing account holders sign in to apply, and those without an account create one as prompted. (<a href="https://hub.transperfect.com/?registration-type=xbRRSJJKC5">hub.transperfect.com</a>)</p>
+<p>The verifiable flow is:</p>
+<blockquote>
+<p>Find a project → read the project requirements → create / sign in to an account → submit the application for that project → complete the follow-up steps the project team requires.</p>
+</blockquote>
+<p><strong>Not verified:</strong> the complete fields of all application forms, a unified identity-verification process, and whether the Hub, the My DataForce Portal, and Teamtailor recruiting accounts fully share login credentials. The other jobs site shows a Candidate Connect sign-in, so not all entry points should be understood as one single account system. (<a href="https://dataforce.transperfect.com/">dataforce.transperfect.com</a>)</p>
+<h2>2.2 Types of work and official project examples</h2>
+<p>All statuses below are <strong>retrieval results as of December 1, 2026</strong>; most project pages show no update date.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Official example and content</th>
+<th>Recruitment status and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio collection</td>
+<td><strong>Plumeria—India</strong>: submit existing WhatsApp voice messages, supporting specified Indian languages</td>
+<td>The official jobs page retains Apply Now; limited to residents of India, not applicable to someone living only in Japan. (<a href="https://community.transperfect.com/jobs/746563-plumeria-voice-message-collection-project-india">community.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Photo collection</td>
+<td><strong>Amethyst—Japan</strong>: submit indoor/outdoor hobby and sports photos from a personal library, for AI object detection</td>
+<td>Explicitly requires residence in Japan and use of iOS photos; <strong>current places not verified</strong>. (<a href="https://dataforcecommunity.transperfect.com/project/amethyst-project-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Photo collection</td>
+<td><strong>Ronia RAW—Japan</strong>: submit RAW photos taken by the contributor</td>
+<td>The page explicitly states the project has ended; it cannot be treated as a current opportunity. (<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Video collection</td>
+<td><strong>Elgon—Vietnam</strong>: use a head-mounted phone to film first-person video of daily activities</td>
+<td>The page explicitly states the project has ended; this investigation did not verify a current remote video project open to an individual in Osaka. (<a href="https://dataforcecommunity.transperfect.com/project/elgon-vietnam">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Text collection / writing</td>
+<td><strong>Thyme—French, France</strong>: complete short stories to help test and improve machine translation</td>
+<td>Application entry retained; limited to residents of France with native-level French writing ability. (<a href="https://dataforcecommunity.transperfect.com/project/freelance-writer-french-france-thyme">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Transcription and annotation</td>
+<td><strong>Mirabelle</strong>: correct ASR transcripts, adjust audio segmentation, mark overlapping speech and similar features, verify speakers</td>
+<td>The official page says it is recruiting and lists Japanese; residence and current places need further confirmation. (<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Content / software quality evaluation</td>
+<td><strong>Mosaic</strong>: evaluate software, digital processes, and app experiences, scoring against criteria and giving feedback</td>
+<td>Application entry retained; a long-term freelance project; the language list includes Japanese. (<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>Generative AI evaluation</td>
+<td><strong>Gen AI Rater—STEM Domain</strong>: support generative AI data collection, evaluation, and STEM content quality</td>
+<td>The official page retains an application entry; limited to candidates inside the US with graduate-level STEM backgrounds. (<a href="https://community.transperfect.com/jobs/574999-gen-ai-rater-stem-domain">community.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Translation needs special clarification:</strong> this investigation did not verify any currently open DataForce Community crowdsourcing project for individuals that directly performs Japanese translation. Thyme provides test text for machine translation and <strong>is not translation work itself</strong>; because TransPerfect is a language services company, it cannot be assumed that registering with DataForce will lead to translation tasks. (<a href="https://dataforcecommunity.transperfect.com/project/freelance-writer-french-france-thyme">dataforcecommunity.transperfect.com</a>)</p>
+<p>Likewise, not all ordinary educational-content scoring or software scoring can be called "large-model evaluation." Only roles that officially and explicitly involve generative AI / LLMs should be classified that way. (<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<h2>2.3 Assignment model and the project-based character</h2>
+<p><strong>Verified: self-application exists; it is not invitation-only.</strong> Multiple official project pages offer application entries. <strong>Not verified:</strong> whether registration necessarily leads to invitations, how frequent invitations are, and whether any automatic assignment rule applies to everyone. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>The project model takes different forms:</p>
+<ul>
+<li><strong>One-off / finite delivery:</strong> complete one study, submit one set of data, or write one story. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Batch collection:</strong> multiple submissions are possible, but category capacity and acceptance conditions apply; Ronia's historical page explicitly stated that full categories would close. (<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Ongoing roles:</strong> Mosaic states "Long-term; continuous" and prefers availability of at least 15 hours per week. <strong>This is not a minimum-hours guarantee or an income promise.</strong> (<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>—</p>
+<h1>3. Screening and admission</h1>
+<h2>3.1 Is there a unified test?</h2>
+<p><strong>The existence of a unified DataForce entry examination that all new registrants must pass is not verified.</strong></p>
+<p>However, <strong>project-level screening, language filtering, training, and delivery acceptance do exist</strong>:</p>
+<ul>
+<li><strong>Crossbill—Czech (historical project):</strong> at the application stage, submit a short recording for accent screening to verify native-speaker eligibility. This project has ended. (<a href="https://dataforcecommunity.transperfect.com/project/crossbill-czech">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Nectarine—Gulf Arabic:</strong> requires recording and writing samples, assessing fluency, grammar, writing, and creativity. (<a href="https://dataforcecommunity.transperfect.com/project/nectarine-writer-gulf-arabic">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Cadence—Japanese:</strong> includes training; payment for both training and formal production is conditional on successful completion of the training. (<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>Therefore, <strong>writing "fluent in Japanese" in a profile does not by itself mean the requirement is met.</strong> Different projects may require a native speaker, native-level, or idiomatic fluency, and these cannot be treated as fully identical admission wordings. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h2>3.2 Project eligibility and documents</h2>
+<p>Eligibility requirements vary by project — for example age, location, equipment, English comprehension, professional qualifications, and experience. The Cadence Japan project requires residence in Japan, native-level Japanese, English proficiency, a junior-high/high-school teaching qualification, and whole-class teaching experience. (<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</p>
+<p>On documents:</p>
+<ul>
+<li><strong>Tax forms:</strong> the official FAQ requires completing the corresponding tax form; for non-US contributors it lists the W-8. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>NDA:</strong> an official on-site receptionist job description includes verifying participants' ID documents and having participants sign an NDA, showing that some on-site studies use NDAs; <strong>whether all remote projects require signing the same NDA is not verified</strong>. (<a href="https://community.transperfect.com/jobs/556145-onsite-receptionist-los-angeles-ca">community.transperfect.com</a>)</li>
+<li><strong>Assignment of rights:</strong> the official page for the Silkwood / Mulberry voice projects explicitly states that Mulberry involves TTS voice production and requires signing an Assignment of Rights Agreement. Sample screening is unpaid. (<a href="https://dataforcecommunity.transperfect.com/project/voice-talent-casting-silkroad-mulberry">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p><strong>Recommendation:</strong> before signing, confirm item by item whether a document is a confidentiality agreement, a data-use consent, a copyright license, or an assignment of rights — do not lump them together as a "registration agreement."</p>
+<p>—</p>
+<h1>4. Income mechanics — public information only</h1>
+<h2>4.1 How pay is calculated</h2>
+<p>The official FAQ confirms the existence of:</p>
+<ul>
+<li>per-task pay;</li>
+<li>per-hour pay;</li>
+<li>fixed total amounts.</li>
+</ul>
+<p><strong>Which of these forms the majority across the platform: not verified.</strong> The company has not published the share of each pay model or a platform average hourly rate. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<h2>4.2 Project pay that officials have published</h2>
+<p>All of the following are <strong>conditions of specific projects, not platform-wide levels</strong>; no update date shown on the pages, retrieved December 1, 2026.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th style="text-align: right;">Officially published pay</th>
+<th>Limitations and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Racewalk—Japan</strong></td>
+<td style="text-align: right;"><strong>US$143 for completing the study</strong></td>
+<td>Official estimate of about 5.5 hours; requires shopping, returns, screen recording, and feedback, and submissions pass through QA. Application entry retained. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Ronia RAW—Japan</strong></td>
+<td style="text-align: right;"><strong>US$1.50 per accepted photo</strong></td>
+<td>Paid only for accepted photos; <strong>the project has ended</strong>. (<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Clary—Japan</strong></td>
+<td style="text-align: right;"><strong>US$15 per accepted complete photo set of a dish</strong></td>
+<td>Not US$15 per photo; <strong>ended</strong>, originally planned through the end of April 2026. (<a href="https://dataforcecommunity.transperfect.com/project/clary-image-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Cadence—Japanese</strong></td>
+<td style="text-align: right;">Per task; the official page says that when productivity and quality expectations are met, the average conversion can reach up to <strong>US$42 per hour</strong></td>
+<td><strong>Not a guaranteed hourly wage.</strong> The page mentions an October start through mid-November, but the year of that period is not specified; current open status not verified. (<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Plumeria—India</strong></td>
+<td style="text-align: right;"><strong>US$12 per accepted submission</strong></td>
+<td>Limited to residents of India and specified languages; included only as a mechanics example. (<a href="https://community.transperfect.com/jobs/746563-plumeria-voice-message-collection-project-india">community.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Mirabelle / Mosaic</strong></td>
+<td style="text-align: right;">The pages checked this time <strong>do not publish specific pay</strong></td>
+<td>Japanese rates are not inferred from other countries or third-party advertising. (<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4.3 Payment methods, timing, and minimum amounts</h2>
+<p>The methods listed in the official FAQ include wire transfer, PayPal, checks, Tremendous gift cards, and Western Union, <strong>varying by location and project</strong>. Not all methods are available to a user in Japan. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<h3>The most important timing rule</h3>
+<p><strong>For remote projects, the payment clock starts only after quality review is completed and the pay is confirmed.</strong> Review times vary by project; the FAQ's examples of two weeks or six weeks cannot be written as a unified range or a maximum period. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<p>The <strong>Racewalk Japan project</strong> publicly states:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Counted from acceptance of the delivery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PayPal</td>
+<td style="text-align: right;">10–15 business days</td>
+</tr>
+<tr>
+<td>Wire transfer</td>
+<td style="text-align: right;">20–30 business days</td>
+</tr>
+<tr>
+<td>Electronic gift card</td>
+<td style="text-align: right;">7–10 business days</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wire transfers may incur bank fees; cash-like redemption options for gift cards may also incur fees. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p><strong>A unified minimum withdrawal amount: not verified.</strong> This investigation found no unified balance-withdrawal system or threshold applicable to all contributors.</p>
+<p>The historical <strong>Clary Japan project</strong> limited wire transfers to payments <strong>over US$50</strong>. That was that project's wire threshold, <strong>not a platform minimum withdrawal amount</strong>. (<a href="https://dataforcecommunity.transperfect.com/project/clary-image-collection-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h1>5. Feasibility for residents of Japan</h1>
+<h2>5.1 Residing in Japan is not the same as native Japanese eligibility</h2>
+<p>The following Japan-related official pages were found this time:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Official wording and applicability to Osaka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Racewalk—Japan</strong></td>
+<td>Requires a resident of Japan, a native Japanese speaker, aged 25–50; fully remote, and the page does not exclude Osaka. Places and eligibility still need confirmation. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Amethyst—Japan</strong></td>
+<td>Explicitly requires residence in Japan and submission of iOS photos; the content readable this time listed no native-language requirement, but full admission conditions and places are <strong>not verified</strong>. (<a href="https://dataforcecommunity.transperfect.com/project/amethyst-project-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Cadence—Japanese</strong></td>
+<td>Residence in Japan, native-level Japanese, English proficiency, and a teaching qualification; not an ordinary beginner scoring task. Current status not verified. (<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Sauron—Japan</strong></td>
+<td>The official summary explicitly lists <strong>Tokyo, Osaka, and Fukuoka</strong>, and involves recording with a device while being filmed; whether it is still recruiting, the specific locations, and whether it is remote are <strong>not verified</strong>. (<a href="https://dataforcecommunity.transperfect.com/project/sauron-video-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Mosaic</strong></td>
+<td>One official version lists Japanese; another version, "Mosaic—Data Quality Analyst," lists only certain designated countries' languages and residence conditions. Judgment must be based on the specific application page; the versions must not be conflated. (<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What this means for you in practice:</strong> if you are not a native Japanese speaker, you should not apply to projects that explicitly require a native Japanese speaker; but neither can it be concluded that all Japanese photo-collection projects exclude you. Check each one individually rather than filtering by country alone. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h2>5.2 Feasibility of receiving payment in Japan</h2>
+<h3>PayPal Japan: the public mechanism is verifiable</h3>
+<p>Japan's official help pages explain:</p>
+<ul>
+<li>Receiving money from overseas involves a My Number submission requirement;</li>
+<li>Withdrawing to a bank requires completed identity verification;</li>
+<li>After registering a Japanese bank account, funds can be transferred out. (<a href="https://www.paypal.com/jp/webapps/mpp/support/ekyc-personal">paypal.com</a>)</li>
+</ul>
+<p>The official withdrawal help page further states that the minimum withdrawal to a Japanese bank account is <strong>¥251</strong>, a standard transfer may take <strong>3–6 business days</strong>, and amounts under <strong>¥50,000</strong> may incur a withdrawal fee. <strong>These are PayPal's rules, not DataForce's rules or a payment guarantee.</strong> No update date shown on the page, retrieved December 1, 2026. (<a href="https://www.paypal.com/jp/cshelp/article/paypal%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E8%B3%87%E9%87%91%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99%E3%81%AB%E3%81%AF%E3%81%A9%E3%81%86%E3%81%99%E3%82%8C%E3%81%B0%E3%82%82%E3%81%88%E3%81%84%E3%81%AE%E3%81%8B%E3%81%AA%E3%81%9F%E3%81%AE%E3%81%84%E3%81%84%E3%81%88%E3%81%97%E3%81%BE%E3%81%99-help394?YWRzZGRjb29raWU%3D=gPyQO3fOQr9D6XULO6In0~pUxpGc9QRtfBimTJ4eZyOwA2YCpbPoVxppSAigVUZVV91XwHBjZo6yTUx61n74nzU1RDNs6OOfee9Vt5Vd3ziWhULAsgIq_jcfzCmesAq">paypal.com</a>)</p>
+<p>On this basis, <strong>"payment from a DataForce Japan project to PayPal, then onward to a Japanese bank" is supported by a public mechanism</strong>; whether your personal account satisfies the business-receipt, currency-conversion, and verification requirements still needs to be confirmed inside PayPal, and actual successful receipt has not been tested.</p>
+<h3>Japanese bank transfer</h3>
+<p>The Racewalk Japan page offers Wire Transfer; the historical Ronia page offered Local Wire Transfer. <strong>Your specific bank's currency, SWIFT / local account details, and fee requirements: not verified.</strong> (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h3>Wise: cannot be treated as supported</h3>
+<p>Wise officially confirms it can send yen to Japanese bank accounts and requires Japanese users to complete identity and address verification. (<a href="https://wise.com/help/articles/2932156/guide-to-jpy-transfers">wise.com</a>)</p>
+<p>However, <strong>whether DataForce accepts your Wise receiving account, and whether its payment system can use that account's local or international details, is not verified</strong>. "Wise can be used in Japan" should therefore not be rewritten as "DataForce supports Wise."</p>
+<h2>5.3 Residence status</h2>
+<p>This is a question to settle before taking work; legality cannot be judged merely from "overseas company" or "online side job."</p>
+<ul>
+<li>Japan's Immigration Services Agency explains that engaging in paid activity outside what the current residence status permits requires, in principle, prior permission to engage in activity other than that permitted under the status of residence; statuses in Appended Table II, such as permanent residents and long-term residents, are not subject to the same work-activity restrictions. (<a href="https://www.moj.go.jp/isa/applications/procedures/shikakugai_00001.html?hl=en&amp;lang=th">moj.go.jp</a>)</li>
+<li>Regarding "Dependent" status, the official guidance specifically notes that where a service/contracting agreement leaves standard working hours unclear, or makes working hours hard to confirm objectively, an <strong>individual permission</strong> may be required; compliance cannot be established merely by "no more than 28 hours per week." (<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00004.html?lang=haw">moj.go.jp</a>)</li>
+</ul>
+<p>No update date shown on the pages above, retrieved December 1, 2026.</p>
+<p><strong>Whether your specific residence status and contract permit participation in DataForce: not verified.</strong> It is advisable to present the project content, contract form, pay method, and working-hour recording method to the Osaka Regional Immigration Services Bureau and confirm before starting.</p>
+<h2>5.4 Tax and Osaka residence tax</h2>
+<ul>
+<li>National Tax Agency No.1900 explains that, for a single-salary earner meeting its conditions, where income other than salary and retirement income exceeds <strong>¥200,000</strong> in total, an income-tax return is required. The page's basis date is <strong>April 1, 2026</strong>. This is a conditional filing rule, <strong>not a ¥200,000 tax-free allowance for everyone, and not a platform receipt threshold</strong>. (<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?advisorReferral3=zw_ai-monthly-audit">nta.go.jp</a>)</li>
+<li>Osaka City officially includes personal contract fees and side-job income in residence-tax filing matters; the income-tax ¥200,000 rule cannot be applied directly to residence tax. Those who have filed an income-tax return generally do not need to file the corresponding residence-tax return again. Page dated <strong>November 27, 2026</strong>. If you live in Osaka Prefecture but not Osaka City, check your own municipality's rules. (<a href="https://www.city.osaka.lg.jp/zaisei/page/0000668703.html">city.osaka.lg.jp</a>)</li>
+</ul>
+<p>Whether DataForce income falls under miscellaneous income or business income, your tax-residency status, and the foreign-currency conversion treatment are <strong>not verified</strong>. It is advisable to keep records of contracts, acceptance results, payments, and fees, and to confirm with the tax office or a tax accountant.</p>
+<p>—</p>
+<h1>6. Reputation and risks</h1>
+<h2>6.1 Third-party reputation — kept separate from official facts</h2>
+<h3>Trustpilot</h3>
+<p>The DataForce page directly readable this time showed <strong>144 reviews</strong>, but the score and full review text could not be successfully read, so:</p>
+<ul>
+<li><strong>Number of reviews: the page showed 144, retrieved December 1, 2026; a dynamic figure.</strong></li>
+<li><strong>Current score: not verified.</strong></li>
+<li><strong>No complaint rate, non-payment rate, or satisfaction level among Japanese participants can be calculated from this.</strong></li>
+</ul>
+<p>The page also explains that Trustpilot does not fact-check review content. Source: <a href="https://www.trustpilot.com/review/dataforcecommunity.transperfect.com">DataForce Trustpilot page</a>. (<a href="https://www.trustpilot.com/review/dataforcecommunity.transperfect.com">trustpilot.com</a>)</p>
+<h3>Indirect reputation reference: low verification level</h3>
+<p>A third-party MantaWork survey summary from October 2026 states that positive feedback included clear guidance and reliable payment, while negative feedback concentrated on rejected recordings, delayed payments, or payments not received. <strong>This is a third party's compilation of reviews; the original reviews, delivery quality, and bank records were not checked one by one this time, so it can serve only as a risk lead.</strong> (<a href="https://mantawork.com/get-hired/guides/is-dataforce-legit">mantawork.com</a>)</p>
+<p><strong>Attributable original reviews on Reddit and YouTube: not verified this time, and no conclusion is drawn from them.</strong> Nor are TransPerfect group employee reviews conflated with reviews by DataForce crowdsourcing participants.</p>
+<h2>6.2 Official-rule and document risks</h2>
+<h3>Data privacy</h3>
+<p>The official vendor privacy notice states that data may be used for screening, onboarding, and payment, is stored in US data centers, and may be shared with third parties assisting with performance, payment, and communication. There is no single fixed retention period; it relates to the business relationship, records, and legal requests. (<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<p>The GDPR rights listed in that notice carry applicability conditions, and <strong>participating from Japan does not by itself mean all GDPR rights automatically apply</strong>. The privacy contact is <strong>privacy@transperfect.com</strong>. (<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<h3>Authorization and NDAs</h3>
+<p>"Internal use only" does not mean all projects retain the same rights:</p>
+<ul>
+<li>The historical Ronia project said contributors retain photo ownership and the client uses them internally only. (<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li>The Mulberry voice project involves an assignment-of-rights document and a separate buyout fee. (<a href="https://dataforcecommunity.transperfect.com/project/voice-talent-casting-silkroad-mulberry">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p><strong>To confirm:</strong> whether the client may use the data long-term, whether synthetic voices are made, whether withdrawal is possible, whether consent is needed for third parties' faces/voices, and whether the NDA restricts publishing task screenshots or client information.</p>
+<h3>Account bans</h3>
+<p><strong>Publicly available, uniformly applicable ban reasons, appeal deadlines, and unban procedures for DataForce crowdsourcing individuals: not verified.</strong> The GlobalLink Portal terms of service found this time explicitly concern a different software product, and their termination clauses cannot be applied to DataForce. (<a href="https://portal.transperfect.com/terms-of-service">portal.transperfect.com</a>)</p>
+<h3>Pay disputes</h3>
+<ul>
+<li>The core conditions officials can confirm are acceptance and each project's payment timing.</li>
+<li><strong>A unified QA appeal procedure, review deadlines, any duty to disclose rejection reasons, arbitration venue, or governing law: not verified.</strong></li>
+<li>The privacy notice's mention of judicial/arbitration bodies concerns data-sharing scenarios and cannot be taken to mean you have accepted any arbitration mechanism. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>Before starting work, obtain written confirmation of: acceptance criteria, the number of rework rounds, whether partial passes are paid, and a dispute contact.</p>
+<h3>Recruitment impersonation scams</h3>
+<p>TransPerfect's official announcement states clearly:</p>
+<ul>
+<li>It will not ask freelance specialists to pay an onboarding fee;</li>
+<li>Official communications come from official email domains;</li>
+<li><strong>It does not communicate, pay, or recruit through Upwork or Telegram.</strong></li>
+</ul>
+<p>Source: official Scam Alert; the official tag page lists the date July 18, 2024, retrieved December 1, 2026. (<a href="https://hub.transperfect.com/public/Tags/SCAM">hub.transperfect.com</a>)</p>
+<p>—</p>
+<h1>7. Positioning and conclusion</h1>
+<h2>7.1 The essential difference from TesterWork and TELUS</h2>
+<p>The following is not about who "necessarily earns more," but about different work products.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform / role</th>
+<th>Main deliverable</th>
+<th>Core characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DataForce</strong></td>
+<td>Collected data, transcription and annotation, content evaluation, professional AI data, and more</td>
+<td>Spans many kinds of projects; may be a one-off delivery or long-term participation; eligibility and acceptance vary by project. (<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>Valid bugs in software testing, or test-case execution</td>
+<td>The official payment policy distinguishes pay for approved bugs from fixed test-case fees; duplicate bugs are paid only to the first approved reporter. (<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital Japan Internet Assessor</strong></td>
+<td>Scoring of search queries, results, and AI content for accuracy, relevance, and intent match</td>
+<td>A specific evaluation role; the official page lists Japanese/English ability, continuous-residence requirements in Japan, and a qualification assessment. It cannot be taken to represent all TELUS roles. (<a href="https://jobs.telusdigital.com/jobs/18120754">jobs.telusdigital.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These pages were retrieved on December 1, 2026, with no update date shown.</p>
+<p>DataForce's business also overlaps with the other two: it too has software / user-experience evaluation and search-related evaluation. The essential difference is therefore not that "DataForce doesn't do testing," but that <strong>its project mix is broader and the whole platform cannot be summarized by a single role</strong>. (<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<h2>7.2 The three-tier conclusion</h2>
+<h3>This report's conclusion: <strong>conditionally recommended</strong></h3>
+<p>Reasons:</p>
+<ol>
+<li><strong>The operating background and the division relationship have official evidence, and real Japanese projects exist.</strong> (<a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">transperfect.com</a>)</li>
+<li><strong>Some Japanese projects publish pay calculation and payment timing, providing a basis for project-by-project assessment.</strong> (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>However, continuing task volume cannot be verified, remote-project payment is affected by acceptance review and waiting periods, and unified dispute and ban procedures are also not verified.</strong> (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+</ol>
+<p>The three tiers apply as follows:</p>
+<ul>
+<li><strong>Recommended:</strong> only for a specific project whose eligibility, pay, acceptance, authorization, and receipt conditions have already been confirmed in writing and which you accept on those conditions.</li>
+<li><strong>Conditionally recommended:</strong> treat the platform as a supplementary opportunity — try a small amount, keep evidence, verify one successful receipt, and then decide whether to expand participation.</li>
+<li><strong>Not recommended:</strong> if you need living expenses that arrive monthly and stably or quickly, if work permission is not yet confirmed, or if you cannot accept photos/voice entering AI data uses.</li>
+</ul>
+<p>This is an assessment opinion based on public conditions, not an income forecast or an acceptance promise.</p>
+<h2>7.3 Who is it suited to?</h2>
+<p>Comparatively suited to people who:</p>
+<ul>
+<li>can read English project instructions strictly;</li>
+<li>meet location, language, equipment, or professional-qualification requirements;</li>
+<li>can accept project-by-project screening and acceptance review;</li>
+<li>do not depend on this platform for essential living expenses;</li>
+<li>are willing to review data-use and rights documents.</li>
+</ul>
+<p>The basis is the specific requirements official projects place on English, language, professional background, and quality; it is not a platform-wide "who it suits" statement. (<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</p>
+<h2>7.4 The three pitfalls beginners fall into most easily</h2>
+<p><strong>Pitfall one: reading "Japanese project," "Remote," and "registration successful" as meaning you can take the work.</strong><br />
+Remote may still be limited to a particular country; residing in Japan does not automatically satisfy native-speaker or teaching-qualification requirements. Check the specific page before applying, and avoid conflating the different versions of Mosaic. (<a href="https://community.transperfect.com/jobs/574999-gen-ai-rater-stem-domain">community.transperfect.com</a>)</p>
+<p><strong>Pitfall two: treating submission counts and stated hourly rates as money already earned.</strong><br />
+Pay is per accepted photo, not per upload; Cadence's converted figure is not a guaranteed hourly wage; and the payment clock does not start on the upload day. (<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p><strong>Pitfall three: spending money or submitting sensitive material before confirming costs, authorization, and compliance.</strong><br />
+For example, Racewalk involves actual purchasing and returns, but the pages checked this time did not clearly state the rules for purchase advances, return shipping, and who bears a failed refund. <strong>These are not verified and must be asked about first.</strong> At the same time, do not buy equipment for an unconfirmed project, and do not pay an onboarding fee to a supposed recruiter. (<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h2>Pre-start checklist for an individual in Osaka</h2>
+<p>It is advisable to obtain written answers from the specific project team:</p>
+<ul>
+<li>I live in Osaka, with this residence status and language background — do I meet the conditions?</li>
+<li>Are places still open? What is the formal name of the contracting and paying entity?</li>
+<li>By what unit is pay calculated? How are partial passes, rework, and rejections handled?</li>
+<li>When is QA expected to complete? From which day does the payment clock start?</li>
+<li>Are Japanese PayPal / bank / Wise accounts accepted? Who bears the fees?</li>
+<li>What are the data's final uses, the authorization period, and the withdrawal conditions?</li>
+<li>If shopping, equipment, or materials are involved, who bears the advances and the risk of failure?</li>
+</ul>
+<p><strong>Final judgment: DataForce is worth keeping on the opportunity list, but it should be "try after confirming the specific project," not "register with the platform and expect continuing assignments."</strong></p>
+<p>The public materials this time are sufficient to verify the division relationship, the Japanese projects, and some pay and payment mechanics; they are still insufficient to verify a Japanese individual's actual contracting entity, continuing task volume, unified ban/dispute procedures, and actual receipt outcomes. These gaps should be closed through project documents in writing, not filled in by favorable third-party reviews.</p>
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
