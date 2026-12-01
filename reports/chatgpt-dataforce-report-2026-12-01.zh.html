@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataForce 深度调查报告</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">报告链接集｜收录报告</div>
+  <h1>DataForce 深度调查报告</h1>
+  <div class="subtitle">评估对象：居住在日本大阪、希望通过海外远程众包平台获得数据类兼职工作的个人</div>
+  <div class="meta">调查基准日：2026年12月1日　｜　撰写人：ChatGPT　｜　中文原稿　｜　用途：内部研究档案、读者版改写依据</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="返回报告链接集">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">语言：<strong>中文</strong> ｜ <a href="chatgpt-dataforce-report-2026-12-01.html">日本語</a> ｜ <a href="chatgpt-dataforce-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<h2>阅读说明</h2>
+<ul>
+<li>本报告以公司官网、官方项目页、官方隐私说明、政府登记及政府帮助页面为主要依据。</li>
+<li><strong>日期规则：</strong>有明确发布日期、适用日期的，单独注明；没有日期的，统一标为“页面未注明更新日期，2026年12月1日检索”。检索日期不等于项目发布日期。</li>
+<li><strong>招聘状态规则：</strong>页面存在、保留“Apply Here”，不等于名额仍然开放。以下区分“保留申请入口”“明确结束”“当前状态未核实”。</li>
+<li>第三方信息仅放在口碑部分，不作为公司身份、报酬或支付规则的证据。</li>
+<li>本次未登录个人账户、未提交申请、未签合同，也未实际收款，因此不评价真实录取率、任务量或到账成功率。</li>
+</ul>
+<p><strong>先给结论：有条件推荐。</strong>可以将 DataForce 作为逐项目筛选的补充机会，但不宜把注册成功、项目标称报酬或“长期项目”视为稳定兼职收入的保证。官方确有日本项目；然而，资格、验收、付款及数据授权条件均需逐项目确认。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h1>1. 公司与运营主体</h1>
+<h2>1.1 DataForce 与 TransPerfect 的关系</h2>
+<p><strong>已核实：DataForce 是 TransPerfect 的 AI 数据解决方案事业部，并以“DataForce by TransPerfect”对外运营。</strong></p>
+<p>TransPerfect 官方新闻稿直接使用 <strong>“TransPerfect’s AI data solutions division”</strong>。因此，在业务组织层面，应将它理解为事业部及业务品牌，而不是仅凭名称认定为一家独立公司。</p>
+<p><strong>未核实：存在一个名为 DataForce、统一承接所有全球个人项目的独立法人。</strong></p>
+<p>来源：<a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">TransPerfect 官方新闻稿</a>；页面日期2025年3月27日，正文新闻日期2025年3月28日。(<a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">transperfect.com</a>)</p>
+<h2>1.2 正式主体与登记信息</h2>
+<p>必须区分：<strong>业务品牌、隐私责任主体、实际合同付款主体</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>核实结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DataForce 供应商隐私说明中的主体</td>
+<td><strong>TransPerfect Translations International Inc.</strong></td>
+</tr>
+<tr>
+<td>隐私说明联系地址</td>
+<td>1250 Broadway, 32nd Floor, New York, NY 10001</td>
+</tr>
+<tr>
+<td>美国政府供应商记录</td>
+<td>GSA eLibrary 列有 <strong>TRANSPERFECT TRANSLATIONS INTERNATIONAL INC</strong>，SAM UEI 为 <strong>ZF6JSZTC6EB3</strong></td>
+</tr>
+<tr>
+<td>上述主体的州公司登记编号、成立日期及当前登记状态</td>
+<td><strong>未核实</strong>。GSA 供应商记录不是州公司登记证明</td>
+</tr>
+<tr>
+<td>日本个人参加每个项目时的实际合同及付款主体</td>
+<td><strong>未核实</strong>，应以签署文件、采购订单或付款通知为准</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://dataforcecommunity.transperfect.com/privacy">DataForce Vendors 隐私说明</a>、美国 GSA 官方记录；页面未注明更新日期，2026年12月1日检索。GSA 地址记录为同一 Broadway 地址的不同楼层，不应把它直接当成隐私说明地址或公司注册地址。(<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<p>另有可查的集团地区主体，但<strong>不能直接认定其为你在日本接单的合同方</strong>：</p>
+<ul>
+<li>英国 <strong>TRANSPERFECT TRANSLATIONS LIMITED</strong>：公司编号 <strong>04195126</strong>，2001年4月5日成立；Companies House 页面状态为 <strong>Active</strong>，登记地址为 First Floor, 5 Fleet Place, London, EC4M 7RD。DataForce 隐私说明将其列为英国代表。(<a href="https://find-and-update.company-information.service.gov.uk/company/04195126">find-and-update.company-information.service.gov.uk</a>)</li>
+<li>德国官网 Imprint 列有 <strong>TransPerfect Translations GmbH</strong>，商业登记号 <strong>HRB 194771</strong>，登记法院为柏林登记法院。这是地区官网法律说明，不能据此推定日本项目由德国公司运营。(<a href="https://transperfect.com/imprint/">transperfect.com</a>)</li>
+</ul>
+<p>上述登记信息均于2026年12月1日检索。</p>
+<h2>1.3 TransPerfect 的历史、总部与规模</h2>
+<ul>
+<li><strong>成立年份：1992年。</strong>官方历史视频页面日期为2022年7月1日。(<a href="https://tv.transperfect.com/public/00000000-0000-0000-0000-000000000000/watch/250ebda8-a74c-4023-bc29-7d6bb3257b33">tv.transperfect.com</a>)</li>
+<li><strong>全球总部：纽约；地区总部：伦敦、香港。</strong></li>
+<li>官方2025年度业绩公告称，<strong>2025年 billed revenue 为13.2亿美元</strong>，在全球 <strong>150多个城市</strong>设有办公室。此数字是公司自行公布的 billed revenue，不应改写成审计净收入。</li>
+<li><strong>当前员工人数：本次未核实。</strong></li>
+</ul>
+<p>业绩来源日期：页面2026年3月4日、正文新闻日期2026年3月5日。(<a href="https://www.transperfect.com/press/transperfect-billed-revenues-increase/">transperfect.com</a>)</p>
+<h2>1.4 DataForce 的业务定位与客户类型</h2>
+<p>DataForce 的定位是面向企业的 AI 数据服务，包括多模态数据采集、标注、用户研究、搜索／广告／推荐评估、生成式 AI 训练及红队测试。官方列出的服务行业包括汽车、技术、金融、生命科学、制造、零售和旅游等。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<p><strong>判断：你加入的是企业数据项目的贡献者网络，而不是一个让个人直接向终端客户出售服务的自由职业交易市场。</strong>这是根据其官方业务及招聘结构作出的定位判断。具体客户在多数个人项目页中仅称“our client”；没有披露时，客户身份应记为<strong>未公开</strong>。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<p>—</p>
+<h1>2. 工作机制</h1>
+<h2>2.1 注册入口、流程与账号体系</h2>
+<p>建议从以下官方入口进入：</p>
+<ol>
+<li><a href="https://dataforcecommunity.transperfect.com/">DataForce Community 首页</a></li>
+<li><a href="https://dataforcecommunity.transperfect.com/projects">项目列表</a></li>
+<li><a href="https://hub.transperfect.com/?registration-type=xbRRSJJKC5">TransPerfect Hub 的 DataForce 注册入口</a></li>
+<li><a href="https://community.transperfect.com/jobs">另一官方招聘站</a></li>
+</ol>
+<p>官方 Hub 注册页显示“Welcome to DataForce”，提供创建账户及登录选项；项目页通常要求点击“Apply Here”，已有账户者登录申请，没有账户者按提示创建。(<a href="https://hub.transperfect.com/?registration-type=xbRRSJJKC5">hub.transperfect.com</a>)</p>
+<p>可核实的流程为：</p>
+<blockquote>
+<p>查找项目 → 阅读项目要求 → 创建／登录账户 → 提交该项目申请 → 按项目团队要求完成后续步骤。</p>
+</blockquote>
+<p><strong>未核实：</strong>所有申请表的完整字段、统一身份验证流程，以及 Hub、My DataForce Portal、Teamtailor 招聘账号之间是否完全共用登录凭据。另一招聘站显示 Candidate Connect 登录，不宜把所有入口理解成同一套账户。(<a href="https://dataforce.transperfect.com/">dataforce.transperfect.com</a>)</p>
+<h2>2.2 工作类型与官方项目实例</h2>
+<p>以下状态统一为<strong>2026年12月1日检索结果</strong>，项目页大多未注明更新日期。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>官方实例及内容</th>
+<th>招聘状态及适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音频采集</td>
+<td><strong>Plumeria—India</strong>：提交已有的 WhatsApp 语音消息，支持指定印度语言</td>
+<td>官方招聘页保留 Apply Now；限定印度居住者，不适用于仅居住日本者。(<a href="https://community.transperfect.com/jobs/746563-plumeria-voice-message-collection-project-india">community.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>照片采集</td>
+<td><strong>Amethyst—Japan</strong>：提交个人图库中的室内外兴趣、运动照片，用于 AI 物体检测</td>
+<td>明确要求居住日本、使用 iOS 照片；<strong>当前名额未核实</strong>。(<a href="https://dataforcecommunity.transperfect.com/project/amethyst-project-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>照片采集</td>
+<td><strong>Ronia RAW—Japan</strong>：提交本人拍摄的 RAW 照片</td>
+<td>页面明确写项目已结束；不能作为当前在招机会。(<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>视频采集</td>
+<td><strong>Elgon—Vietnam</strong>：用头戴支架固定手机，拍摄日常活动第一视角视频</td>
+<td>页面明确写项目已结束；本次未核实可供大阪个人参与的当前远程视频项目。(<a href="https://dataforcecommunity.transperfect.com/project/elgon-vietnam">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>文本采集／写作</td>
+<td><strong>Thyme—French, France</strong>：完成短篇故事，帮助测试及改进机器翻译</td>
+<td>保留申请入口；限定法国居住者及法语母语级写作能力。(<a href="https://dataforcecommunity.transperfect.com/project/freelance-writer-french-france-thyme">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>转写及标注</td>
+<td><strong>Mirabelle</strong>：校正 ASR 转写、调整音频分段、标记重叠语音等、核对说话人</td>
+<td>官方页称正在招募，列有日语；居住地及当前名额需进一步确认。(<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>内容／软件质量评估</td>
+<td><strong>Mosaic</strong>：评估软件、数字流程及应用体验，按标准评分、提供反馈</td>
+<td>保留申请入口，长期自由职业项目；语言名单包含日语。(<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td>生成式 AI 评估</td>
+<td><strong>Gen AI Rater—STEM Domain</strong>：支持生成式 AI 数据采集、评估及 STEM 内容质量</td>
+<td>官方页保留申请入口；限定美国境内、研究生级 STEM 候选人。(<a href="https://community.transperfect.com/jobs/574999-gen-ai-rater-stem-domain">community.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>翻译需要特别澄清：</strong>本次未核实 DataForce Community 当前开放的、直接进行日语翻译的个人众包项目。Thyme 是为机器翻译提供测试文本，<strong>不是翻译工作本身</strong>；不能因 TransPerfect 是语言服务公司，就认定注册 DataForce 后会获得翻译任务。(<a href="https://dataforcecommunity.transperfect.com/project/freelance-writer-french-france-thyme">dataforcecommunity.transperfect.com</a>)</p>
+<p>同样，不能把普通教育内容评分、软件评分全部称为“大模型评测”。只有官方明确涉及生成式 AI／LLM 的岗位，才应如此归类。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<h2>2.3 派单方式与项目制特点</h2>
+<p><strong>已核实：存在自助申请，不是只有邀请才能加入。</strong>多个官方项目页提供申请入口。<strong>未核实：</strong>注册后是否必然收到邀请、邀请频率，以及是否存在适用于所有人的自动派单规则。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>项目制存在不同形态：</p>
+<ul>
+<li><strong>一次性／有限交付：</strong>完成一项研究、提交一组数据或一篇故事。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>批量采集：</strong>可提交多份，但存在类别容量及验收条件；Ronia 历史页面明确写满额类别会关闭。(<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>持续性岗位：</strong>Mosaic 写明“Long-term; continuous”，偏好每周至少15小时可用时间。<strong>这不是最低保证工时或收入承诺。</strong>(<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>—</p>
+<h1>3. 考核与准入</h1>
+<h2>3.1 是否有统一测试？</h2>
+<p><strong>未核实存在所有新注册者都必须通过的统一 DataForce 入门考试。</strong></p>
+<p>但<strong>项目级审核、语言筛选、培训和交付验收确实存在</strong>：</p>
+<ul>
+<li><strong>Crossbill—Czech 历史项目：</strong>申请阶段提交短录音，进行口音筛选，验证母语资格。该项目已结束。(<a href="https://dataforcecommunity.transperfect.com/project/crossbill-czech">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Nectarine—Gulf Arabic：</strong>要求录音及写作样本，评估流利度、语法、写作和创造力。(<a href="https://dataforcecommunity.transperfect.com/project/nectarine-writer-gulf-arabic">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>Cadence—Japanese：</strong>有培训；培训与正式生产的付款都以成功完成培训为条件。(<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>因此，<strong>个人资料中填写“日语流利”不等于已经满足要求</strong>。不同项目可能要求 native speaker、native-level 或 idiomatic fluency，不能视为完全相同的准入措辞。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h2>3.2 项目资格与文件</h2>
+<p>资格要求随项目变化，例如年龄、所在地、设备、英语理解力、专业资质及经验。Cadence 日本项目要求日本居住、日语母语级、英语熟练，并具备中学／高中教学资格和整班教学经验。(<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</p>
+<p>文件方面：</p>
+<ul>
+<li><strong>税务文件：</strong>官方 FAQ 要求完成对应税务表格，非美国贡献者列为 W-8。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>NDA：</strong>官方现场接待岗位说明包含核验参与者身份证件、让参与者签 NDA，证明某些现场研究使用 NDA；<strong>未核实所有远程项目都必须签同一份 NDA</strong>。(<a href="https://community.transperfect.com/jobs/556145-onsite-receptionist-los-angeles-ca">community.transperfect.com</a>)</li>
+<li><strong>权利转让：</strong>Silkwood／Mulberry 配音项目官方页明确写，Mulberry 涉及 TTS 声音制作，并要求签 Assignment of Rights Agreement。样本筛选不付费。(<a href="https://dataforcecommunity.transperfect.com/project/voice-talent-casting-silkroad-mulberry">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p><strong>建议：</strong>签署前逐项确认文件究竟是保密协议、数据使用同意、版权许可还是权利转让，不要把它们统称为“注册协议”。</p>
+<p>—</p>
+<h1>4. 收入机制——仅列公开信息</h1>
+<h2>4.1 计酬方式</h2>
+<p>官方 FAQ 明确存在：</p>
+<ul>
+<li>按任务；</li>
+<li>按小时；</li>
+<li>固定总额。</li>
+</ul>
+<p><strong>哪一种占平台整体多数：未核实。</strong>官方没有公布各计酬模式的占比或平台平均时薪。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<h2>4.2 官方公开过的项目报酬</h2>
+<p>以下均是<strong>特定项目条件，不是平台普遍水平</strong>；页面未注明更新日期，2026年12月1日检索。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">官方公开报酬</th>
+<th>限制与状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Racewalk—Japan</strong></td>
+<td style="text-align: right;"><strong>143美元／完成该研究</strong></td>
+<td>官方预计约5.5小时；需购物、退货、录屏并提供反馈，提交需经 QA。保留申请入口。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Ronia RAW—Japan</strong></td>
+<td style="text-align: right;"><strong>每张获接受照片1.50美元</strong></td>
+<td>仅对被接受照片计酬；<strong>项目已结束</strong>。(<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Clary—Japan</strong></td>
+<td style="text-align: right;"><strong>每道菜获接受的完整照片组15美元</strong></td>
+<td>不是每张15美元；<strong>已结束</strong>，原计划至2026年4月底。(<a href="https://dataforcecommunity.transperfect.com/project/clary-image-collection-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Cadence—Japanese</strong></td>
+<td style="text-align: right;">按任务；官方称达到生产率和质量预期时，平均折算最高可达<strong>42美元／小时</strong></td>
+<td><strong>不是保证时薪</strong>。页面写10月启动至11月中旬，但该时间段年份未明确；当前开放状态未核实。(<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Plumeria—India</strong></td>
+<td style="text-align: right;"><strong>每份获接受提交12美元</strong></td>
+<td>限定印度居住者及指定语言，只作机制示例。(<a href="https://community.transperfect.com/jobs/746563-plumeria-voice-message-collection-project-india">community.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Mirabelle／Mosaic</strong></td>
+<td style="text-align: right;">本次所查页面<strong>未公开具体报酬</strong></td>
+<td>不从其他国家或第三方广告推导日语费率。(<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4.3 支付方式、周期与最低金额</h2>
+<p>官方 FAQ 列出的可能方式包括电汇、PayPal、支票、Tremendous 礼品卡及 Western Union，<strong>按所在地和项目不同而变化</strong>。不是日本用户均可选择全部方式。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<h3>最重要的时间规则</h3>
+<p><strong>远程项目先完成质量审核，确认报酬后，才开始计算付款期限。</strong>审核时间按项目而异；FAQ 举例为2周或6周，不能将其写成统一范围或最长期限。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</p>
+<p><strong>Racewalk 日本项目</strong>公开写明：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th style="text-align: right;">从交付被接受后计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PayPal</td>
+<td style="text-align: right;">10—15个工作日</td>
+</tr>
+<tr>
+<td>电汇</td>
+<td style="text-align: right;">20—30个工作日</td>
+</tr>
+<tr>
+<td>电子礼品卡</td>
+<td style="text-align: right;">7—10个工作日</td>
+</tr>
+</tbody>
+</table></div>
+<p>电汇可能产生银行费用；礼品卡兑换现金类选项也可能有费用。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p><strong>统一最低提现额：未核实。</strong>本次未找到适用于所有贡献者的统一余额提现制度及门槛。</p>
+<p>历史 <strong>Clary 日本项目</strong>曾限制电汇仅适用于<strong>超过50美元</strong>的付款。它是该项目的电汇门槛，<strong>不是平台最低提现额</strong>。(<a href="https://dataforcecommunity.transperfect.com/project/clary-image-collection-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h1>5. 日本在住者的可参与性</h1>
+<h2>5.1 日本居住不等于日语母语资格</h2>
+<p>本次查到以下日本相关官方页面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>官方措辞及大阪适用性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Racewalk—Japan</strong></td>
+<td>要求日本居民、日语母语者、25—50岁；完全远程，页面未排除大阪。仍需确认名额及资格。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Amethyst—Japan</strong></td>
+<td>明确要求日本居住、提交 iOS 照片；本次可读内容未列母语要求，但完整准入及名额<strong>未核实</strong>。(<a href="https://dataforcecommunity.transperfect.com/project/amethyst-project-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Cadence—Japanese</strong></td>
+<td>日本居住、日语母语级、英语熟练及教师资格；不是普通新手评分任务。当前状态未核实。(<a href="https://dataforcecommunity.transperfect.com/project/cadence-evaluation-project-jp">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Sauron—Japan</strong></td>
+<td>官方摘要明确列出 <strong>Tokyo、Osaka、Fukuoka</strong>，涉及在被录像时使用设备录音；是否仍招募、具体地点及是否远程<strong>未核实</strong>。(<a href="https://dataforcecommunity.transperfect.com/project/sauron-video-ja">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>Mosaic</strong></td>
+<td>一个官方版本列日语；另一个 “Mosaic—Data Quality Analyst” 版本只列若干指定国家语言及居住条件。必须按具体申请页判断，不能混用。(<a href="https://dataforcecommunity.transperfect.com/project/mosaic">dataforcecommunity.transperfect.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对你的实际意义：</strong>如果你不是日语母语者，不应申请明确要求 native Japanese speaker 的项目；但也不能据此认定所有日本照片采集项目都排除你。应逐条核对，而非仅按国家筛选。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h2>5.2 收款到日本的可行性</h2>
+<h3>PayPal 日本：公开机制可核实</h3>
+<p>日本官方帮助页说明：</p>
+<ul>
+<li>海外收款涉及 My Number 提交要求；</li>
+<li>提现到银行需要完成本人确认；</li>
+<li>注册日本银行账户后可进行资金转出。(<a href="https://www.paypal.com/jp/webapps/mpp/support/ekyc-personal">paypal.com</a>)</li>
+</ul>
+<p>官方提现帮助页还写明，日本银行账户最低提现额为 <strong>251日元</strong>，标准转出可能需 <strong>3—6个工作日</strong>；低于 <strong>50,000日元</strong>可能产生提现费用。<strong>这些是 PayPal 规则，不是 DataForce 的规则或到账保证。</strong>页面未注明更新日期，2026年12月1日检索。(<a href="https://www.paypal.com/jp/cshelp/article/paypal%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%8B%E3%82%89%E8%B3%87%E9%87%91%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99%E3%81%AB%E3%81%AF%E3%81%A9%E3%81%86%E3%81%99%E3%82%8C%E3%81%B0%E3%82%82%E3%81%88%E3%81%84%E3%81%AE%E3%81%8B%E3%81%AA%E3%81%9F%E3%81%AE%E3%81%84%E3%81%84%E3%81%88%E3%81%97%E3%81%BE%E3%81%99-help394?YWRzZGRjb29raWU%3D=gPyQO3fOQr9D6XULO6In0~pUxpGc9QRtfBimTJ4eZyOwA2YCpbPoVxppSAigVUZVV91XwHBjZo6yTUx61n74nzU1RDNs6OOfee9Vt5Vd3ziWhULAsgIq_jcfzCmesAq">paypal.com</a>)</p>
+<p>据此，<strong>“DataForce 日本项目付款至 PayPal，再转日本银行”有公开机制支持</strong>；你个人账户是否满足商业收款、币种转换及验证要求，仍需在 PayPal 中确认，实际成功收款未测试。</p>
+<h3>日本银行转账</h3>
+<p>Racewalk 日本页提供 Wire Transfer；历史 Ronia 页提供 Local Wire Transfer。<strong>你具体银行的币种、SWIFT／本地账户信息及费用要求：未核实。</strong>(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<h3>Wise：不能视为已支持</h3>
+<p>Wise 官方确认可向日本银行账户发送日元，并要求日本用户完成身份及地址验证。(<a href="https://wise.com/help/articles/2932156/guide-to-jpy-transfers">wise.com</a>)</p>
+<p>但<strong>未核实 DataForce 接受你的 Wise 收款账户，也未核实其付款系统可使用该账户的本地或国际账户信息</strong>。因此，不应将“Wise 可在日本使用”改写为“DataForce 支持 Wise”。</p>
+<h2>5.3 在留资格</h2>
+<p>这是接单前应先解决的问题，不能仅凭“海外公司”“网上兼职”判断合法性。</p>
+<ul>
+<li>日本出入国在留管理庁说明：从事现有在留资格允许活动之外的有报酬活动，原则上须事先取得资格外活动许可；永住者、定住者等别表第二资格不受同样的就劳活动限制。(<a href="https://www.moj.go.jp/isa/applications/procedures/shikakugai_00001.html?hl=en&amp;lang=th">moj.go.jp</a>)</li>
+<li>关于“家族滞在”，官方特别说明：业务委托／承揽合同若标准工作时间不明确，或难以客观确认工时，可能需要<strong>个别许可</strong>，不能只凭“每周不超过28小时”认定合规。(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00004.html?lang=haw">moj.go.jp</a>)</li>
+</ul>
+<p>上述页面未注明更新日期，2026年12月1日检索。</p>
+<p><strong>你的具体在留资格及合同是否允许参加 DataForce：未核实。</strong>建议向大阪出入国在留管理局提供项目内容、合同形式、计酬方式和工时记录方法，确认后再开始。</p>
+<h2>5.4 税务与大阪住民税</h2>
+<ul>
+<li>国税厅 No.1900 说明，在符合其条件的单一工资收入者中，工资及退职所得之外的所得合计超过 <strong>20万日元</strong>，需要进行所得税确定申告。该页面依据日期为 <strong>2026年4月1日</strong>。这是有条件的申告规则，<strong>不是所有人的20万日元免税额，也不是平台收款总额门槛</strong>。(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?advisorReferral3=zw_ai-monthly-audit">nta.go.jp</a>)</li>
+<li>大阪市官方将个人委托报酬及副业所得列入住民税申告事项；不能把所得税的20万日元规则直接套到住民税。已作所得税确定申告者，一般不必重复作相应住民税申告。页面日期 <strong>2026年11月27日</strong>。如果你住在大阪府但非大阪市，应查自己所在市町村规则。(<a href="https://www.city.osaka.lg.jp/zaisei/page/0000668703.html">city.osaka.lg.jp</a>)</li>
+</ul>
+<p>DataForce 收入具体归为杂所得还是事业所得、你的税务居民身份及外币换算处理，<strong>未核实</strong>。建议保存合同、验收结果、付款及手续费记录，再向税务署或税理士确认。</p>
+<p>—</p>
+<h1>6. 口碑与风险</h1>
+<h2>6.1 第三方口碑——与官方事实分开</h2>
+<h3>Trustpilot</h3>
+<p>本次可直接读取的 DataForce 独立页面显示 <strong>144条评价</strong>，但未成功读取评分及完整评论正文，故：</p>
+<ul>
+<li><strong>评价条数：页面显示144，2026年12月1日检索；动态数字。</strong></li>
+<li><strong>当前评分：未核实。</strong></li>
+<li><strong>无法据此计算投诉率、拒付率或日本参与者满意度。</strong></li>
+</ul>
+<p>页面也说明 Trustpilot 不对评价内容进行事实核查。来源：<a href="https://www.trustpilot.com/review/dataforcecommunity.transperfect.com">DataForce Trustpilot 页面</a>。(<a href="https://www.trustpilot.com/review/dataforcecommunity.transperfect.com">trustpilot.com</a>)</p>
+<h3>间接口碑参考：核实程度较低</h3>
+<p>第三方 MantaWork 的2026年10月调查总结称，正面反馈包括指引清楚、付款可靠；负面反馈集中在录音被拒、付款延误或未收到付款。<strong>这是第三方对评价的整理，本次没有逐条核对原始评论、交付质量及银行流水，只能作风险线索。</strong>(<a href="https://mantawork.com/get-hired/guides/is-dataforce-legit">mantawork.com</a>)</p>
+<p><strong>Reddit、YouTube 的可归属原始评价：本次未核实，不据此作结论。</strong>也不将 TransPerfect 集团员工评价混作 DataForce 众包参与者评价。</p>
+<h2>6.2 官方规则及文件风险</h2>
+<h3>数据隐私</h3>
+<p>官方供应商隐私说明指出，数据可用于筛选、入网和付款，并存储在美国数据中心；也可向协助履约、付款和沟通的第三方共享。保存时间没有统一固定年限，而与业务关系、记录及法律请求有关。(<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<p>该说明列出的 GDPR 权利有适用条件，<strong>不能仅因你在日本参与，就认定全部 GDPR 权利自动适用</strong>。隐私联系地址为 <strong>privacy@transperfect.com</strong>。(<a href="https://dataforcecommunity.transperfect.com/privacy">dataforcecommunity.transperfect.com</a>)</p>
+<h3>授权与 NDA</h3>
+<p>“仅内部使用”不等于所有项目都保留同样权利：</p>
+<ul>
+<li>Ronia 历史项目说贡献者保留照片所有权，客户仅内部使用。(<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li>Mulberry 声音项目涉及权利转让文件和单独 buyout fee。(<a href="https://dataforcecommunity.transperfect.com/project/voice-talent-casting-silkroad-mulberry">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p><strong>应确认：</strong>客户可否长期使用数据、是否制作合成声音、能否撤回、第三人的脸／声音是否需同意，以及 NDA 是否限制公开任务截图或客户信息。</p>
+<h3>账号封禁</h3>
+<p><strong>未核实公开、统一适用于 DataForce 众包个人的封号理由、申诉期限及解封流程。</strong>本次找到的 GlobalLink Portal 服务条款明确针对另一款软件，不能把其终止条款套用到 DataForce。(<a href="https://portal.transperfect.com/terms-of-service">portal.transperfect.com</a>)</p>
+<h3>报酬争议</h3>
+<ul>
+<li>官方可确认的核心条件是验收及项目付款期限。</li>
+<li><strong>未核实统一的 QA 申诉程序、复核期限、拒绝理由披露义务、仲裁地点或适用法律。</strong></li>
+<li>隐私说明提及司法／仲裁机关，只是数据共享场景，不能据此认定你已接受某种仲裁机制。(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+</ul>
+<p>建议在开工前取得书面确认：验收标准、返工次数、部分通过是否计酬，以及争议联系人。</p>
+<h3>招聘冒名诈骗</h3>
+<p>TransPerfect 官方公告明确表示：</p>
+<ul>
+<li>不会要求自由职业专家支付入网费用；</li>
+<li>正式沟通来自官方邮件域名；</li>
+<li><strong>不通过 Upwork 或 Telegram 进行沟通、付款或招聘。</strong></li>
+</ul>
+<p>来源：官方 Scam Alert；官方标签页列日期2024年7月18日，2026年12月1日检索。(<a href="https://hub.transperfect.com/public/Tags/SCAM">hub.transperfect.com</a>)</p>
+<p>—</p>
+<h1>7. 定位与结论</h1>
+<h2>7.1 与 TesterWork、TELUS 的本质区别</h2>
+<p>以下不是谁“必然更赚钱”，而是工作产品不同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>平台／岗位</th>
+<th>主要交付</th>
+<th>核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DataForce</strong></td>
+<td>采集数据、转写标注、内容评估、专业 AI 数据等</td>
+<td>跨多种项目；可能一次性交付，也可能长期参与；资格与验收逐项目变化。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TesterWork</strong></td>
+<td>软件测试中的有效 bug 或测试用例执行</td>
+<td>官方付款规则区分获批准 bug 和固定测试用例费用；重复 bug 只支付最先批准者。(<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td>
+</tr>
+<tr>
+<td><strong>TELUS Digital 日本 Internet Assessor</strong></td>
+<td>搜索查询、结果及 AI 内容的准确性、相关性和意图匹配评分</td>
+<td>是特定评估岗位；官方页列日英能力、日本连续居住要求及资格评估。不能把它代表成 TELUS 所有岗位。(<a href="https://jobs.telusdigital.com/jobs/18120754">jobs.telusdigital.com</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些页面于2026年12月1日检索，未注明更新日期。</p>
+<p>DataForce 与后二者有业务交集：它也有软件／用户体验评估和搜索相关评估。因此，本质区别不是“DataForce 不做测试”，而是<strong>其项目组合更广，不能用一个岗位概括整个平台</strong>。(<a href="https://www.transperfect.com/technology/ai-training-data-services/">transperfect.com</a>)</p>
+<h2>7.2 三档结论</h2>
+<h3>本报告结论：<strong>有条件推荐</strong></h3>
+<p>理由：</p>
+<ol>
+<li><strong>运营背景及事业部关系有官方证据，存在真实日本项目。</strong>(<a href="https://www.transperfect.com/press/transperfects-dataforce-wins-2025-artificial-intelligence-excellence-award/">transperfect.com</a>)</li>
+<li><strong>部分日本项目公开计酬及付款期限，具备逐项目评估的基础。</strong>(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</li>
+<li><strong>但不能核实持续任务量，且远程项目付款受验收及等待周期影响；统一争议与封号程序也未核实。</strong>(<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</li>
+</ol>
+<p>三档可这样适用：</p>
+<ul>
+<li><strong>推荐：</strong>只针对某个已经书面确认资格、报酬、验收、授权及收款条件，且你接受这些条件的具体项目。</li>
+<li><strong>有条件推荐：</strong>将平台作为补充机会，少量试做、保留证据、验证一次收款后再决定是否扩大参与。</li>
+<li><strong>不推荐：</strong>你需要按月稳定或快速到账的生活费，尚未确认工作许可，或不能接受照片／声音进入 AI 数据用途。</li>
+</ul>
+<p>这是基于公开条件的评估意见，不是收入预测或录取承诺。</p>
+<h2>7.3 适合什么样的人？</h2>
+<p>较适合：</p>
+<ul>
+<li>能严格阅读英语项目说明；</li>
+<li>满足所在地、语言、设备或专业资质要求；</li>
+<li>能接受逐项目筛选及验收；</li>
+<li>不依赖该平台支付必要生活开支；</li>
+<li>愿意审阅数据使用和权利文件的人。</li>
+</ul>
+<p>依据是官方项目对英语、语言、专业背景及质量的具体要求；并非平台统一“适合人群”声明。(<a href="https://dataforcecommunity.transperfect.com/project/mirabelle-project">dataforcecommunity.transperfect.com</a>)</p>
+<h2>7.4 新手最容易踩的三个坑</h2>
+<p><strong>坑一：把“日语项目”“Remote”“注册成功”理解为自己能接。</strong><br />
+Remote 可能仍限定某个国家；日本在住也不自动满足母语或教师资格。申请前核对具体页面，避免混用 Mosaic 的不同版本。(<a href="https://community.transperfect.com/jobs/574999-gen-ai-rater-stem-domain">community.transperfect.com</a>)</p>
+<p><strong>坑二：把提交数量和标称时薪当成已赚到的钱。</strong><br />
+按获接受照片计酬，不是上传即计酬；Cadence 的折算数字不是保证时薪；付款期限也不是从上传当天开始。(<a href="https://dataforcecommunity.transperfect.com/project/ronia-remote-photo-collection-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p><strong>坑三：未确认费用、授权和合规，就先花钱或提交敏感素材。</strong><br />
+例如 Racewalk 包含实际购买和退货，但本次所查页面没有明确购物垫款、退货运费及退款失败的承担规则，<strong>这些未核实，必须先问清楚</strong>。同时不要为了未获确认的项目购买设备，也不要向所谓招聘人员支付入网费。(<a href="https://dataforcecommunity.transperfect.com/project/racewalk-japan">dataforcecommunity.transperfect.com</a>)</p>
+<p>—</p>
+<h2>给大阪个人的开工前清单</h2>
+<p>建议向具体项目团队索取书面答复：</p>
+<ul>
+<li>我居住大阪、使用这一在留资格及语言背景，是否符合条件？</li>
+<li>当前是否仍有名额？合同及付款主体的正式名称是什么？</li>
+<li>按什么单位计酬？部分通过、返工及拒收如何处理？</li>
+<li>QA 预计何时完成？付款期限从哪一天开始？</li>
+<li>日本 PayPal／银行／Wise 账户是否接受？费用由谁承担？</li>
+<li>数据的最终用途、授权期限及撤回条件是什么？</li>
+<li>若涉及购物、设备或材料，谁承担垫款及失败风险？</li>
+</ul>
+<p><strong>最终判断：DataForce 值得保留在机会清单上，但应“确认具体项目后再试”，而不是“注册平台后期待持续派单”。</strong></p>
+<p>本次公开资料足以核实事业部关系、日本项目、部分报酬及付款机制；仍不足以核实日本个人的实际合同主体、持续任务量、统一封号／争议流程及实际收款结果。这些缺口应通过项目书面文件解决，而不能靠第三方好评补齐。</p>
+</div>
+<footer>
+<p>※本报告为撰写人（ChatGPT）的观点，不保证内容准确。</p>
+<p><a href="../reports.html">&larr; 返回报告链接集</a></p>
+</footer>
+</main>
+</body>
+</html>
