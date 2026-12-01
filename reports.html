@@ -67,6 +67,12 @@
   <h1 id="pageTitle">レポートリンク集</h1>
   <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
 
+  <a class="card" id="card5" href="reports/chatgpt-wcm-team-report-2026-12-01.html">
+    <div class="ttl" id="r5ttl">WCM ファンドマネジャーチームと投資手法 深度調査レポート</div>
+    <div class="meta" id="r5meta"><span class="tag">レポート</span>日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）</div>
+    <div class="desc" id="r5desc">WCM Investment Management と Select Global Growth 戦略に対する深度デューデリジェンス：中核ファンドマネジャー（Ayer、Hayward ら8名）の経歴と任期、堀の軌跡＋企業文化＋グローバルな追い風という三つの柱の実装方法、日本版ファンドの年率1.958%の費用と分配の仕組み、そして未確認のGIPS composite実績という欠落を検証する。結論は「条件付きで長期的に信頼できる」。</div>
+  </a>
+
   <a class="card" id="card1" href="reports/dankoe-ai-business-report-2026-11-29.html">
     <div class="ttl" id="r1ttl">Dan Koe『2027年に最も儲かるAIビジネス』調査レポート</div>
     <div class="meta" id="r1meta"><span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート　｜　日本語訳版（中国語原稿より翻訳）</div>
@@ -100,6 +106,10 @@ var I18N = {
     docTitle: "レポートリンク集",
     pageTitle: "レポートリンク集",
     sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+    r5href: "reports/chatgpt-wcm-team-report-2026-12-01.html",
+    r5ttl: "WCM ファンドマネジャーチームと投資手法 深度調査レポート",
+    r5meta: '<span class="tag">レポート</span>日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）',
+    r5desc: "WCM Investment Management と Select Global Growth 戦略に対する深度デューデリジェンス：中核ファンドマネジャー（Ayer、Hayward ら8名）の経歴と任期、堀の軌跡＋企業文化＋グローバルな追い風という三つの柱の実装方法、日本版ファンドの年率1.958%の費用と分配の仕組み、そして未確認のGIPS composite実績という欠落を検証する。結論は「条件付きで長期的に信頼できる」。",
     r1href: "reports/dankoe-ai-business-report-2026-11-29.html",
     r1ttl: "Dan Koe『2027年に最も儲かるAIビジネス』調査レポート",
     r1meta: '<span class="tag">レポート</span>日付：2026年11月29日　｜　作成者：AIリサーチレポート　｜　日本語訳版（中国語原稿より翻訳）',
@@ -122,6 +132,10 @@ var I18N = {
     docTitle: "报告链接集",
     pageTitle: "报告链接集",
     sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+    r5href: "reports/chatgpt-wcm-team-report-2026-12-01.zh.html",
+    r5ttl: "WCM 基金经理团队与投资手法深度调查报告",
+    r5meta: '<span class="tag">报告</span>日期：2026年12月1日　｜　撰写人：ChatGPT　｜　中文原稿',
+    r5desc: "对 WCM Investment Management 及 Select Global Growth 策略的深度尽调：核心基金经理（Ayer、Hayward 等 8 人）的履历与任期、护城河轨迹＋企业文化＋全球顺风三大支柱的落地方式、日本版基金 1.958% 年费与分配机制、以及尚未核实的 GIPS composite 业绩缺口。结论为「有条件长期信任」。",
     r1href: "reports/dankoe-ai-business-report-2026-11-29.zh.html",
     r1ttl: "Dan Koe《2027 年最赚钱的 AI 生意》调研报告",
     r1meta: '<span class="tag">报告</span>日期：2026年11月29日　｜　撰写人：AI 调研报告　｜　中文原稿',
@@ -144,6 +158,10 @@ var I18N = {
     docTitle: "Report Index",
     pageTitle: "Report Index",
     sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+    r5href: "reports/chatgpt-wcm-team-report-2026-12-01.en.html",
+    r5ttl: "WCM Fund Manager Team & Investment Approach — In-Depth Research Report",
+    r5meta: '<span class="tag">Report</span>Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)',
+    r5desc: "An in-depth due-diligence investigation of WCM Investment Management and the Select Global Growth strategy: the careers and tenures of the core fund managers (eight people, including Ayer and Hayward), how the three pillars — moat trajectory, corporate culture and global tailwinds — are put into practice, the Japanese fund's 1.958% annual fee and distribution mechanism, and the still-unverified GIPS composite performance gap. The conclusion: trusted over the long term, on conditions.",
     r1href: "reports/dankoe-ai-business-report-2026-11-29.en.html",
     r1ttl: "Dan Koe's \"The Most Lucrative AI Business to Start in 2027\" — Research Report",
     r1meta: '<span class="tag">Report</span>Date: November 29, 2026 | Author: AI research report | English edition (translated from the Chinese original)',
@@ -169,8 +187,9 @@ function setLang(lang) {
   document.title = t.docTitle;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  ["r1", "r2", "r3", "r4"].forEach(function (k, i) {
-    var card = document.getElementById("card" + (i + 1));
+  [["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
+    var k = pair[0];
+    var card = document.getElementById(pair[1]);
     card.href = t[k + "href"];
     document.getElementById(k + "ttl").textContent = t[k + "ttl"];
     document.getElementById(k + "meta").innerHTML = t[k + "meta"];
