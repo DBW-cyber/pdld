@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TELUS Digital In-Depth Research Report</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Report Index | Archived Report</div>
+  <h1>TELUS Digital In-Depth Research Report</h1>
+  <div class="subtitle">Remote crowdwork evaluation services, and eligibility for Japan residents as a side job</div>
+  <div class="meta">Date: December 1, 2026 | Author: ChatGPT | English edition (translated from the Chinese original)</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="Back to the report index">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">Language: <a href="chatgpt-telus-report-2026-12-01.zh.html">中文</a> ｜ <a href="chatgpt-telus-report-2026-12-01.html">日本語</a> ｜ <strong>English</strong></div>
+</div>
+
+<h2>Summary</h2>
+
+<p><strong>Verdict: conditionally recommended.</strong> TELUS Digital does have remote evaluation projects for people living in Japan. On the official Japanese job pages verified this time, some roles already publish pay figures, but the main model is <strong>pay per task</strong> — the "hourly earnings" shown on job pages must not be read as a guaranteed hourly wage. English ability, years of continuous residence in Japan, qualification exams, quality review and task supply matter more as participation conditions than "whether you can program". (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<p>This investigation produced two important findings that should be written directly into the internal archive:</p>
+
+<ol>
+<li><strong>TELUS Digital was fully acquired by TELUS and taken private on October 31, 2025.</strong> The historical NYSE/TSX ticker TIXT should no longer be treated as its current listing status. (<a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">telus.com</a>)</li>
+<li><strong>"Pay for Japanese roles is entirely unpublished" is no longer accurate.</strong> This time we verified official published figures for Online Data Analyst, Personalized Internet Assessor and Quality Assurance Rater. However, the way figures are expressed and the pay model differ between roles, so they must not be merged into a single "Japanese hourly pay range". (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ol>
+
+<hr>
+
+<h2>Research method and evidence grades</h2>
+
+<p>This report distinguishes:</p>
+
+<ul>
+<li><strong>[Official facts / terms]</strong>: company announcements, securities disclosures, official job pages and the knowledge base.</li>
+<li><strong>[Official marketing claims]</strong>: community size, flexibility, earnings potential and similar statements by the company itself; not treated as independent verification.</li>
+<li><strong>[Third-party data]</strong>: Glassdoor, Indeed, reposted job listings, public court case indexes.</li>
+<li><strong>[Personal accounts]</strong>: Reddit posts; occurrence rates cannot be calculated from them.</li>
+<li><strong>[Research judgement]</strong>: suitability and risk judgements based on the evidence above.</li>
+</ul>
+
+<p><strong>Date rule:</strong> where a source shows a publication date, that date is used; dynamic web pages without a publication date uniformly use <strong>2026-12-01 as the retrieval date</strong>. A page being accessible and still listed in the jobs directory does not mean the platform has confirmed in writing that places remain available.</p>
+
+<p><strong>Limitations:</strong> this time we did not obtain a signed Japanese project contract, a personal back-end account, actual payment receipts, or a written reply from the platform; on some review sites only titles, summaries or statistics pages could be read. Accordingly, exam scores, identity-verification details, current engagement types and review occurrence rates that cannot be confirmed are explicitly marked "not verified".</p>
+
+<hr>
+
+<h2>1. The company</h2>
+
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>Findings</th></tr>
+<tr><td>Legal name and brand</td><td><strong>Brand: TELUS Digital / TELUS Digital Experience.</strong> The securities disclosure of 2025-10-31 still lists the legal entity as <strong>TELUS International (Cda) Inc.</strong>, with "TELUS Digital" as the short name. A brand rename should not be written as if the legal name changed at the same time; <strong>the latest registered legal name as of 2026-12-01 is not verified</strong>. (<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+<tr><td>Headquarters</td><td>Public company materials list the headquarters as <strong>Vancouver, British Columbia, Canada</strong>; the specific current street address, and whether the headquarters and registered office addresses are the same, are <strong>not verified</strong>. [Third-party company data, retrieved 2026-12-01] (<a href="https://mergr.com/company/telus-digital">mergr.com</a>)</td></tr>
+<tr><td>Historical listing</td><td>It was listed on the New York Stock Exchange and the Toronto Stock Exchange, under the ticker <strong>TIXT</strong> on both. The 2024 rebrand announcement still used that listing identifier. (<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+<tr><td>Current listing status</td><td>On <strong>2025-10-31</strong>, TELUS completed the acquisition of the shares it did not already hold, and TELUS Digital became a wholly owned subsidiary. Disclosures from the same period expected delisting from the TSX and NYSE at around <strong>2025-11-04 and 2025-11-10</strong> respectively; those two dates were projections in the announcement, and <strong>the exchanges' final execution dates were not separately verified this time</strong>. It should no longer be described as an independently listed company. (<a href="https://www.sec.gov/Archives/edgar/data/1825155/000110465925104630/tm2529816d3_ex99-3.htm">sec.gov</a>)</td></tr>
+<tr><td>Relationship to TELUS in Canada</td><td>Now a <strong>wholly owned subsidiary of TELUS Corporation</strong>. The parent's announcement lists its own tickers as <strong>TSX: T, NYSE: TU</strong>; these are not TELUS Digital's tickers. (<a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">telus.com</a>)</td></tr>
+<tr><td>Timing and reason for the rename</td><td>On <strong>2024-09-18</strong> the global brand rename from TELUS International to TELUS Digital was officially launched. The company's explanation was that it reflects digital-first, AI-driven services and the integration of digital / employee experience services. [Official brand explanation, not independently verified operating results] (<a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">telusdigital.com</a>)</td></tr>
+</table></div>
+
+<h3>AI data business history: the Lionbridge AI acquisition is real, but the dates need precise wording</h3>
+
+<ul>
+<li><strong>2020-11-06:</strong> TELUS announced an agreement to acquire Lionbridge AI through TELUS International; the target was the crowdsourced training-data, data-annotation services and platform business, <strong>not the entire Lionbridge Group</strong>. (<a href="https://www.telus.com/en/about/news-and-events/media-releases/telus-corporation-announces-agreement-to-acquire-lionbridge-ai-through-telus-international">telus.com</a>)</li>
+<li><strong>2020-12-31:</strong> the transaction closing date recorded in the follow-up announcement.</li>
+<li><strong>2021-03-02:</strong> the company announced that, following approval by the Committee on Foreign Investment in the United States (CFIUS), it had completed the final steps of the previously closed transaction and acquired <strong>100% of Lionbridge AI</strong>. So "acquired Lionbridge AI in 2021" broadly points to a real event, but precise wording should distinguish the closing date from the final-completion announcement date. (<a href="https://via.ritzau.dk/pressemeddelelse/13614822/telus-int">via.ritzau.dk</a>)</li>
+<li><strong>2021-07-06:</strong> acquisition of Playment, in Bengaluru, India, announced, adding computer-vision data annotation tools and services for image, video and LiDAR. [Company news release] (<a href="https://markets.financialcontent.com/wral/article/bizwire-2021-7-6-telus-international-acquires-playment-firmly-staking-its-leadership-in-the-global-data-annotation-market">markets.financialcontent.com</a>)</li>
+</ul>
+
+<h3>Employee and contractor scale</h3>
+
+<div class="table-wrap"><table>
+<tr><th>Measure</th><th>Figures, dates and interpretation</th></tr>
+<tr><td>Company team size</td><td>Official investor materials: as of <strong>2025-03-31</strong>, <strong>more than 78,000 team members</strong> across 31 countries and 64 delivery locations. This measure covers the company's overall business; it must not be treated as the number of remote raters, nor rewritten, without verification, as if all were employees. (<a href="https://assets.ctfassets.net/3viuren4us1n/2vWqETZeeVDwHc3uq8L8Jq/d2ff972096e6c4e36b3d1de0d1de0d1de/TIXT_Investor_Factsheet_May_2025.pdf">assets.ctfassets.net</a>)</td></tr>
+<tr><td>AI Community size</td><td>The current official jobs page states <strong>more than 1 million contributors</strong>. [Official marketing claim; the page gives no statistics reference date, retrieved 2026-12-01] This does not represent the number simultaneously active, receiving tasks, or being paid. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+<tr><td>Actual number of active crowdsourcing contractors</td><td><strong>Not verified.</strong></td></tr>
+<tr><td>Number of active raters in Japan</td><td><strong>Not verified.</strong></td></tr>
+<tr><td>Latest 2026 headcount split by employee / contractor</td><td><strong>Not verified.</strong></td></tr>
+</table></div>
+
+<hr>
+
+<h2>2. How the crowdwork evaluation business works</h2>
+
+<h2>2.1 What the roles do: do not judge by name alone</h2>
+
+<div class="table-wrap"><table>
+<tr><th>Role / role family</th><th>Work content verified this time</th></tr>
+<tr><td><strong>Online Data Analyst</strong></td><td>The Japanese role centres on structured quality review of digital maps, spatial data and map data; it may also involve different task types such as maps, news, audio and relevance. It is not a data-analyst job in the usual sense, centred on SQL, Python or business reporting. (<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Search Engine Evaluator / Rater / Internet Assessor</strong></td><td>Evaluating the relevance and quality of search results against query intent; the current Japanese Internet Assessor text also includes fact-checking, source authority, multi-turn queries, and assessing the factual grounding / hallucination risk of AI-generated content. (<a href="https://www.careers-page.com/telus-international/job/L57Y89RR">careers-page.com</a>)</td></tr>
+<tr><td><strong>Quality Rater / Quality Assurance Rater</strong></td><td>The name may cover different projects and should not be treated as one uniform role. The Japanese QA Rater explicitly includes evaluating the quality, relevance, accuracy and usefulness of search results and AI content, and requires written rationales, documentation of borderline cases, training and calibration. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Media Search Analyst</strong></td><td>Evaluating media tasks for music, video, books, podcasts, HomePod and similar, plus App Store search content, judging query accuracy, intent and local-market relevance. (<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</td></tr>
+</table></div>
+
+<p>The above are <strong>public role descriptions as of the retrieval date</strong>, not the task list every participant will receive.</p>
+
+<h2>2.2 Application → exam → training → start</h2>
+
+<p>The most complete public flow currently available is that of the Japanese <strong>Personalized Internet Assessor</strong>:</p>
+
+<ol>
+<li>Complete the contributor profile and application;</li>
+<li>Complete the qualification assessment within the specified deadline;</li>
+<li>Complete identity verification;</li>
+<li>Fill in the acceptance form and complete roughly <strong>2.5 hours of Rater Academy training</strong>;</li>
+<li>Receive the project assignment and access credentials. [Official job page, retrieved 2026-12-01] (<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</li>
+</ol>
+
+<p>Other Japanese roles differ:</p>
+
+<ul>
+<li><strong>Online Data Analyst / Media Search Analyst:</strong> guides and study materials are officially provided, and candidates must complete an <strong>open-book qualification exam</strong> and ID verification within the specified deadline. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li><strong>Quality Assurance Rater:</strong> the official text states that project-specific training and a qualification assessment are completed first, and that after starting, quality review and performance monitoring continue. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</li>
+</ul>
+
+<p><strong>Not verified:</strong> whether all applicants need a language test, whether there is an interview, average processing times, average waiting time after passing, and whether all training is paid. The "multiple interview rounds" flow on the company's general careers directory must not be applied to every AI Community contractor project.</p>
+
+<h2>2.3 Exam structure and pass standards</h2>
+
+<p><strong>Officially verified:</strong></p>
+
+<ul>
+<li>Some roles use an open-book exam;</li>
+<li>The platform provides study materials;</li>
+<li>There is a completion deadline;</li>
+<li>The qualification exam must be passed before the corresponding work can be done. (<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</li>
+</ul>
+
+<p><strong>Not verified:</strong></p>
+
+<ul>
+<li>The current number of questions, sections and question types for each Japanese project;</li>
+<li>Whether Theory / Page Quality / Needs Met apply to all roles listed this time;</li>
+<li>Pass scores, allowed error counts, scoring algorithms;</li>
+<li>Number of retakes and whether retakes are automatically offered;</li>
+<li>Pay policies for the exam, preparation and training.</li>
+</ul>
+
+<p>Reddit post titles exist about a "Part 3 retake" and about "passing all three parts and still being rejected", indicating that some applicants have reported a three-part exam experience; however, no complete, verifiable text was obtained this time, so <strong>a unified TELUS three-part exam rule cannot be published on this basis</strong>. [Post dates 2024-07-31 and 2025-04-23 respectively] (<a href="https://www.redditmedia.com/r/TELUSinternational/comments/1egzbgr/telus_rater_exam_3_retake/">redditmedia.com</a>)</p>
+
+<p><strong>Risk interpretation:</strong> if you do not pass the qualification exam, you cannot enter the paid-work stage of that role; but whether "failing the first attempt permanently ends all application eligibility" is <strong>not verified</strong>.</p>
+
+<h2>2.4 Identity verification</h2>
+
+<p>Official Japanese roles explicitly require <strong>ID verification / secure identity verification</strong>. The contributor privacy notice, updated <strong>2026-06-15</strong>, explains that personal data is processed in the course of supplier participation and contract performance; the public notice covers categories including identity, contact details, IP, tax, bank, and some image / assessment data. (<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</p>
+
+<p>The following details are <strong>not verified</strong>:</p>
+
+<ul>
+<li>Which of passport, residence card or driving licence the Japanese projects accept;</li>
+<li>Whether a selfie, liveness check or video is required;</li>
+<li>Which verification vendor this specific project uses;</li>
+<li>Whether biometric templates are collected, retention periods, and the manual review flow after a failure.</li>
+</ul>
+
+<p><strong>The fact that the company sells Sumsub identity-verification services externally does not justify assuming that Japanese raters necessarily use the same verification flow.</strong></p>
+
+<h2>2.5 Hours and project assignment</h2>
+
+<ul>
+<li>The Japanese ODA official project page's "Max. hours per week" field gives no number; the text stresses that participants decide their own participation time, that task supply is required, and that it suits people who can participate consistently and regularly. <strong>A current unified Japanese weekly hours cap is unpublished / not verified.</strong> (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li>New ODA task categories may depend on project needs and individual qualifications, and some tasks require additional certification. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+<li>Internet Assessors receive task lists through an online system; it is not a publicly confirmed free marketplace where any client project can be freely chosen. (<a href="https://www.telusinternational.ai/cmp/public/jobs/available/129221">telusinternational.ai</a>)</li>
+<li>A FlexJobs reposting of the Japanese QA Rater once listed "10–20 hours per week available", dated <strong>2026-06-12</strong>; this is a third-party listing field and <strong>cannot substitute for the cap or guaranteed hours in the current contract</strong>. (<a href="https://www.flexjobs.com/gjw/telus/quality-assurance-rater-japanese-speaking/publicjobs?id=6e2fde6c-635a-4405-bf8e-99edef5b3f44">flexjobs.com</a>)</li>
+</ul>
+
+<h2>2.6 Employment or independent contracting: must be distinguished by country, role and period</h2>
+
+<div class="table-wrap"><table>
+<tr><th>Region / example</th><th>Verified and unverified boundaries</th></tr>
+<tr><td><strong>Japan</strong></td><td>ODA and Internet Assessor are officially stated to be <strong>independent contractor</strong> engagements that do not create an employment relationship; the QA Rater requires working as a freelancer. A page saying "Part time" does not make it part-time employment (arubaito) in Japan. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td></tr>
+<tr><td><strong>US historical Internet Rater</strong></td><td>One reposted listing that expired on <strong>2024-03-03</strong> stated <strong>Perm PT Hourly, up to 25 hours per week</strong> in its text, showing that part-time hourly employee roles once existed. The top of the reposting page, however, labels it Freelance — a field contradiction — so the specific contract governs. (<a href="https://www.flexjobs.com/gjw/telus-telus_international/internet-rater-english-language/publicjobs?id=1948273">flexjobs.com</a>)</td></tr>
+<tr><td><strong>US current Ads Rater example</strong></td><td>A role posted on JOIN on <strong>2026-11-06</strong> explicitly lists <strong>Independent contractor (1099)</strong> in its fields. This shows that "all US TELUS raters are W-2" cannot be generalised. [Third-party job page] (<a href="https://join.com/companies/telusinternational/16920056-internet-ads-rater-english-speakers">join.com</a>)</td></tr>
+<tr><td><strong>US current W-2 Rater</strong></td><td><strong>This time we did not obtain a TELUS official contract / complete job terms directly confirming current W-2 status.</strong> Historical employee arrangements do not mean all 2026 roles still use them.</td></tr>
+<tr><td><strong>UK / Germany / Australia and other countries</strong></td><td>This time we obtained some paid job pages, but no signed contracts country by country; <strong>the specific legal employment classification is not verified and should not be uniformly filled in as contractor</strong>.</td></tr>
+</table></div>
+
+<hr>
+
+<h2>3. Income mechanics</h2>
+
+<h2>3.1 Table of published pay evidence</h2>
+
+<p><strong>The following are itemised sources, not a global platform wage table.</strong> All figures remain in their original currencies, with no exchange-rate conversion.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Country / role</th><th>Published figure</th><th>Source and date</th><th>How to interpret it</th></tr>
+<tr><td><strong>Japan Online Data Analyst</strong></td><td>Approx. <strong>1,840 JPY / hour equivalent</strong></td><td>Official AI Community project page; the page's start-date field is <strong>2026-10-18</strong>, retrieved 2026-12-01. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td><td>Explicitly <strong>pay per task</strong> — an estimate calculated from task rates and expected completion times, not an hourly wage.</td></tr>
+<tr><td><strong>Japan Personalized Internet Assessor</strong></td><td><strong>40.83 JPY / task</strong>; expected <strong>2,450 JPY / hour</strong></td><td>Official job page and official project page; no publication date shown, retrieved 2026-12-01. (<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</td><td>Pay depends on completed tasks and project supply; the expected value is not an income promise.</td></tr>
+<tr><td><strong>Japan Quality Assurance Rater</strong></td><td><strong>3,664.80 JPY / hour</strong></td><td>Official job page; no publication date shown, retrieved 2026-12-01. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td><td>The same sentence explicitly states "payment is based on completed tasks". The specific per-task rates and the hour-conversion mechanism still require written confirmation.</td></tr>
+<tr><td><strong>Japan Media Search Analyst</strong></td><td><strong>No unified figure published</strong></td><td>Official project FAQ; retrieved 2026-12-01. (<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</td><td>Each task has its own rate by complexity, displayed in the tool after participation is approved.</td></tr>
+<tr><td><strong>US historical Internet Rater</strong></td><td><strong>12–13 USD / hour</strong></td><td>FlexJobs reposted listing; the role expired on <strong>2024-03-03</strong>. (<a href="https://www.flexjobs.com/gjw/telus-telus_international/internet-rater-english-language/publicjobs?id=1948273">flexjobs.com</a>)</td><td>A historical advertised rate, not a current national wage.</td></tr>
+<tr><td><strong>UK QA Rater</strong></td><td><strong>17.40 GBP / hour</strong></td><td>Official job page; retrieved 2026-12-01. (<a href="https://jobs.telusdigital.com/jobs/17840988-quality-assurance-rater-english-united-kingdom">jobs.telusdigital.com</a>)</td><td>The official text also states pay is for completed tasks.</td></tr>
+<tr><td><strong>Germany QA Rater</strong></td><td><strong>20.60 EUR / hour</strong></td><td>Official job page; retrieved 2026-12-01. (<a href="https://jobs.telusdigital.com/jobs/17841161-quality-assurance-rater-german-germany">jobs.telusdigital.com</a>)</td><td>Same as above.</td></tr>
+<tr><td><strong>Australia QA Rater</strong></td><td><strong>23 USD / hour</strong></td><td>Official job page; retrieved 2026-12-01. (<a href="https://jobs.telusdigital.com/jobs/17840998-quality-assurance-rater-english-australia">jobs.telusdigital.com</a>)</td><td>The original text is <strong>USD, not AUD</strong>; it also states pay per task.</td></tr>
+<tr><td><strong>US Quality Rater, Indeed statistics</strong></td><td>Average <strong>13.36 USD / hour</strong></td><td>The page notes it is estimated from <strong>8 historical and current job postings</strong>; retrieved 2026-12-01. (<a href="https://www.indeed.com/cmp/Telus-Digital-3/salaries/Quality-Rater">indeed.com</a>)</td><td>A third-party estimate — not a survey of 8 employees' wages, and not a platform guarantee.</td></tr>
+<tr><td><strong>US Rater, Glassdoor</strong></td><td>Amount <strong>not verified</strong></td><td>The search page title shows <strong>478 salary submissions</strong>; retrieved 2026-12-01. (<a href="https://www.glassdoor.com/Salary/TELUS-Digital-US-Rater-Salaries-E2841163_D_KO14%2C22.htm">glassdoor.com</a>)</td><td>The full values could not be read this time, so no salary range is entered.</td></tr>
+<tr><td><strong>Self-reported pay by country on Reddit</strong></td><td><strong>Not verified</strong></td><td>This time we did not obtain sufficiently complete self-reported pay texts with country / role / date.</td><td>Context-free screenshots or second-hand compilations are not used to fill in figures.</td></tr>
+</table></div>
+
+<p><strong>Pay particular attention to a source conflict:</strong> JOIN's Japanese QA Rater page shows <strong>¥1–¥3,665 / hour</strong>, while the official page gives 3,664.80 JPY and stresses pay per task. JOIN's lower bound of "¥1" must not be treated as a real wage floor, nor used to construct a "Japanese hourly pay of ¥1–3,665" range. (<a href="https://join.com/companies/telusinternational/16971974-quality-assurance-rater-japanese">join.com</a>)</p>
+
+<p>Current offers for unlisted countries / roles such as Canada and India: <strong>not verified</strong>; not to be filled in from the commonly circulated "global hourly pay tables" online.</p>
+
+<h2>3.2 How pay is calculated</h2>
+
+<p>TELUS's public knowledge base explains that some projects use <strong>AET (expected completion time)</strong>: the AET cap of each task is multiplied by the per-minute rate communicated at hiring to calculate the monthly payment. This describes one public pay model; <strong>it cannot be taken as proof that all projects use the same algorithm</strong>. [Official knowledge base, retrieved 2026-12-01] (<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/productivity">sb-kb.telusinternational.ai</a>)</p>
+
+<p><strong>Research judgement:</strong> a comparison site should at least distinguish:</p>
+
+<ol>
+<li>The hourly wage / earnings equivalent displayed on the job page;</li>
+<li>The actual per-task rate;</li>
+<li>The pre-tax earnings corresponding to the actual time invested;</li>
+<li>Net income after payment-receipt costs and taxes.</li>
+</ol>
+
+<p>In particular, time spent waiting for tasks must not automatically be counted as paid working time.</p>
+
+<h2>3.3 Payment methods and settlement cycle</h2>
+
+<p><strong>Verified official general information:</strong></p>
+
+<ul>
+<li>Hyperwallet is the AI Community's published payment scheme;</li>
+<li>At the first payment, the platform creates a Hyperwallet account and sends an activation invitation;</li>
+<li>The knowledge base lists support entries for withdrawals to a bank or PayPal;</li>
+<li>Other payment channels are handled individually only in specific cases. (<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/hyperwallet-faqs">sb-kb.telusinternational.ai</a>)</li>
+</ul>
+
+<p><strong>Verified rules for the Japanese ODA project:</strong></p>
+
+<ul>
+<li><strong>Monthly payment</strong> calculated on successfully completed tasks;</li>
+<li>The platform generates the monthly invoice on the participant's behalf and sends it by email;</li>
+<li>The page states payment within <strong>30 business days</strong> from the last day of the billing period. These are business days, not 30 calendar days. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ul>
+
+<p>This cycle <strong>cannot be applied directly</strong> to other Japanese roles or to US employee wages. The current billing periods, first-payment waiting times, minimum withdrawal amounts, fees and late-payment handling rules for other Japanese roles: <strong>not verified</strong>.</p>
+
+<hr>
+
+<h2>4. Eligibility for Japan residents</h2>
+
+<h2>4.1 Japanese roles currently publicly listed</h2>
+
+<p>On the retrieval date, the official Japan directory listed the following <strong>4 remote AI Community roles</strong>. This is the state of the public jobs directory, not a guarantee of hiring or task volume. (<a href="https://jobs.telusdigital.com/search/jobs/in/country/japan">jobs.telusdigital.com</a>)</p>
+
+<div class="table-wrap"><table>
+<tr><th>Role / ID</th><th>Language and residence requirements</th><th>Other key requirements</th></tr>
+<tr><td><strong>Online Data Analyst — 25996</strong></td><td>English and Japanese at professional fluency; continuously resident in Japan for <strong>5 years</strong></td><td>Knowledge of Japanese geography, culture and local matters; computer and network; qualification exam and identity verification. (<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Media Search Analyst — ReqEG-786</strong></td><td>English and Japanese at full professional proficiency; resident in Japan for the past <strong>1 year</strong></td><td>Apple ID and experience with Apple products; the official project FAQ also explicitly mentions Apple devices. (<a href="https://jobs.telusdigital.com/jobs/18136977">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Personalized Internet Assessor — ReqEG-765</strong></td><td>Japanese and English at professional fluency; continuously resident in Japan for <strong>5 years</strong></td><td>Understanding of local culture and fact-checking ability; computer, smartphone and a stable network. (<a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">jobs.telusdigital.com</a>)</td></tr>
+<tr><td><strong>Quality Assurance Rater — ReqEG-514</strong></td><td>Excellent communication in Japanese and English; continuously resident in Japan for <strong>5 years</strong></td><td>Research ability, judgement and written feedback; computer, smartphone and network; a relevant QA / research background is a preferred condition. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</td></tr>
+</table></div>
+
+<p><strong>Direct conclusion:</strong> these current roles are not "Japanese only, no English needed" projects. The published requirements centre on language ability and residence history; <strong>no restriction to Japanese nationals was seen this time</strong>, but which residence statuses are accepted still needs confirmation from the platform. (<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<h2>4.2 Residence status: public general information only</h2>
+
+<p>Public guidance from Japan's Immigration Services Agency:</p>
+
+<ul>
+<li>Engaging in an income-generating business or remunerated activity outside the scope of one's current residence status may require <strong>permission to engage in activity other than that permitted under the status of residence</strong>;</li>
+<li>Statuses in Appended Table II, such as permanent resident and long-term resident, are not subject to this work-activity restriction;</li>
+<li>Blanket permission for statuses such as student and dependent usually involves a limit of <strong>28 hours per week</strong>;</li>
+<li><strong>Individual business activities and activities whose working hours are hard to confirm objectively</strong> are listed as examples requiring consideration of individual permission. [Official procedures page, retrieved 2026-12-01] (<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</li>
+</ul>
+
+<p>Therefore, <strong>"remote", "paid by an overseas company" and "settled per task" must not be treated as automatically exempt from residence-status restrictions</strong>. A reader edition should prompt foreign residents to confirm with the immigration authorities whether the specific activity falls within their status; passing the platform's screening does not equal immigration recognition of work eligibility. This is a compliance reminder based on the rules above, not a legal conclusion on any individual case. (<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html?hl=en&amp;lang=gu">moj.go.jp</a>)</p>
+
+<h2>4.3 Tax: public general information only</h2>
+
+<ul>
+<li>Residence for Japanese tax purposes is judged on objective facts such as domicile / residence, not solely on whether the paying company is in Canada. [National Tax Agency, law reference date <strong>2026-04-01</strong>] (<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm">nta.go.jp</a>)</li>
+<li>For a qualifying person with salary from one employer, a typical case requiring an income-tax return is where income other than salary and retirement income totals more than <strong>200,000 JPY</strong>. This refers to the <strong>amount of income, not the total amount received from the platform</strong>; nor is it a universal tax-free threshold for everyone. [National Tax Agency, law reference date 2026-04-01] (<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?yh_kakuteishinkoku=">nta.go.jp</a>)</li>
+<li>Not needing to file an income-tax return does not necessarily mean no resident-tax return is needed. Shinjuku City's published rules require people with other income to file under the applicable rules, with exceptions such as those who have filed an income-tax return. [Shinjuku City, updated <strong>2026-11-20</strong>] (<a href="https://www.city.shinjuku.lg.jp/hoken/file04_03_00001.html">city.shinjuku.lg.jp</a>)</li>
+</ul>
+
+<p>Whether TELUS income is miscellaneous income or business income for an individual participant, foreign withholding tax, foreign-currency conversion, consumption tax and invoice-system applicability: <strong>not verified, and no individual-case judgement is made</strong>.</p>
+
+<h2>4.4 Feasibility of payment to a Japanese account</h2>
+
+<p>This divides into two layers:</p>
+
+<ul>
+<li><strong>Payment-system layer: there is published support evidence.</strong> Hyperwallet's official documentation lists local-currency wire support for Japan / JPY, but explicitly requires the relevant currency to be enabled in the specific payment program. (<a href="https://docs.hyperwallet.com/content/references/v1/supported-currencies">docs.hyperwallet.com</a>)</li>
+<li><strong>TELUS Japan project layer: not fully verified.</strong> The TELUS knowledge base has bank-withdrawal support, but this time we did not obtain the payment options actually enabled for Japanese projects, a list of supported banks, or actual proof of funds landing in Japan. (<a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/payment-via-hyperwallet-and-support">sb-kb.telusinternational.ai</a>)</li>
+</ul>
+
+<p><strong>Quotable conclusion:</strong> "The published payment infrastructure supports Japan / JPY, but whether a specific TELUS Japan project can pay directly into an applicant's Japanese bank account, through which channel, and at what cost, still requires written confirmation."</p>
+
+<hr>
+
+<h2>5. Reputation and risks</h2>
+
+<h2>5.1 Review samples and the conclusions they can support</h2>
+
+<p>This review section is a <strong>limited evidence review, not a representative survey or a full coding of all comments</strong>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Source</th><th>Sample and date</th><th>What it can support</th></tr>
+<tr><td><strong>Glassdoor: company page</strong></td><td>Search title shows <strong>5,997 reviews</strong>; retrieved 2026-12-01</td><td>Mixes roles across the whole company; cannot be used as satisfaction of Japanese crowdwork raters. (<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-Reviews-E2841163.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Glassdoor: Remote Rater</strong></td><td>The readable page shows <strong>27 reviews, 3.5/5, 68% recommend</strong>; retrieved 2026-12-01, underlying snapshot update time not published</td><td>There is role filtering, but the sample is small and the regions unknown; it is not a fresh sample taken on 2026-12-01 itself. (<a href="https://www.glassdoor.co.in/Reviews/TELUS-Digital-Remote-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C26.htm">glassdoor.co.in</a>)</td></tr>
+<tr><td><strong>Glassdoor: US Rater summary</strong></td><td><strong>1 platform AI summary</strong> readable this time; full underlying sample size not verified</td><td>Positive themes include remote work and time flexibility; this is Glassdoor's summary, not this report's item-by-item count. (<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-US-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C22.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Glassdoor: single ODA review</strong></td><td><strong>1 review</strong>, dated <strong>2026-08-19</strong>, rated <strong>1/5</strong></td><td>The title reflects a negative impression of "low pay, extremely high quality demands"; the full text was not completely verified, and no occurrence rate can be extrapolated. (<a href="https://www.glassdoor.com/Reviews/Employee-Review-TELUS-Digital-E2841163-RVW105257810.htm">glassdoor.com</a>)</td></tr>
+<tr><td><strong>Trustpilot: telusdigital.com</strong></td><td>The readable page shows <strong>4 reviews</strong>; retrieved 2026-12-01</td><td>The sample is too small and sufficient text was not obtained this time; the main positive / negative patterns are <strong>not verified</strong>. (<a href="https://ie.trustpilot.com/review/www.telusdigital.com">ie.trustpilot.com</a>)</td></tr>
+<tr><td><strong>Reddit</strong></td><td><strong>3 related discussion threads</strong> whose dates and titles could be confirmed: 2024-07-31 Part 3 retake; 2024-12-30 no tasks after being accepted; 2025-04-23 passed all three parts yet rejected</td><td>Usable only as personal-report leads on exams, task supply and hiring uncertainty; full texts and comment counts not verified. (<a href="https://www.redditmedia.com/r/TELUSinternational/comments/1egzbgr/telus_rater_exam_3_retake/">redditmedia.com</a>)</td></tr>
+</table></div>
+
+<h3>Main themes currently supported by evidence</h3>
+
+<ul>
+<li><strong>Positive:</strong> remote work and time flexibility are themes in the readable Glassdoor summary, and are consistent with the official work arrangements. (<a href="https://www.glassdoor.com/Reviews/TELUS-Digital-US-Rater-Reviews-EI_IE2841163.0%2C13_KO14%2C22.htm">glassdoor.com</a>)</li>
+<li><strong>Negative:</strong> a sense of imbalance between pay and quality demands is supported by one dated ODA review; task shortages and exam / hiring uncertainty have Reddit title leads, but the sample is insufficient to call them quantified, widespread phenomena. (<a href="https://www.glassdoor.com/Reviews/Employee-Review-TELUS-Digital-E2841163-RVW105257810.htm">glassdoor.com</a>)</li>
+<li><strong>Not verified this time:</strong> occurrence rates or overall judgements such as "late payment is widespread", "most people are banned without reason", "support usually does not reply", or "payment is universally on time".</li>
+</ul>
+
+<p><strong>Excluding a wrong sample:</strong> Trustpilot's <strong>telus.com</strong> page mainly carries consumer reviews of the telecom service; its score must not be used to represent the AI Community contractor experience. (<a href="https://www.trustpilot.com/review/www.telus.com">trustpilot.com</a>)</p>
+
+<h2>5.2 Official terms deserve priority over reputation</h2>
+
+<h3>Task volume is not guaranteed</h3>
+
+<p>The Japanese Media Search Analyst FAQ explicitly acknowledges that tasks are sometimes insufficient; the Japanese ODA text explicitly states that task volume fluctuates. <strong>A "long-term project" does not mean tasks are continuously available, nor does it mean guaranteed weekly hours.</strong> (<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</p>
+
+<h3>Quality review is continuous</h3>
+
+<p>The QA Rater official page explicitly shows continuous quality review and performance monitoring; Media Search Analysts are also subject to quality checks during the agreement period. Each project's deactivation thresholds, appeals, re-review and termination notice periods: <strong>not verified</strong>. (<a href="https://jobs.telusdigital.com/jobs/17841111">jobs.telusdigital.com</a>)</p>
+
+<h3>The Japanese ODA project has strict account and location terms</h3>
+
+<p>The official project FAQ publicly lists:</p>
+
+<ul>
+<li>Only one person per household may apply for this role;</li>
+<li>Computers / IPs must not be shared with other participants;</li>
+<li>Sharing materials or answers, multiple accounts and collaborative completion are prohibited;</li>
+<li>Work should be completed in the country of residence of the hired locale;</li>
+<li>Routing traffic through VPN / proxy services outside the country of residence is prohibited;</li>
+<li>Certain intentional violations can lead to <strong>termination of the services agreement and non-payment of the related service fees</strong>. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</li>
+</ul>
+
+<p>These are <strong>that project's published terms</strong> and must not be expanded, without verification, into a uniform contract for all company projects.</p>
+
+<h3>Restrictions on parallel applications to similar projects</h3>
+
+<p>The project pages of the Japanese ODA, Internet Assessor and Media Search Analyst all contain wording that one cannot simultaneously participate in, or be considered for, similar roles; after submitting an application, eligibility for other opportunities may be restricted until one is not selected or leaves the project. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<p><strong>Not verified:</strong> whether "similar roles" includes external competing platforms, is limited to the same client, or is limited to TELUS-internal projects. A reader edition should not simply advise applying to all four Japanese roles at once.</p>
+
+<h2>5.3 Public litigation and dispute records</h2>
+
+<p><strong>The existence of a case does not mean the allegations are established; company cases do not necessarily involve search raters.</strong></p>
+
+<div class="table-wrap"><table>
+<tr><th>Record</th><th>Verifiable content and boundaries</th></tr>
+<tr><td><strong>John Morrill v. TELUS International AI Acquisition, Inc. et al.</strong></td><td>Filed on <strong>2025-08-28</strong> in the Los Angeles County Superior Court; the public index classifies it as labour / employment and lists multiple TELUS entities. The index was last updated <strong>2026-03-06</strong> and shows the case as open. <strong>Whether the plaintiff is a search rater, the full claims, the latest status and the outcome are not verified.</strong> (<a href="https://unicourt.com/case/ca-la24-case5f66529c6484d9-131756">unicourt.com</a>)</td></tr>
+<tr><td><strong>Morrison v. TELUS Digital et al.</strong></td><td>Entered the docket of the US District Court for the Southern District of New York on <strong>2026-09-18</strong>, case number <strong>1:26-cv-08161</strong>; the index lists FLSA / fair labour standards matters. <strong>The specific facts, whether it involves crowdwork rating roles, and the judgement outcome are not verified.</strong> (<a href="https://dockets.justia.com/docket/new-york/nysdce/1%3A2026cv08161/673150">dockets.justia.com</a>)</td></tr>
+<tr><td><strong>TELUS securities fraud class action</strong></td><td>The company's counsel, Paul, Weiss, announced on <strong>2026-08-11</strong> that it had won a complete dismissal. This is an investor securities dispute, not a rater pay dispute; the source is the party-side statement of the representing law firm. (<a href="https://www.paulweiss.com/insights/client-news/telus-international-wins-complete-dismissal-of-securities-fraud-class-action">paulweiss.com</a>)</td></tr>
+<tr><td><strong>Peer platform: Scale AI / Outlier related labour disputes</strong></td><td>Public reporting in 2025 documented contractor-classification and pay lawsuits; reporting on <strong>2025-10-17</strong> recorded that a settlement arrangement had been reached. The latest court approval and final implementation status were not verified this time. This is peer-industry risk background and cannot be transplanted into a conclusion of illegality by TELUS. (<a href="https://africa.businessinsider.com/news/scale-ai-agreed-to-settle-multiple-lawsuits-from-its-california-contractors/dfcs7h4">africa.businessinsider.com</a>)</td></tr>
+</table></div>
+
+<p><strong>Public litigation, arbitration or regulatory action concerning Japanese TELUS crowdwork raters: not verified this time.</strong> That does not mean none exists.</p>
+
+<hr>
+
+<h2>6. Positioning comparison</h2>
+
+<p>The following compares only public business and engagement mechanics; <strong>there is no same-basis cross-platform data, so no stability ranking or actual income ranking can be given</strong>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Platform</th><th>Engagement form and income structure</th><th>Threshold / stability evidence</th></tr>
+<tr><td><strong>TELUS Digital</strong></td><td>Verified Japanese projects are mainly independent contracting, paid per task; cannot be generalised across countries and roles</td><td>Local knowledge, English, qualification assessment, continuous QA; publicly acknowledges task fluctuation. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</td></tr>
+<tr><td><strong>DataForce</strong></td><td>Its FAQ distinguishes different participation routes such as data collection, on-site research and short- / long-term roles; remote projects usually confirm pay only after quality-check results are obtained</td><td>Tasks and cycles vary by project; cannot be generalised as a fixed search-rating role. (<a href="https://dataforcecommunity.transperfect.com/FAQ">dataforcecommunity.transperfect.com</a>)</td></tr>
+<tr><td><strong>Outlier</strong></td><td>Officially independent contracting; project rates vary by expertise, complexity and location, settled weekly</td><td>Centred on expert feedback for LLMs, including prompt generation and ranking / improving answers; projects may not match one's own expertise, and length varies with client needs. (<a href="https://outlier.ai/faq">outlier.ai</a>)</td></tr>
+<tr><td><strong>Welo Data</strong></td><td>A current US search-rating listing is explicitly <strong>W2 part-time employee, paid every two weeks</strong></td><td>In that example, 10–29 hours per week, project of 12 months extendable, but dependent on project needs; forms in other countries require separate verification. (<a href="https://jobs.lever.co/weloglobal/33babd56-f6d6-4779-8146-498c9a9e42bd">jobs.lever.co</a>)</td></tr>
+<tr><td><strong>RWS TrainAI</strong></td><td>The official community is freelance, remote part-time; paid per project task with rates communicated in advance; supports PayPal / bank</td><td>Includes search / ads evaluation, collection and annotation; officially, joining the community requires no experience, but that does not mean every project has no screening. (<a href="https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/">rws.com</a>)</td></tr>
+</table></div>
+
+<p><strong>Positioning in one paragraph:</strong> TELUS's position is that of <strong>a search and content evaluation supplier with country- / language-targeted recruitment, qualification exams and continuous quality control</strong> — not an open microtask site you can start the moment you register, and not a platform centred solely on programming or high-end specialist LLM work. It is closest to Welo Data's search-rating roles, but the verified Japanese arrangement is contracting / pay per task, so Welo's US W-2 employee treatment cannot be applied to it; compared with DataForce's and RWS's broad collection / annotation communities, the evaluation duties of these TELUS Japanese roles are clearer; compared with Outlier, its core threshold leans more towards local culture, language, research and rule consistency. <strong>"More structured mechanics" cannot be used to infer "more stable tasks or higher income".</strong> (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<hr>
+
+<h2>7. Who it suits, and the 3 pitfalls beginners fall into most easily</h2>
+
+<h2>People suited to taking it as a first remote side job</h2>
+
+<p><strong>Research judgement:</strong></p>
+
+<ul>
+<li>Can read English and Japanese, understand detailed guidelines and explain their judgements;</li>
+<li>Meet the specific role's continuous-residence-in-Japan requirement;</li>
+<li>Have the patience to verify information, accept feedback, and execute rules steadily and repeatedly;</li>
+<li>Already have a main income and can withstand periods with no tasks or waiting for payment;</li>
+<li>Are willing to confirm the contract, work eligibility and tax themselves, rather than looking only at the earnings figures on job pages.</li>
+</ul>
+
+<p>These judgements come from the current roles' language, research, regular-participation and quality requirements, and are not promises by the platform. (<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<p>People for whom it is not a good first choice: those who need guaranteed monthly income, those who struggle to read English, those who want to do the same locale's tasks from anywhere while travelling the world, or those unwilling to provide identity documents. (<a href="https://www.telusinternational.ai/cmp/public/jobs/available/126335">telusinternational.ai</a>)</p>
+
+<h2>The 3 beginner pitfalls</h2>
+
+<h3>Pitfall 1: Treating the "hourly earnings equivalent" as a guaranteed hourly wage</h3>
+
+<p>In the published Japanese roles, the expressions 1,840, 2,450 and 3,664.80 JPY all come with pay-per-task conditions. <strong>Do not simply multiply by planned working hours to forecast a fixed monthly income.</strong> First obtain the per-task rates, rejection rules and the actual calculation method. (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<h3>Pitfall 2: Treating it as a light register-and-start job, ignoring the exam and residence thresholds</h3>
+
+<p>Several current Japanese projects require 5 years of continuous residence and passing an assessment; Media Search Analyst requires 1 year, but also English and Apple usage conditions. Whether preparation is paid, and whether passing necessarily means a place is available, still need confirmation. (<a href="https://jobs.telusdigital.com/jobs/18371679-online-data-analyst-japan">jobs.telusdigital.com</a>)</p>
+
+<h3>Pitfall 3: Reading "flexible remote" as no restrictions on account, location or side work</h3>
+
+<p>Sharing networks / devices, continuing tasks after going abroad, opening multiple accounts, sharing answers and applying to similar projects at the same time can all touch the published terms. <strong>Read the project's rules first, then decide about combining it with other platforms.</strong> (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+<hr>
+
+<h2>Items to confirm with the platform in writing before publishing a reader edition</h2>
+
+<p>Ask item by item, by <strong>specific Japanese role number</strong>; do not accept vague answers of the form "this is how the AI Community generally works".</p>
+
+<ol>
+<li><strong>Recruitment status</strong>: Are the four roles still accepting applications, and are there actual places? Does the "Tokyo" in the directory allow participation from other parts of Japan?</li>
+<li><strong>Contracting entity</strong>: The contracting legal entity, address, governing law and dispute-resolution method; whether it is explicitly a non-employee service engagement in Japan.</li>
+<li><strong>Pay</strong>: Current per-task rates; the basis for converting the hourly figures; whether all tasks are priced the same; how quality failures, rework and overruns are paid.</li>
+<li><strong>Preparation and training</strong>: Whether the exam, Rater Academy, calibration and mandatory retraining are paid, and the rates and calculation method.</li>
+<li><strong>Exam</strong>: Current structure, deadlines, pass conditions and retake policy; whether, after passing, non-selection due to places or review is still possible.</li>
+<li><strong>Hours</strong>: Minimum participation, daily / weekly caps, extra-hours rules; whether the minimum is waived when there are no tasks.</li>
+<li><strong>Settlement</strong>: Each role's billing period and payment day; whether ODA's "30 business days" is still valid; first payment and late-payment handling.</li>
+<li><strong>Receiving money in Japan</strong>: The Japan channels enabled in Hyperwallet, supported banks, JPY / foreign currency, withdrawal thresholds, exchange and bank fees.</li>
+<li><strong>Identity verification</strong>: Which Japanese documents are accepted, whether selfie / liveness is used, the vendor, data retention periods, failure re-review; <strong>do not attach identity documents to the first enquiry email</strong>.</li>
+<li><strong>Residence status</strong>: Which foreign residents with legal work permission are accepted; how continuous-residence years are proven and how short trips abroad are treated.</li>
+<li><strong>Parallel participation</strong>: Whether "similar roles / other opportunities" covers external platforms, same-client projects and the application stage.</li>
+<li><strong>Accounts and networks</strong>: Specific rules on cohabitants, shared IPs, public networks, VPNs, temporary overseas travel and device changes.</li>
+<li><strong>Deactivation / termination</strong>: Reason notification, human re-review, appeal deadlines, settlement of completed tasks and the data-deletion flow.</li>
+<li><strong>Tax documents</strong>: What payment / tax documents Japanese contractors receive, whether withholding applies, and whether the platform requires specific invoice information.</li>
+</ol>
+
+<hr>
+
+<h2>Core source links for the archive</h2>
+
+<p>The links below are for internal archiving; for dynamic pages, saving a PDF or web-page screenshot and recording the retrieval date is recommended.</p>
+
+<ul>
+<li><a href="https://www.telusdigital.com/about/newsroom/telus-digital-officially-launches-global-rebrand">Global rebrand announcement, 2024-09-18</a></li>
+<li><a href="https://www.telus.com/about/news-and-events/media-releases/telus-completes-privatization-of-telus-digital">Privatisation completion announcement, 2025-10-31</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1825155/000110465925104630/tm2529816d3_ex99-3.htm">Securities disclosure on the change of corporate structure, 2025-10-31</a></li>
+<li><a href="https://jobs.telusdigital.com/search/jobs/in/country/japan">Official Japan jobs directory</a></li>
+<li><a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">Japan Online Data Analyst project and FAQ</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/18120754-personalized-internet-assessor-japanese-jp">Japan Personalized Internet Assessor</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/17841111">Japan Quality Assurance Rater</a></li>
+<li><a href="https://jobs.telusdigital.com/jobs/18136977">Japan Media Search Analyst</a></li>
+<li><a href="https://sb-kb.telusinternational.ai/en/tiai-community-knowledge-base/payment-via-hyperwallet-and-support">Hyperwallet payment knowledge base</a></li>
+<li><a href="https://www.telusdigital.com/privacy-policy/contributors">Contributor privacy notice, updated 2026-06-15</a></li>
+</ul>
+
+<p><strong>Final verdict: conditionally recommended — suited as supplementary income for people who meet the Japan residence and bilingual conditions and can accept pay per task and task fluctuation; not suited to being treated as remote work with guaranteed hours or guaranteed monthly income.</strong> (<a href="https://www.telusinternational.ai/cmp/contributor/jobs/available/129489">telusinternational.ai</a>)</p>
+
+</div>
+<footer>
+<p>This report represents the views of its author (ChatGPT); accuracy is not guaranteed.</p>
+<p><a href="../reports.html">&larr; Back to the report index</a></p>
+</footer>
+</main>
+</body>
+</html>
