@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TesterWork 深度調査レポート</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>TesterWork 深度調査レポート</h1>
+  <div class="subtitle">日本在住者のための副業リモートテストワーク評価</div>
+  <div class="meta">日付：2026年12月1日　｜　作成者：ChatGPT　｜　日本語訳版（中国語原稿より翻訳）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：<a href="chatgpt-testerwork-report-2026-12-01.zh.html">中文</a> ｜ <strong>日本語</strong> ｜ <a href="chatgpt-testerwork-report-2026-12-01.en.html">English</a></div>
+</div>
+
+<p><strong>調査截止日：2026年12月1日。</strong>以下、別途公表日を記していない資料は、いずれも今回の検索日を照査日とする。公式サイトが統計日を示していない数字は「検索時点でページに表示されていた値」にすぎず、監査を受けたリアルタイムデータではない。本レポートは公開資料に基づくものであり、<strong>実際に登録、適性検査の受検、日本での收款フロー検証は行っていない</strong>。</p>
+
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>運営会社</td><td><strong>SPA Worldwide LTD</strong>、英国会社番号 <strong>07606704</strong>。Tester Work はその運営ブランドであり、Global App Testing のプラットフォーム体系に属する。(<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</td></tr>
+<tr><td>創立</td><td>法人登録は <strong>2011年4月18日</strong>。Global App Testing／テスターコミュニティの公式な起源年は <strong>2013年</strong>。TesterWork ブランド単独のローンチ年は<strong>未確認</strong>であり、第三者資料によくある「2015年」をそのまま会社の設立年として書くべきではない。(<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td>本社</td><td>Global App Testing 公式の本社は英国ロンドン。法人登録住所は High Holborn House, 6th Floor, 52–54 High Holborn, London。(<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td>ビジネスモデル</td><td>企業向けにマネージド型のクラウドテストサービスを提供する。テスターは独立請負者としてテスト成果を提供し、プラットフォームの従業員ではない。企業側にはテストプラン／クレジット消費型の課金が存在する。(<a href="https://help.globalapptesting.com/en/articles/7873047-how-are-services-charged">help.globalapptesting.com</a>)</td></tr>
+<tr><td>受注方式</td><td><strong>マッチングによる招待が主</strong>で、公開プロジェクトへの応募入口もある。応募や関心の表明は、有償枠の獲得を意味しない。(<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</td></tr>
+<tr><td>支払方法</td><td>最新のヘルプセンターは <strong>PayPal、Upwork、Wise 経由の銀行振込</strong>を挙げる。一部の旧条項には今も前二者のみが書かれている。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/202158251-What-are-the-supported-payment-methods">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>支払周期</td><td>通常は<strong>テストサイクル終了後、最大で約2週間以内</strong>に支払われる。レポート提出後すぐに支払われるわけではなく、審査、最低支払基準、收款情報の影響も受ける。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>日本からの登録可否</td><td><strong>公開証拠は、日本居住者が応募に参加できることを支持している</strong>：公式サイトの現在のプロジェクトには Japan が明記されている。ただし、すべての日本居住者が審査を通過し、招待を受け、すべてのプロジェクトに参加できる保証はない。(<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<h2>核心的な結論</h2>
+
+<p><strong>「条件付きで推薦する」。位置づけは、試す価値のある技能型の単発副業であり、安定したリモートの兼業岗位ではない。</strong></p>
+
+<p>推薦を支持する理由は、運営法人を照査でき、プラットフォームに公開プロジェクト、研修、プロダクト更新が今もあること、そして日本が実際に募集地域に含まれていることである。推薦を制限する理由は、プラットフォームが最低プロジェクト数を保証せず、一部の仕事は承認された成果にのみ支払われ、一般の人が時間を投じても収入が得られない可能性があることである。(<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</p>
+
+<p>あなたの読者にとって最も重要な区別は「本物かどうか」ではなく、次の点である：</p>
+
+<blockquote>
+<p><strong>実際に運営されているプラットフォームであることは、安定的に稼げることと同義ではない。日本から応募できることは、日本向けプロジェクトが十分にあることと同義ではない。テストに参加することは、成果が必ず承認されることと同義ではない。</strong></p>
+</blockquote>
+
+<p>これは、その招待制、報酬規則、最低プロジェクト数の保証がないことに基づく編集上の判断である。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>一、会社、プラットフォーム、そして Applause／uTest との関係</h2>
+
+<h3>1.1 混同しやすい三つの年</h3>
+
+<div class="table-wrap"><table>
+<tr><th>時期</th><th>確認できる意味</th></tr>
+<tr><td><strong>2011年4月18日</strong></td><td>SPA Worldwide LIMITED の法人登録日。英国 Companies House は今回の照査時点で会社ステータスを <strong>Active</strong> と表示していた。(<a href="https://find-and-update.company-information.service.gov.uk/company/07606704">find-and-update.company-information.service.gov.uk</a>)</td></tr>
+<tr><td><strong>2013年</strong></td><td>Global App Testing 公式の設立年であり、TesterWork 公式がテスターコミュニティ構築の開始年とする年でもある。(<a href="https://www.globalapptesting.com/news">globalapptesting.com</a>)</td></tr>
+<tr><td><strong>2015年</strong></td><td>一部の第三者ディレクトリは TesterWork の設立をこの年とするが、今回、それがブランドのローンチ、サイトの開設、その他の出来事のいずれを指すのかを確認できる十分な一次資料は見つからなかったため、<strong>未確認</strong>とする。(<a href="https://paidtaskers.app/platforms/testerwork/">paidtaskers.app</a>)</td></tr>
+</table></div>
+
+<p>Global App Testing の公式資料は <strong>Ronald Cummings-John と Owais Peer</strong> を創業者として挙げている。ただし、創業者であることは現任の経営陣であることを意味しない。旧ウェブページのチーム名簿をそのまま現在の経営層として複製すべきではない。(<a href="https://www.globalapptesting.com/leading-quality-book">globalapptesting.com</a>)</p>
+
+<h3>1.2 Applause／uTest と：同一プラットフォームとして書かないこと</h3>
+
+<p>照査できる関係は次のとおりである：</p>
+
+<ul>
+<li><strong>TesterWork → Global App Testing／SPA Worldwide LTD</strong>：プライバシーポリシーと利用規約から直接確認できる。(<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</li>
+<li><strong>uTest → Applause 体系</strong>：uTest 公式サイトは uTest／Applause の公式ドメインとブランド表示を明示している。(<a href="https://www.utest.com/">utest.com</a>)</li>
+<li>Global App Testing 自身が Applause とのベンダー比較ページを公開し、両者を別々のサービス事業者として比較している。(<a href="https://www.globalapptesting.com/supplier-shortlists/applause-vs-global-app-testing">globalapptesting.com</a>)</li>
+</ul>
+
+<p><strong>今回、「TesterWork は uTest の分站である」あるいは「Applause が運営している」ことを裏づける一次証拠は見つからなかった。</strong> 両者は別のプラットフォームとして紹介すべきであり、アカウント、評価、適性検査、支払規則を相互に流用してはならない。</p>
+
+<h3>1.3 企業はなぜお金を払うのか、テスターはどの位置にいるのか</h3>
+
+<p>企業側が購入しているのはテストカバレッジとマネージドされた結果であり、各テスターを直接雇用することではない。Global App Testing のヘルプセンターによれば、顧客のテストプランは credits に変換でき、テストプロダクトやレポートごとに所定のクレジットが差し引かれる。他の公式ページも consumption-based pricing、すなわち使用量に応じた消費型の表現を用いている。<strong>完全な価格表、契約金額、プラットフォームの利益分配比率は、公開資料では未確認である。</strong>(<a href="https://help.globalapptesting.com/en/articles/7873047-how-are-services-charged">help.globalapptesting.com</a>)</p>
+
+<p>テスターについては、条項上<strong>独立請負者</strong>と位置づけられ、デバイス、ネットワーク、現地の税務は本人の責任であり、従業員福利も最低発注数の保証もない。したがって「英国企業の在宅雇用岗位」として包装すべきではない。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<h3>1.4 運営状態と公開規模</h3>
+
+<p>今回の照査時点では次のとおりである：</p>
+
+<div class="table-wrap"><table>
+<tr><th>指標</th><th>公式サイトの公開値</th><th>解釈上の制限</th></tr>
+<tr><td>TesterWork コミュニティ</td><td><strong>100,000+ testers</strong></td><td>公式サイトのトップページ表示。明確な統計截止日はなく、そのうち何人がアクティブで、審査を通過し、収入を得たことがあるかは示されていない。(<a href="https://testerwork.com/">testerwork.com</a>)</td></tr>
+<tr><td>Global App Testing コミュニティページ</td><td><strong>90,000+ テスター、190+ か国、200,000 台のデバイス</strong></td><td>TesterWork トップページの口径や更新時期と異なる可能性があり、合算すべきではない。(<a href="https://www.globalapptesting.com/community">globalapptesting.com</a>)</td></tr>
+<tr><td>企業チーム</td><td>公式ニュースページには <strong>100+</strong> と記載</td><td>クラウドテスターの人数ではなく、今回監査した従業員数でもない。(<a href="https://www.globalapptesting.com/news">globalapptesting.com</a>)</td></tr>
+</table></div>
+
+<p>プラットフォームには現在のプロジェクトページ、2026年11月の研修活動条項、最近の機能更新があり、継続運営の兆候は見られる。ただし、それらは財務の健全性や将来の発注量を証明するものではない。(<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>二、働き方の仕組み：一般の人は具体的にどう参加するのか</h2>
+
+<h3>2.1 登録、入門適性検査と審査</h3>
+
+<p>最新の onboarding 説明は、三つのプロフィール部分を挙げている：</p>
+
+<ol>
+<li><strong>Account Settings</strong>：氏名などの個人情報；</li>
+<li><strong>Testing Settings</strong>：経験、稼働可能時間、言語；</li>
+<li><strong>Hardware &amp; Software</strong>：テストに使えるデバイスとプラットフォーム。氏名が不完全または不正確だと、アカウント確認や支払の妨げになる可能性がある。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</li>
+</ol>
+
+<p>技術テストルートのオンライン適性検査がチェックするのは：</p>
+
+<ul>
+<li>基礎的な QA 知識；</li>
+<li>英語の文章表現；</li>
+<li>バグ報告ガイドラインの理解。</li>
+</ul>
+
+<p>公式には<strong>2回まで</strong>の試行がある。完全な問題バンク、固定の合格点、国別または全体の合格率は<strong>未確認／公開データは見つからなかった</strong>。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<p>用語の訂正も必要である：<strong>GAT は関連資料では通常 Global App Testing の略称</strong>であり、「GAT」という独立した統一名称の入門資格証明が存在する証拠は今回見つからなかった。</p>
+
+<h3>2.2 重要な新ルール：非技術ルートは不可逆の可能性がある</h3>
+
+<p>比較的新しいヘルプセンターの説明では、2回不合格になった後は：</p>
+
+<ul>
+<li><strong>45日後に再挑戦</strong>する；または</li>
+<li>フォームを記入して <strong>non-tech crowd</strong> に加わり、ユーザビリティテストのみに参加する。</li>
+</ul>
+
+<p>同ページは特に注意を促している：<strong>一度 non-tech crowd に加わると、tech crowd には戻れない。</strong> これは新規登録時に慎重に判断すべき選択であり、早く仕事を得たいからといって安易に切り替えてはならない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<p>これは「2回失敗したらもうテストの機会はない」とする一部の古い第三者記事とは異なる。推薦記事は比較的新しい公式説明に基づくべきである。(<a href="https://paidfromsurveys.com/tester-work-review">paidfromsurveys.com</a>)</p>
+
+<p>適性検査に通過した後は、公式 FAQ によればプロフィール審査に<strong>最大で2営業日</strong>かかる場合があり、追加資料があると審査は長引く。アカウントの有効化は、すぐに仕事があることを意味しない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/202131901-I-passed-the-assessment-When-will-my-account-be-updated">gathelp.zendesk.com</a>)</p>
+
+<h3>2.3 受注は自由なタスク市場ではない</h3>
+
+<p>基本的な流れは次のとおりである：</p>
+
+<p><strong>プロフィールマッチング → 招待を受ける／プロジェクトに応募 → 枠を確認 → 仕様と素材を取得 → 実施 → 提出 → 審査。</strong></p>
+
+<p>公開プロジェクトページから応募はできるが、一部のユーザビリティアンケートプロジェクトでは、テスターが自ら参加を求めることはできず、対象プロフィールに合う人だけが自動的に招待されると明記されている。多くのプロジェクトは先着順でもある。(<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<p>招待量は主に次の要因に左右される：</p>
+
+<ul>
+<li>その週の顧客需要；</li>
+<li>実際の居住地；</li>
+<li>デバイス、OS、ソフトウェア環境；</li>
+<li>技能と言語；</li>
+<li>プロジェクトが求めるユーザープロフィール；</li>
+<li>レポートの質と評価。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</li>
+</ul>
+
+<p><strong>「日本の週平均の案件数」や個人の招待頻度の分布は公開されていない。</strong> 公式サイトがプラットフォームには毎日新しいサイクルがあると述べても、それは各テスターが毎日招待を受けることを意味しない。(<a href="https://testerwork.com/">testerwork.com</a>)</p>
+
+<h3>2.4 仕事の種類と初心者にとっての意味</h3>
+
+<div class="table-wrap"><table>
+<tr><th>種類</th><th>実際の仕事</th><th>主な門槛／リスク</th></tr>
+<tr><td>機能／探索的テスト</td><td>定められた範囲内でアプリを操作し、機能上の不具合を探し、再現可能なレポートと証拠を提出する。</td><td>「使いにくいと感じた」だけではバグ報告にならない。範囲外、重複、証拠不足のレポートは承認されないことがある。(<a href="https://testerwork.com/exploratory-testing/">testerwork.com</a>)</td></tr>
+<tr><td>テストケース実行</td><td>指定された手順に沿って実際の結果と期待結果を照合し、合格、失敗、関連証拠を記録する。</td><td>機械的に見えるが、手順の漏れや合格の誤記は納品品質に影響する。(<a href="https://www.swiftsalary.com/platform/testerwork/">swiftsalary.com</a>)</td></tr>
+<tr><td>ユーザビリティテスト</td><td>体験に関する質問に答え、使いにくさ、長所と短所、具体例を述べる。</td><td>実在の人間の見解が求められる。公式は ChatGPT などのツールで回答を生成・書き換えることを禁止している。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/9573396189842-Survey-Based-Usability-Testing-Step-by-Step">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>決済フローテスト</td><td>支払情報、認証、課金、領収書、返金などの取引フローを確認する。</td><td>実際の決済手段が関わることがある。立替が必要かどうか、返金方法を事前に確認しなければならず、プラットフォームが精算してくれると勝手に想定してはならない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/33121024356754-Payment-Flow-Testing-What-You-Need-to-Know">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>KYC／本人確認テスト</td><td>本人確認フローをテストする。個人情報、身分証、顔認証が関わることがある。</td><td>プライバシーリスクは通常のソフトウェアテストより高い。日本は現在、こうした公開募集の地域に含まれている。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/33120942017170-KYC-Flow-Testing-What-you-need-to-know">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>AI アプリテスト</td><td>指定されたプロンプトと手順に沿って、回答の正確さ、口調、明快さ、内容の質を評価する。</td><td>スクリプトから安易に逸脱してはならない。短く漠然とした評価は承認されないことがあり、一部のタスクは分野知識を重視する。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/33250954736786-How-to-Test-AI-Tools-Effectively">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>Bug verification</td><td>求めに応じて、既存の問題がまだ存在するかを再検証する。</td><td>締切までに完了する必要がある。新しいバグを自由に探す仕事と理解してはならない。(<a href="https://testerwork.com/exploratory-testing/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<p><strong>初心者にはまず、実際の支払いが不要で、身分証のアップロードも不要なタスクを検討することを勧める。</strong> これは本レポートのリスク管理上の助言であり、プラットフォーム公式のプロジェクト等級ではない。</p>
+
+<h3>2.5 Academy と等級：Rated／Proven は別のプラットフォームの名称</h3>
+
+<p>TesterWork は <strong>QA Academy</strong> の開設を発表しており、コース修了証も提供している。2026年11月の活動条項では Functional、Payment、KYC などの認証名が確認できる。<strong>コース修了が招待を必ず増やすかどうか、どれだけ増えるか、すべてのプロジェクトの必須条件かどうかは未確認である。</strong>(<a href="https://changelog.testerwork.com/the-tester-work-qa-academy-is-officially-open%21-338737">changelog.testerwork.com</a>)</p>
+
+<p>あなたが挙げた <strong>Rated／Proven</strong> は、実際には <strong>uTest の公式評価説明</strong>の中に見られる名称であり、今回確認した TesterWork の等級名ではない。(<a href="https://support.utest.com/csp?id=kb_article_view&amp;sys_kb_id=80ff1f1ddb63bc10dccccf5e13961974">support.utest.com</a>)</p>
+
+<p>TesterWork の公開 Ranking Policy は次を用いている：</p>
+
+<p><strong>Bronze → Silver → Gold → Platinum → Diamond → Elite</strong></p>
+
+<p>同ページはバグの基本報酬倍率を <strong>1.0×—2.0×</strong> とし、評価は直近30日の活動に基づき毎日更新されるとしている。高い評価は追加の機会につながることがある。重複、範囲外、低品質のレポートは評価を下げる。<strong>ページには明確な版の日付がなく、具体的なプロジェクトにこれらの倍率が今も完全に適用されるかどうかは、招待とアカウントページで確認すべきである。</strong>(<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</p>
+
+<p>なお、2026年11月10日から15日の認証報酬キャンペーンはすでに終了しており、対象は記載された6か国のみで、<strong>日本は含まれていない</strong>。このキャンペーンを、日本の読者が現在受け取れる報酬として書いてはならない。(<a href="https://testerwork.com/terms-and-conditions-qa-academy-promo-nov-2026/">testerwork.com</a>)</p>
+
+<h3>2.6 降格、警告、アカウント停止</h3>
+
+<p>三つの場合を区別すべきである：</p>
+
+<ul>
+<li><strong>品質による降格</strong>：重複バグ、範囲外の問題、レポート品質の低さ。(<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</li>
+<li><strong>履行問題による警告</strong>：招待を受けておきながらテストしない、期限超過、指示なくテストアカウントを変更する、指示の実行ミス、実際の所在国とプロフィールの不一致。コミュニティポリシーによれば、警告は通常3か月後に消える。(<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</li>
+<li><strong>重大違反のリスク</strong>：複数アカウント、アカウントのなりすまし、プロフィールの偽造、機密漏洩、無許可のセキュリティ攻撃など。条項は、アカウントの終了と違反者の未払金の取消しの権利を留保している。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</li>
+</ul>
+
+<p>参加できない招待を明確に断ることは、公式によれば<strong>その後の招待機会に影響しない</strong>。「アクティブであり続ける」ために、完了できないサイクルを受けてはならない。(<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>三、収入、支払、そして「仕事のない期間」</h2>
+
+<h3>3.1 報酬の方式</h3>
+
+<div class="table-wrap"><table>
+<tr><th>方式</th><th>確認済みの規則</th></tr>
+<tr><td>承認されたバグごと</td><td>招待に単価が記載される。支払われるのは承認されたレポートのみ。同一のバグについては通常、最初の有効なレポートにのみ支払われる。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>固定のテストケース／タスク金額</td><td>招待にはテストケース完了に対する固定金額が記載されることがある。なお納品要件を満たす必要がある。「招待を受けただけでお金がもらえる」と理解してはならない。(<a href="https://testerwork.com/payment-policy/">testerwork.com</a>)</td></tr>
+<tr><td>テストサイクルごと</td><td>サイクルは仕事の組織単位であり、決済の節目でもある。すべての参加者に均一の出席費が支払われるサイクルばかりではない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>時給制</td><td><strong>プラットフォーム全体に共通する普遍的な報酬制度としては未確認</strong>。個別の評価にある「換算時給」を公式の時給として扱ってはならない。</td></tr>
+</table></div>
+
+<h3>3.2 公開単価の範囲：今回は、信頼して推薦できる統一金額範囲を確認できなかった</h3>
+
+<p>これは本レポートの重要な資料上の欠落である。</p>
+
+<p>公式ポリシーは具体的な金額をプロジェクトの招待の中に置いており、日本の初心者に適用できる統一された米ドル単価表は公開していない。第三者記事には個人の平均値、単一タスクの例、一定額未満という記述があるが、それらは同一口径の最低—最高の範囲ではなく、現在の日本向けプロジェクトを代表するものでもない。<strong>したがって本レポートは、断片的な数字をつなぎ合わせて一見精密な収入範囲を作ることはしない。</strong>(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</p>
+
+<p>公開資料で確認できるのは上記の<strong>評価倍率の範囲1.0×—2.0×</strong>のみであり、これは米ドルの単価範囲ではなく、総収入が2倍になることを意味するものでもない。(<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</p>
+
+<p>あなたの情報サイトには、次のように書くことを勧める：</p>
+
+<blockquote>
+<p>「報酬はプロジェクトによって異なり、招待に明記された承認バグの単価またはタスクの固定金額が基準となる。現時点で、日本居住者に適用できる公開の統一報酬範囲は確認できていない。」</p>
+</blockquote>
+
+<h3>3.3 支払方法、周期、最低金額</h3>
+
+<p>最新の公式 FAQ は三つの方法を挙げている：</p>
+
+<ul>
+<li>PayPal；</li>
+<li>Upwork；</li>
+<li>Bank Transfer through Wise。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/202158251-What-are-the-supported-payment-methods">gathelp.zendesk.com</a>)</li>
+</ul>
+
+<p>ここでの Wise の公式説明は、<strong>プラットフォームが Wise を通じて銀行振込で支払う</strong>というものであり、テスターが事前に Wise アカウントを開設する必要は必ずしもない。收款メールの案内に従って銀行情報を入力して受け取ることができるが、本人確認を求められる場合がある。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/31152861021714-New-Payment-Method-Wise">gathelp.zendesk.com</a>)</p>
+
+<p>通常、支払は<strong>サイクル全体の終了後約2週間以内</strong>であり、自分がタスクを終えた時点から固定のカウントダウンが始まるわけではない。公式の最低支払の説明は<strong>1回あたり最低5米ドル</strong>だが、この説明はやや古く、Wise などの新しいチャネルに追加の制限があるかどうかは改めて確認すべきである。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</p>
+
+<p>旧利用規約はさらに、Upwork 経由で募集され参加した人は Upwork で收款しなければならず、勝手に PayPal に変更できないと定めている。この制限が Wise にも及ぶかどうかは<strong>未確認</strong>である。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<h3>3.4 収入はなぜ不安定なのか。仕事のない期間はどれほど一般的か</h3>
+
+<p>確認できるのは次の点である：</p>
+
+<ol>
+<li>仕事量は顧客需要に応じて週ごとに変動する；</li>
+<li>個人が参加できるのは、デバイス、場所、技能などの条件に合うプロジェクトのみである；</li>
+<li>招待があっても枠を取り逃がすことがある；</li>
+<li>承認されるバグが見つからなければ、投じた時間に対応する報酬がないことがある；</li>
+<li>プラットフォームの条項は最低プロジェクト数を保証していない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010618240-How-to-boost-your-chances-of-getting-test-invites-at-Tester-Work">gathelp.zendesk.com</a>)</li>
+</ol>
+
+<p><strong>確認できないのは</strong>、連続して仕事がない期間の平均的な長さ、割合、中央値、そして日本居住者の状況である。「毎月何件かはある」と普遍的な事実として書いてはならない。</p>
+
+<p>公式の助言では、onboarding 完了後1週間たっても招待がなければ Zendesk に連絡してアカウントを確認できる。これは確認のための助言にすぎず、<strong>1週間以内の発注保証ではない</strong>。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>四、日本在住者への適合性：重点評価</h2>
+
+<h3>4.1 日本から参加はできるが、「日本語プロジェクトが十分にある」証拠はない</h3>
+
+<p>公式サイトの現在の本人確認プロジェクトには <strong>Japan</strong> が明記されており、これは日本居住者が参加できることの直接の証拠である。一方、同じページの AI assistant 募集国リストには<strong>日本がない</strong>。地域はプロジェクトごとに確認しなければならず、一つのプロジェクトから全体が開放されていると推論してはならない。(<a href="https://testerwork.com/current-projects/">testerwork.com</a>)</p>
+
+<p>Global App Testing の企業側は複数市場向けの機能、言語、文化テストサービスを提供しているが、今回は次を確認できなかった：</p>
+
+<ul>
+<li>現在、日本向けに特化した日本語プロジェクトの一覧；</li>
+<li>日本のプロジェクトの月間件数；</li>
+<li>日本語能力がもたらす実際の招待の増加；</li>
+<li>日本語版 onboarding または完全な日本語サポート。(<a href="https://go.globalapptesting.com/lp/app-testing">go.globalapptesting.com</a>)</li>
+</ul>
+
+<p>したがって適切な表現は次のとおりである：<strong>「日本在住であることが一部のプロジェクトの選考条件になる可能性があり、日本語能力はそのまま登録できるが、日本／日本語プロジェクトが十分にあることは約束できない。」</strong></p>
+
+<h3>4.2 居住地、国籍、年齢、税務上の身分</h3>
+
+<p>プラットフォームの条項は所在地の偽造を禁じており、コミュニティポリシーも実際の所在国とプロフィールの不一致を警告の対象としている。旅行、引っ越し、国境を越える期間中は、先にプロフィールを更新し、プロジェクトがその所在地を許可しているか確認すべきであり、VPN で地域を装ってはならない。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>利用規約は、参加者が法的に契約を結べることを求め、現地法上の未成年者を除外している。日本の成年年齢は<strong>2022年4月1日以降18歳</strong>である。情報サイトの読者に対しては、推薦対象を成人と明示し、プロジェクトや決済サービスの年齢条件も守るよう勧める。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>今回は「日本国籍でなければならない」あるいは「特定の日本の税務居住者でなければならない」という統一的なプラットフォームの門槛は見つからなかった。<strong>日本の税番号提出の具体的な要件とアカウント画面のフローは未確認</strong>であり、決済サービス自体の要件と混同してはならない。</p>
+
+<h3>4.3 日本での收款：制度上は可能、エンドツーエンドでは未検証</h3>
+
+<p><strong>PayPal の経路</strong></p>
+
+<p>PayPal 日本公式は、收款と銀行出金のサービスを提供している。銀行への出金などの場面では本人確認が必要で、海外からの收款には <strong>My Number</strong> の提出要件も関わる。氏名、住所、身分証は一致していなければならない。(<a href="https://www.paypal.com/jp/webapps/mpp/support/ekyc-personal">paypal.com</a>)</p>
+
+<p>注意点：</p>
+
+<ul>
+<li>米ドルの報酬は、市場の仲値で換算された円の純収入と等しくはない；</li>
+<li>PayPal の通貨換算には、所定の為替レート上乗せが含まれる；</li>
+<li>商品／サービスの報酬を、親族・友人間無料送金のコストで計算すべきではない。(<a href="https://www.paypal.com/jp/webapps/mpp/personal/paypal-fees">paypal.com</a>)</li>
+</ul>
+
+<p><strong>Wise 銀行振込の経路</strong></p>
+
+<p>Wise の公式資料は、日本の銀行口座へ円を送金できることを説明しており、プラットフォームも Wise 銀行振込の受取仕組みを提供している。これは日本での收款の実現可能性を支持するが、<strong>TesterWork が日本の口座に実際に提供する通貨、手数料、着金時間は今回は未検証・未確認である</strong>。(<a href="https://wise.com/help/articles/2932156/guide-to-jpy-transfers/PjtVKCYckC.csv">wise.com</a>)</p>
+
+<p>登録前にプラットフォームへ確認しておくのがよい点：</p>
+
+<ol>
+<li>日本の口座で Bank Transfer／JPY を選択できるか；</li>
+<li>プラットフォームの報酬、支払手数料、為替コストはそれぞれ誰が負担するか；</li>
+<li>銀行口座の氏名はどの書式を用いるか；</li>
+<li>收款情報の検証に失敗した場合、どう再送されるか。</li>
+</ol>
+
+<h3>4.4 在留資格：プラットフォームの登録資格より重要</h3>
+
+<p>外国籍の日本在住者にとって、<strong>登録できることは、法的に有償活動を行えることを意味しない</strong>。</p>
+
+<p>日本の入管の説明では、在留資格で許される範囲を超える収入活動には原則として事前に資格外活動許可の取得が必要であり、永住者、定住者などは同じ就労活動の制限を受けない。支払会社が海外にあるからといって、日本の在留規則の対象外だと当然に考えてはならない。(<a href="https://www.moj.go.jp/isa/applications/procedures/shikakugai_00001.html?hl=ja&amp;lang=sq">moj.go.jp</a>)</p>
+
+<p>特に留学生については、入管は、業務委託／請負の仕事は標準的な労働時間が明確でなく客観的に確認しにくい場合、<strong>個別許可</strong>が必要になることがあると明示しており、「週28時間以内」というだけで自己判断してはならない。TesterWork の成果報酬型の形態は、事前に入管へ確認する価値がある。(<a href="https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html?hl=en&amp;lang=st">moj.go.jp</a>)</p>
+
+<h3>4.5 税務と副業の申告</h3>
+
+<p>プラットフォームの条項は、現地の所得と税金の申告責任をテスターに委ねている。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<p>日本の読者は「20万円以下なら一律免税」という誤解を避けなければならない：</p>
+
+<ul>
+<li>国税庁の<strong>2026年4月1日</strong>時点の説明では、特定の条件を満たす給与所得者については、その他の所得の合計が20万円を超えると所得税の申告が発動しうる。これはすべての人に適用される免税ラインではない。(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm?awd_text_kaikei=">nta.go.jp</a>)</li>
+<li>所得税の確定申告が不要でも、住民税の申告が必要な場合がある。さいたま市の<strong>2026年4月1日</strong>更新の説明はこの点を明示しており、詳細は居住自治体に相談すべきである。(<a href="https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html">city.saitama.lg.jp</a>)</li>
+</ul>
+
+<p>承認された報酬、着金額、手数料、取引証憑を記録しておくことを勧める。所得の区分、計上時期、経費控除は、個人の状況に応じて税務当局または税理士に相談すべきである。</p>
+
+<hr>
+
+<h2>五、実際の口コミ：確認できること、できないこと</h2>
+
+<h3>5.1 証拠の境界</h3>
+
+<p>今回は Trustpilot の正しい評価対象 <strong>testers.testerwork.com</strong> を見つけ、検索時点では<strong>139件の評価</strong>が表示されていた。しかしアクセス可能な内容は、スコア、星の分布、個別コメントを完全には示していなかった。したがって：</p>
+
+<ul>
+<li><strong>Trustpilot の現在の総合スコア：未確認；</strong></li>
+<li><strong>同サイトの肯定的・否定的コメントをそれぞれ2—3件、信頼できる形で列挙することはできない。</strong></li>
+</ul>
+
+<p>他のプラットフォームのスコアを Trustpilot のものとして流用してはならず、Testerup、The Tester といった名称の似たプラットフォームを混入させてもならない。(<a href="https://www.trustpilot.com/review/testers.testerwork.com">trustpilot.com</a>)</p>
+
+<p>Reddit の検索では、信頼して引用できる元の議論を取得できなかったため、<strong>Reddit 全体の傾向と代表的なコメントは未確認</strong>である。第三者記事が「Reddit によく登場する」と主張しても、それは元の投稿を検証したことにはならない。(<a href="https://worthysidehustles.blogspot.com/2026/09/tester-work-review-legit.html">worthysidehustles.blogspot.com</a>)</p>
+
+<p>以下に列挙するのは、実際に照査できるその他の公開評価であり、ユーザーの自己申告、集約サイトの引用、研究型レビューを明確に区別する。</p>
+
+<h3>5.2 代表的な肯定的意見（三類型）</h3>
+
+<div class="table-wrap"><table>
+<tr><th>意見</th><th>出典と限界</th></tr>
+<tr><td>プロジェクトのサポートと説明が明快で、テストケースには十分な実行時間がある</td><td>Glassdoor の過去の集約ページが、複数のユーザーコメントに共通する長所として挙げている。ページは現在の日本ユーザーのサンプルではなく、評価の元の日付は完全には確認できていない。(<a href="https://www.glassdoor.co.uk/Reviews/Tester-Work-staff-Reviews-EI_IE1494825.0%2C11_KH12%2C17.htm">glassdoor.co.uk</a>)</td></tr>
+<tr><td>有用な学習教材を提供している</td><td>同じ Glassdoor 集約ページの別の肯定的意見。「教材を評価する人がいる」ことは支持できるが、すべての新人が十分な指導を受けられることの証明にはならない。(<a href="https://www.glassdoor.co.uk/Reviews/Tester-Work-staff-Reviews-EI_IE1494825.0%2C11_KH12%2C17.htm">glassdoor.co.uk</a>)</td></tr>
+<tr><td>細かい作業が好きでソフトウェアのテストを好む人には、時折の追加収入の機会になりうる</td><td>EarnWithMike／PaidFromSurveys の YouTube 紹介は、この条件付きの肯定的判断を明示し、同時にタスクの保証はないと強調している。動画の具体的な公開日は未確認であり、今回は公開説明の照査のみで、完全には視聴していない。(<a href="https://www.youtube.com/watch?v=ZdWYv4nJNFg">youtube.com</a>)</td></tr>
+</table></div>
+
+<h3>5.3 代表的な否定的意見（三類型）</h3>
+
+<div class="table-wrap"><table>
+<tr><th>意見</th><th>出典と限界</th></tr>
+<tr><td>規則を受け入れ、複数のプロジェクトに応募したのに、実際の仕事も明確な不採用通知も得られなかった</td><td>RatingFacts の集約ページに示された Aleksandr、El Ragnarrok らの自己申告。ページは相対時間で「2年前」と示すのみで、正確な公開日は未確認である。(<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</td></tr>
+<tr><td>招待における固定報酬／納品経路の理解と最終審査結果が一致せず、バグが却下されて時間を無駄にした</td><td>同じページの Khalil Bouhlal の自己申告。プロジェクトの招待、完全なテスト仕様、双方のやり取りは見ていないため、これをもってプラットフォームが悪意で支払を拒んだと判断はできない。(<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</td></tr>
+<tr><td>実際に必要な仕事は通常の製品体験テストより複雑で、報酬と投じた労力が見合わない</td><td>PaidFromSurveys の著者の明確な主観的評価。統計的な結論ではなく、日本での実測データでもない。(<a href="https://paidfromsurveys.com/tester-work-review">paidfromsurveys.com</a>)</td></tr>
+</table></div>
+
+<p>立替金の未返還や身分証／個人情報のリスクに関する重大な告発もあるが、今回は独立した裏づけ資料がない。<strong>これらはリスクのシグナルとして扱うべきであり、立証された詐欺やデータ漏洩事件として扱うべきではない。</strong>(<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</p>
+
+<h3>5.4 YouTube 全体の傾向</h3>
+
+<p>検索で見つかった YouTube コンテンツの多くは、「プラットフォームは正規か」「どう登録するか」「稼げるか」といったチュートリアルやレビューである。一部の著者は公開調査に基づくことを明示し、一部の動画は他の収益化コースの宣伝を伴う。したがって、動画タイトルの「payment proof」を検証済みの支払証拠としてそのまま扱ってはならない。(<a href="https://www.youtube.com/watch?v=0pRlRi9sRvk">youtube.com</a>)</p>
+
+<p>信頼できる形で要約できる傾向は次のとおりである：<strong>プラットフォームは実在し試す価値があるとする内容はあるが、資格審査とタスク保証のなさが強調されている。独立した長期的で日本居住者による実測証拠は不足している。</strong>「YouTuber の多数が推薦している」といった統計的な結論は出すべきではない。(<a href="https://www.youtube.com/watch?v=ZdWYv4nJNFg">youtube.com</a>)</p>
+
+<h3>5.5 最も注意を促すべき苦情のテーマ</h3>
+
+<p>現在見られる評価に繰り返し現れるのは、<strong>仕事がない／応募しても結果がない、レポートの却下、報酬条件の理解の不一致、対応の遅さ、そして実際の決済や身分情報のリスク</strong>である。苦情の種類ごとの割合を判断できる十分なデータはない。(<a href="https://ratingfacts.com/reviews/testers.testerwork.com">ratingfacts.com</a>)</p>
+
+<p>このうち、公式自身が、重複レポートは最も一般的な却下理由の一つであり、その頻度は他の単一理由のほぼ2倍であると確認している。これは「重複バグ」が周辺的な問題ではないことを示すが、すべての却下に争いがあることを意味するものではない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733519-Bug-Rejection-Reasons-How-to-Avoid-Them">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>六、条項の中でテスターに不利な要点</h2>
+
+<p>以下は公開条項のリスク要約であり、<strong>その条項が日本で執行可能かどうかについての法的意見ではない</strong>。</p>
+
+<div class="table-wrap"><table>
+<tr><th>条項の要点</th><th>一般の人への実際の影響</th></tr>
+<tr><td>最低プロジェクト数の保証はない。終了権限は広く、違反者は未払金を失うことがある</td><td>アカウントを安定した雇用契約とみなしてはならない。未決済の報酬がある場合は速やかに紛争を処理すべきである。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>顧客は成果を受領または拒否でき、プラットフォームの顧客拒否に関する免責範囲は広い</td><td>提出は支払と同義ではない。却下をめぐる紛争の処理規則は主にプラットフォームが定める。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>プラットフォームはサイト内に投稿されたコンテンツの所有を主張し、厳格な秘密保持を求める</td><td>許可なく、顧客名、スクリーンショット、バグ、テスト素材をブログやポートフォリオに入れてはならない。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+<tr><td>NDA はデータの安全性、アップロード後7日以内のテストデータの安全な削除を求め、個人のクラウドバックアップを禁じる</td><td>本機の画面録画が個人のクラウドに自動同期されること自体がリスクになりうる。証拠はプロジェクトの指示に従って扱うべきである。(<a href="https://testerwork.com/non-disclosure-agreement/">testerwork.com</a>)</td></tr>
+<tr><td>NDA は最後のテストサイクル後5年間継続し、オンライン監査／モニタリングの文言を含む</td><td>プラットフォームを離れても秘密保持義務は直ちに終わらない。具体的なモニタリングツールと範囲は未確認である。(<a href="https://testerwork.com/non-disclosure-agreement/">testerwork.com</a>)</td></tr>
+<tr><td>NDA はイングランド法とイングランドの裁判所の専属管轄を採用する</td><td>日本居住者の国境を越えた権利行使は不便でありうる。この条項は明示的に NDA に属し、他の紛争も完全に同じかどうかは未確認である。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</td></tr>
+</table></div>
+
+<p><strong>文書同士の不整合もリスクである。</strong> 旧条項は PayPal／Upwork のみを挙げ、新しいヘルプセンターは Wise を加えている。公開条項のスクリーンショットへの厳しい制限は、公式テストでスクリーンショットや動画などの証拠の提出を認める規定と併せて理解する必要がある。矛盾に直面したら、緩い方の解釈を自分で選ぶのではなく、プロジェクトマネージャーに書面で確認を取るべきである。(<a href="https://testerwork.com/terms-and-conditions/">testerwork.com</a>)</p>
+
+<hr>
+
+<h2>七、uTest、Test IO との仕組み上の位置づけ比較</h2>
+
+<p>比較は照査できる仕組みに限り、検証できない収入の高低は比較しない。</p>
+
+<div class="table-wrap"><table>
+<tr><th>次元</th><th>TesterWork</th><th>uTest</th><th>Test IO</th></tr>
+<tr><td>参加の入口</td><td>プロフィールマッチングによる招待が主で、公開プロジェクトへの応募もある。(<a href="https://testerwork.com/testing-guides-community-policy/">testerwork.com</a>)</td><td>公式サイトには Projects、Resources などの入口があり、なおプロジェクトの資格を満たす必要がある。(<a href="https://www.utest.com/">utest.com</a>)</td><td>通常のテスト入口と専用プロジェクトへの応募があり、アンケート記入は選出を保証しない。(<a href="https://academy.test.io/en/articles/6364443-project-onboarding">academy.test.io</a>)</td></tr>
+<tr><td>初心者向け訓練</td><td>技術ルートには QA／英語の適性検査があり、非技術ルートと QA Academy もある。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td><td>Academy は技能とプラットフォーム操作のコースと実践サイクルを提供する。(<a href="https://support.utest.com/csp?id=kb_article_view&amp;sysparm_article=KB0010059">support.utest.com</a>)</td><td>通常の顧客サイクルは研修の完了を求める。一部の Campaign は完全な onboarding を先に通過しなくてもよい。(<a href="https://academy.test.io/en/articles/6679816-quick-start-guide">academy.test.io</a>)</td></tr>
+<tr><td>評価の名称</td><td>Bronze から Elite まで。公開ページに報酬倍率が記載されている。(<a href="https://testerwork.com/testing-guides-ranking/">testerwork.com</a>)</td><td>Unrated から始まり、Rated、Proven、Bronze、Silver、Gold。テストの種類によって異なる等級がありうる。(<a href="https://support.utest.com/csp?id=kb_article_view&amp;sys_kb_id=80ff1f1ddb63bc10dccccf5e13961974">support.utest.com</a>)</td><td>今回は、前二者と直接対応する統一等級表を確認できなかった。</td></tr>
+<tr><td>一般の人の門槛</td><td>機能ルートは基礎的な QA と英語ライティングを必要とし、非技術ルートも有効なフィードバックを求める。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td><td>構造化された学習の入口がある。だからといって門槛がない、あるいは招待が保証されると推論はできない。(<a href="https://support.utest.com/csp?id=kb_article_view&amp;sysparm_article=KB0010059">support.utest.com</a>)</td><td>公式は事前の経験は不要とするが、研修段階は通常ルートの必要条件である。(<a href="https://academy.test.io/en/articles/6679816-quick-start-guide">academy.test.io</a>)</td></tr>
+</table></div>
+
+<p><strong>TesterWork の相対的な強み</strong>は、明確な非技術のユーザビリティルートがあり、日本の参加者を公開募集していることである。<strong>相対的な弱み</strong>は、非技術ルートの切替制限、招待の供給が制御できないこと、一部の規則ページの新旧不整合である。ここでの「強み／弱み」は上記の仕組みに基づく編集上の評価であり、ユーザーの成功率ランキングではない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>八、推薦対象、最初の収入までのタイムライン、三つの大きな落とし穴</h2>
+
+<h3>8.1 どんな人に向いているか</h3>
+
+<p>本レポートが推薦するのは次のような人である：</p>
+
+<ul>
+<li>本業の収入があり、テスト報酬を「あってもなくてもよい」補完とみなせる人；</li>
+<li>基礎的なテスト方法を学ぶ意欲があり、英語の指示を読み、レポートを明快に書ける人；</li>
+<li>細部に注意し、忍耐強く、手戻りや却下を受け入れられる人；</li>
+<li>すでに適切なデバイスを持ち、「仕事があるかもしれない」ために先行してハードウェアを買う必要のない人；</li>
+<li>在留資格、收款、税務の問題がすでに確認できている人。</li>
+</ul>
+
+<p>主な選択肢として勧めない人：</p>
+
+<ul>
+<li>安定したキャッシュフローを急ぎ必要とする人；</li>
+<li>適当に数回クリックし、一言感想を書くだけで報酬を得たい人；</li>
+<li>招待に速やかに応答できず、締切を守れない人；</li>
+<li>身分情報を一切提供したくないのに、KYC プロジェクトへの参加を予定する人；</li>
+<li>生成 AI に体験の回答を自動で代筆させたい人。</li>
+</ul>
+
+<p>以上は適合性に関する助言であり、プラットフォームの適性検査、納品、招待、本人確認プロジェクトの要件に基づくもので、個人の収入予測ではない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</p>
+
+<h3>8.2 登録から最初の収入まで：「条件付きタイムライン」しか示せない</h3>
+
+<div class="table-wrap"><table>
+<tr><th>段階</th><th>確認できる時間／現実的な制限</th></tr>
+<tr><td>登録、プロフィール記入、学習</td><td>すべての初心者に適用できる信頼できる完了所要時間はない。適性検査の前にレポートガイドを読むべきである。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>適性検査後のプロフィール審査</td><td>公式によれば最大で2営業日かかることがあり、追加資料があると長引く。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/202131901-I-passed-the-assessment-When-will-my-account-be-updated">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>招待を待ち、枠を得る</td><td><strong>信頼できる時間の上限はない</strong>。1週間招待がなければサポートに連絡できるが、その後仕事がある保証はない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733459-What-Is-the-Onboarding-Process-Like">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>実施と審査</td><td>サイクルの締切、タスクの完了状況、審査結果に依存する。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010920059-Outcomes-What-Happens-to-Your-Issue-After-Submission">gathelp.zendesk.com</a>)</td></tr>
+<tr><td>收款</td><td>通常はサイクル終了後約2週間以内。最低支払額、情報の検証、決済チャネルによって、実際に使える資金は遅れることがある。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010734739-Tester-Work-s-Payment-Policy">gathelp.zendesk.com</a>)</td></tr>
+</table></div>
+
+<p><strong>「登録後2週間で最初のお金が手に入る」とは信頼できる形で約束できない。</strong> 2週間とは主に、有効なプロジェクトを完了した後の決済時間であり、それ以前の招待待ちは完全に不確実である。</p>
+
+<h3>8.3 最も陥りやすい三つの落とし穴</h3>
+
+<p><strong>落とし穴一：選考アンケート／招待を、すでに有償の仕事を得たことと取り違える。</strong><br>
+実際の枠、タスクの種類、金額、納品条件を確認してから時間を使い始めること。関心があることは選出されたことではない。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/202024312-What-is-the-onboarding-process-like">gathelp.zendesk.com</a>)</p>
+
+<p><strong>落とし穴二：バグ探しだけに集中し、重複、範囲、証拠を確認しない。</strong><br>
+まず Tester Spec と既知の問題を読むこと。「実際に存在する不具合」でも、範囲外や重複であれば支払われないことがある。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/360010733519-Bug-Rejection-Reasons-How-to-Avoid-Them">gathelp.zendesk.com</a>)</p>
+
+<p><strong>落とし穴三：決済／身分証タスクを通常のゼロコストのテストとみなす。</strong><br>
+受ける前に、実際の課金、立替、返金の規則を確認し、身分証や顔データの用途と同意書を精査し、在留資格と收款検証の問題を先に解決すること。(<a href="https://gathelp.zendesk.com/hc/en-us/articles/33121024356754-Payment-Flow-Testing-What-You-Need-to-Know">gathelp.zendesk.com</a>)</p>
+
+<hr>
+
+<h2>九、あなたの情報サイトへの最終的な掲載助言</h2>
+
+<p>「安定した在宅ワーク募集」の欄ではなく、<strong>「仕事量を保証しない技能型副業プラットフォーム」</strong>の欄に置くことを勧める。</p>
+
+<p>次の推薦文案を採用できる：</p>
+
+<blockquote>
+<p><strong>TesterWork は、英国の SPA Worldwide LTD が運営し、Global App Testing 体系に属するクラウドテストプラットフォームであり、日本居住者が応募できる公開プロジェクトがある。テスト方法を学ぶ意欲があり、英語の説明に従って真剣に成果を提出できる人に向いているが、招待や収入は保証されない。報酬は具体的な招待と承認された成果が基準となる。実際の決済、身分証、顔認証のプロジェクトに参加する前に、資金、プライバシー、在留資格、收款条件を必ず確認すること。</strong>(<a href="https://testerwork.com/privacy-policy/">testerwork.com</a>)</p>
+</blockquote>
+
+<p><strong>正式掲載の前に、未確認の次の5点をプラットフォームへ書面で確認することを引き続き勧める：</strong></p>
+
+<ol>
+<li>日本的新規アカウントが非技術ルートを直接選択できるかどうか、および切替制限；</li>
+<li>現在も日本／日本語プロジェクトが継続して存在するかどうか；</li>
+<li>日本の銀行への Wise／JPY 收款の対応と手数料；</li>
+<li>5米ドルの支払門槛がすべての新しいチャネルに適用されるかどうか；</li>
+<li>決済テストの精算方針、本人確認プロジェクトのデータ保持と削除の規則。</li>
+</ol>
+
+<p><strong>今回の調査の主な不足</strong>は、Trustpilot の個別評価と現在のスコアを完全には照査できなかったこと、信頼できる Reddit の元投稿を取得できなかったこと、日本居住者のエンドツーエンドの実測がないこと、公開検証可能な日本のプロジェクト単価の範囲がないことである。現在の証拠は「実際に運営されており、条件付きで試せる」ことを支持するには十分だが、<strong>「日本の初心者が仕事を得やすい」あるいは「一定の金額を安定して稼げる」ことを支持するには不十分である</strong>。</p>
+
+</div>
+<footer>
+<p>※本レポートは作成者（ChatGPT）の見解であり、内容の正確性を保証するものではありません。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
