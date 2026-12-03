@@ -1,7 +1,28 @@
 {
  "artist": "FunnyKitten",
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "albums": [
+  {
+   "fk": 25,
+   "title": "午後の波止場",
+   "romaji": "Gogo no Hatoba",
+   "type": "album",
+   "release": "2026-12-03",
+   "spotify": "https://open.spotify.com/album/4tMArG9cxjAUfbMgc8RzYm",
+   "cover": "covers/fk025.jpg",
+   "status": "released",
+   "badge": "New"
+  },
+  {
+   "fk": 24,
+   "title": "潮の静けさ",
+   "romaji": "Ushio no Shizukesa",
+   "type": "album",
+   "release": "2026-12-03",
+   "spotify": "https://open.spotify.com/album/2qyj91Xrrc8rp4KC7hxjfh",
+   "cover": "covers/fk024.jpg",
+   "status": "released"
+  },
   {
    "fk": 23,
    "title": "暖炉のそば",
@@ -10,8 +31,7 @@
    "release": "2026-12-01",
    "spotify": "https://open.spotify.com/album/1TvOhU3upbBGXlFlNTRTXj",
    "cover": "covers/fk023.jpg",
-   "status": "released",
-   "badge": "New"
+   "status": "released"
   },
   {
    "fk": 22,
