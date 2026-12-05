@@ -896,15 +896,6 @@ aside.side {
 
   document.body.prepend(sitebar);
 
-  /* 明确提示：界面更新不等于数据已核验 */
-  const notice = document.createElement("div");
-  notice.className = "data-notice";
-  notice.textContent =
-    "掲載データは原稿に基づく静的情報です。" +
-    "本ページの改修では、価格・ニュース・出典の再検証を行っていません。";
-
-  headers[0]?.after(notice);
-
   /* 为原来的图标入口增加可见文字 */
   document.querySelectorAll(".side .iconlink").forEach(link => {
     const image = link.querySelector("img");
@@ -941,7 +932,7 @@ aside.side {
     svg.setAttribute("role", "img");
     svg.setAttribute(
       "aria-label",
-      "VIXの推移。掲載値は原稿に基づく未再検証のデータです。"
+      "VIXの推移"
     );
   });
 
