@@ -1336,7 +1336,7 @@
     }
     const values=BAND.map(band => {
       if (!fields.has(band.label)) throw new UserError(`「${band.label}」の行がありません。`);
-      const raw=fields.get(band.label).normalize("NFKC").replace(/\u2212/g,"-");
+      const raw=fields.get(band.label).normalize("NFKC").replace(/\u2212/g,"-").replace(/db$/i,"").trim();
       if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) {
         throw new UserError(`「${band.label}」は数値だけを入力してください。`);
       }
