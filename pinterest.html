@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Pinterest アクセス</title>
+<style>body{margin:0;background:#10141c;color:#e8ecf3;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;}
+#lock{max-width:560px;margin:18vh auto 0;padding:36px 32px;background:#171d29;border:1px solid #2a3446;border-radius:16px;text-align:center;}
+#lock h1{font-size:30px;margin:0 0 10px;} #lock p{font-size:19px;color:#aeb9c9;}
+#pw{width:88%;font-size:24px;padding:14px;border-radius:10px;border:1px solid #3a465c;background:#0d1119;color:#fff;text-align:center;}
+#btn{margin-top:16px;font-size:22px;font-weight:700;padding:13px 34px;border-radius:10px;border:0;background:#2f6fd0;color:#fff;cursor:pointer;}
+#err{color:#ff8a8a;font-size:18px;min-height:24px;margin-top:10px;}
+iframe{display:block;width:1080px;border:0;margin:0 auto;background:#fff;}</style></head>
+<body>
+<div id="lock"><h1>&#128274; Pinterest アクセス</h1><p>パスワードで保護されています</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="パスワード">
+<div><button id="btn">開く</button></div><div id="err"></div></div>
+<div id="app" style="display:none"></div>
+<script>
+const DATA = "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";
+async function unlock(pw) {
+  const raw = Uint8Array.from(atob(DATA), c => c.charCodeAt(0));
+  const salt = raw.slice(0,16), iv = raw.slice(16,28), ct = raw.slice(28);
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:250000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+  return new TextDecoder().decode(pt);
+}
+async function go(pw) {
+  try {
+    const html = await unlock(pw);
+    sessionStorage.setItem('pdld_pw', pw);
+    document.getElementById('lock').style.display = 'none';
+    const app = document.getElementById('app'); app.style.display = 'block'; app.innerHTML = html;
+    window.scrollTo(0,0);
+  } catch(e) { document.getElementById('err').textContent = 'パスワードが違います'; }
+}
+document.getElementById('btn').addEventListener('click', () => go(document.getElementById('pw').value.trim()));
+document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(e.target.value.trim()); });
+const saved = sessionStorage.getItem('pdld_pw'); if (saved) go(saved);
+</script></body></html>
