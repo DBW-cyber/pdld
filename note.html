@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>note アクセス</title>
+<style>body{margin:0;background:#10141c;color:#e8ecf3;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;}
+#lock{max-width:560px;margin:18vh auto 0;padding:36px 32px;background:#171d29;border:1px solid #2a3446;border-radius:16px;text-align:center;}
+#lock h1{font-size:30px;margin:0 0 10px;} #lock p{font-size:19px;color:#aeb9c9;}
+#pw{width:88%;font-size:24px;padding:14px;border-radius:10px;border:1px solid #3a465c;background:#0d1119;color:#fff;text-align:center;}
+#btn{margin-top:16px;font-size:22px;font-weight:700;padding:13px 34px;border-radius:10px;border:0;background:#2f6fd0;color:#fff;cursor:pointer;}
+#err{color:#ff8a8a;font-size:18px;min-height:24px;margin-top:10px;}
+iframe{display:block;width:1080px;border:0;margin:0 auto;background:#fff;}</style></head>
+<body>
+<div id="lock"><h1>&#128274; note アクセス</h1><p>パスワードで保護されています</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="パスワード">
+<div><button id="btn">開く</button></div><div id="err"></div></div>
+<div id="app" style="display:none"></div>
+<script>
+const DATA = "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";
+async function unlock(pw) {
+  const raw = Uint8Array.from(atob(DATA), c => c.charCodeAt(0));
+  const salt = raw.slice(0,16), iv = raw.slice(16,28), ct = raw.slice(28);
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:250000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+  return new TextDecoder().decode(pt);
+}
+async function go(pw) {
+  try {
+    const html = await unlock(pw);
+    sessionStorage.setItem('pdld_pw', pw);
+    document.getElementById('lock').style.display = 'none';
+    const app = document.getElementById('app'); app.style.display = 'block'; app.innerHTML = html;
+    window.scrollTo(0,0);
+  } catch(e) { document.getElementById('err').textContent = 'パスワードが違います'; }
+}
+document.getElementById('btn').addEventListener('click', () => go(document.getElementById('pw').value.trim()));
+document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(e.target.value.trim()); });
+const saved = sessionStorage.getItem('pdld_pw'); if (saved) go(saved);
+</script></body></html>
