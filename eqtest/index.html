@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#f2f2f7">
   <meta name="description" content="オンラインEQプレーヤー。10分までの音声をブラウザで調整し、24bit WAVで保存。音声はアップロードせず、端末内で処理します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="オンラインEQプレーヤー｜10分までの音声をブラウザで調整">
+  <meta property="og:title" content="おととの｜オンラインEQプレーヤー">
   <meta property="og:description" content="音声を開く、聴く、整える、WAVで保存する。音声は端末内だけで処理します。">
-  <title>オンラインEQプレーヤー｜10分までの音声をブラウザで調整</title>
+  <title>おととの｜オンラインEQプレーヤー</title>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"WebApplication",
-    "name":"オンラインEQプレーヤー",
+    "name":"おととの",
     "description":"10分までの音声を端末内で再生・調整し、24bit WAVで保存するWebアプリ。",
     "applicationCategory":"MultimediaApplication",
     "operatingSystem":"Web browser",
@@ -30,7 +30,7 @@
       --line:#e5e5ea;
       --bg:#f2f2f7;
       --surface:#fff;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",Roboto,"Noto Sans JP",Meiryo,sans-serif;
     }
     * { box-sizing:border-box; }
     html,body { margin:0; min-width:280px; }
@@ -63,7 +63,7 @@
       min-height:44px; border-radius:11px; padding:9px 14px;
     }
     .button { font-weight:600; }
-    .button.primary { background:var(--blue); color:white; border-color:var(--blue); }
+    .button.primary { background:#0064d2; color:white; border-color:var(--blue); }
     .button.full { width:100%; min-height:52px; }
     .button.secondary { background:#eaf3ff; color:#0064d2; border-color:transparent; }
     .chip[aria-pressed="true"],.slot[aria-pressed="true"] {
@@ -72,7 +72,7 @@
     .segmented { display:flex; background:#eeeef0; border-radius:11px; padding:4px; width:max-content; max-width:100%; }
     .segmented button { background:none; border:0; border-radius:8px; min-height:40px; padding:6px 18px; }
     .segmented button[aria-pressed="true"] { background:white; box-shadow:0 1px 3px #0002; font-weight:650; }
-    input[type="range"] { width:100%; accent-color:var(--blue); min-height:44px; margin:0; touch-action:none; }
+    input[type="range"] { width:100%; accent-color:var(--blue); min-height:44px; margin:0; touch-action:pan-y; }
     input[type="checkbox"] { width:25px; height:25px; accent-color:var(--blue); }
     input[type="number"],input[type="text"],select,textarea {
       border:1px solid #d1d1d6; background:#fff; color:var(--ink); border-radius:10px;
@@ -81,7 +81,7 @@
     textarea { width:100%; min-height:145px; resize:vertical; }
     .controls { display:flex; justify-content:center; align-items:center; gap:16px; margin:15px 0 6px; }
     .controls button { border:0; min-width:72px; min-height:50px; border-radius:12px; background:#f0f0f3; }
-    .controls .play { min-width:110px; min-height:64px; color:white; background:var(--blue); font-size:19px; font-weight:700; }
+    .controls .play { min-width:110px; min-height:64px; color:white; background:#0064d2; font-size:19px; font-weight:700; }
     .time { font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); }
     .volume { margin-top:17px; }
     .switchrow { margin-top:14px; }
@@ -148,7 +148,7 @@
         background:#fffffff0; border-top:1px solid var(--line); backdrop-filter:blur(12px);
       }
       .fixed-controls button { border:0; border-radius:12px; min-height:50px; min-width:70px; background:#eeeef1; }
-      .fixed-controls .play { background:var(--blue); color:white; min-width:110px; font-weight:700; }
+      .fixed-controls .play { background:#0064d2; color:white; min-width:110px; font-weight:700; }
       #ad-slot.enabled { height:50px; max-height:50px; }
     }
     @media (max-width:520px) {
@@ -165,7 +165,7 @@
 <body>
 <main>
   <header>
-    <h1>オンラインEQプレーヤー</h1>
+    <h1>おととの</h1>
     <p class="sub">開く、聴く、整える、保存する。音声は端末の外に出ません。</p>
   </header>
 
@@ -174,7 +174,7 @@
       <section class="card" aria-labelledby="openTitle">
         <h2 id="openTitle">音声を開く</h2>
         <button id="openBtn" class="button primary full" type="button" aria-label="音声ファイルを開く">ファイルを開く</button>
-        <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg" aria-label="音声ファイルを選択">
+        <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg" aria-label="音声ファイルを選択" tabindex="-1" aria-hidden="true">
         <p id="fileName" class="filename">ファイルが選ばれていません</p>
         <p id="resumeHint" class="notice hidden"></p>
         <p id="dropHint" class="hint">10分まで・WAV / MP3 / M4A / FLAC / OGG</p>
@@ -200,17 +200,17 @@
         </div>
         <div class="switchrow row between">
           <label for="eqOn">EQ オン / 原音を聴き比べる</label>
-          <input id="eqOn" type="checkbox" checked aria-label="EQオン／オフ">
+          <input id="eqOn" type="checkbox" checked>
         </div>
       </section>
 
       <section class="card" aria-labelledby="presetTitle">
         <h2 id="presetTitle">音を選ぶ</h2>
-        <div class="segmented" aria-label="プリセットの種類">
+        <div class="segmented" role="group" aria-label="プリセットの種類">
           <button id="musicTab" type="button" aria-pressed="true">音楽</button>
           <button id="voiceTab" type="button" aria-pressed="false">人声</button>
         </div>
-        <div id="presets" class="preset-list" aria-label="プリセット一覧"></div>
+        <div id="presets" class="preset-list" role="group" aria-label="プリセット一覧"></div>
         <p id="selectedPreset" class="filename" aria-live="polite">フラット</p>
         <p id="presetReason" class="reason"></p>
       </section>
@@ -227,7 +227,7 @@
         <div id="noiseExtras" class="hidden">
           <div class="row wrap" style="margin-top:12px">
             <label for="advanced">サンプルを使う</label>
-            <input id="advanced" type="checkbox" aria-label="進階ノイズ低減を使う">
+            <input id="advanced" type="checkbox">
           </div>
           <div id="sampleControls" class="hidden">
             <div class="noise-fields">
@@ -253,18 +253,18 @@
           <canvas id="curve" role="img" aria-label="EQの合成カーブと再生中の周波数表示"></canvas>
           <p class="hint">20 Hz ───── 1 kHz ───── 20 kHz</p>
         </div>
-        <div id="eqControls" class="eq-bands" aria-label="8バンドEQ"></div>
+        <div id="eqControls" class="eq-bands" role="group" aria-label="8バンドEQ"></div>
       </section>
 
       <section class="card" aria-labelledby="userTitle">
         <h2 id="userTitle">自作の音を保存</h2>
-        <div id="slots" class="slots" aria-label="自作プリセット3枠"></div>
+        <div id="slots" class="slots" role="group" aria-label="自作プリセット3枠"></div>
         <div class="two" style="margin-top:13px">
           <label class="field">名前（10文字まで）
-            <input id="userName" type="text" maxlength="10" placeholder="自作1" aria-label="自作プリセット名">
+            <input id="userName" type="text" maxlength="10" placeholder="自作1">
           </label>
           <label class="field">メモ（60文字まで）
-            <input id="userMemo" type="text" maxlength="60" placeholder="音の特徴" aria-label="自作プリセットのメモ">
+            <input id="userMemo" type="text" maxlength="60" placeholder="音の特徴">
           </label>
         </div>
         <button id="saveSlot" class="button secondary full" type="button" style="margin-top:12px">選んだ枠に保存</button>
@@ -327,7 +327,7 @@
   <div id="ad-slot" aria-label="広告枠"></div>
 </main>
 
-<div class="fixed-controls" aria-label="再生操作">
+<div class="fixed-controls" role="group" aria-label="再生操作">
   <button id="backMobile" type="button" aria-label="10秒戻る" disabled>−10秒</button>
   <button id="playMobile" class="play" type="button" aria-label="再生" disabled>▶ 再生</button>
   <button id="nextMobile" type="button" aria-label="10秒進む" disabled>＋10秒</button>
@@ -379,6 +379,8 @@
     ["lowpass",5000,0,0.71]
   ];
 
+  class UserError extends Error {}
+
   const $ = id => document.getElementById(id);
   const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
   const fmt = seconds => {
@@ -400,7 +402,8 @@
   };
   let savedSession = null;
   let file = null, decoded = null, processed = null, ctx = null, nodes = null;
-  let source = null, playing = false, startedAt = 0, playOffset = 0;
+  let source = null, sourceGain = null, playing = false, startedAt = 0, playOffset = 0;
+  let scrubbing = false, curveDirty = true;
   let busy = false, loadToken = 0, processToken = 0, profile = null;
   let receiptText = "", receiptName = "", selectedSlot = 1;
   let userSlots = [null,null,null];
@@ -486,6 +489,7 @@
 
     for (const [name,values,reason] of PRESETS[state.group]) {
       const b = createButton(name,"chip",`${name}プリセットを選ぶ`);
+      b.dataset.preset = name;
       b.setAttribute("aria-pressed",String(state.mode === "normal" && state.preset === name));
       b.disabled = busy;
       b.addEventListener("click",() => {
@@ -503,6 +507,7 @@
     }
 
     const master = createButton("マスタリング","chip","マスタリング固定レシピを適用する");
+    master.dataset.master = "1";
     master.setAttribute("aria-pressed",String(state.mode === "master"));
     master.disabled = busy;
     master.addEventListener("click",() => {
@@ -515,6 +520,16 @@
       session();
     });
     $("presets").append(master);
+  }
+
+  function updatePresetPressed() {
+    $("presets").querySelectorAll("button").forEach(b => {
+      if (b.dataset.master) {
+        b.setAttribute("aria-pressed",String(state.mode === "master"));
+      } else if (b.dataset.preset !== undefined) {
+        b.setAttribute("aria-pressed",String(state.mode === "normal" && state.preset === b.dataset.preset));
+      }
+    });
   }
 
   function buildBands() {
@@ -590,12 +605,14 @@
     if (busy || !state.eqOn || state.mode === "master") return;
     state.values[i] = value;
     state.preset = "カスタム（未保存）";
+    state.reason = "手動で調整";
     state.name = "";
     $(`band-${i}`).value = value;
     $(`band-${i}`).setAttribute("aria-valuetext",`${db(value)} dB`);
     $(`number-${i}`).value = value;
     $("selectedPreset").textContent = state.preset;
-    renderPresets();
+    $("presetReason").textContent = state.reason;
+    updatePresetPressed();
     updateFilters();
   }
 
@@ -735,10 +752,14 @@
 
   function ensureContext() {
     if (!AudioContextClass || !OfflineContextClass) {
-      throw new Error("このブラウザでは音声処理を使えません。別のブラウザで開いてください。");
+      throw new UserError("このブラウザでは音声処理を使えません。別のブラウザで開いてください。");
     }
     if (!ctx) {
       ctx = new AudioContextClass();
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      ctx.addEventListener("statechange",() => {
+        if (playing && ctx.state !== "running") pause();
+      });
       const input = ctx.createGain();
       const wet = ctx.createGain();
       const dry = ctx.createGain();
@@ -790,6 +811,7 @@
   }
 
   function updateFilters() {
+    curveDirty = true;
     if (!nodes || !ctx) return;
 
     const rows = recipe();
@@ -819,10 +841,26 @@
 
   function stopSource() {
     if (!source) return;
-    source.onended = null;
-    try { source.stop(); } catch {}
-    try { source.disconnect(); } catch {}
+    const old = source, oldGain = sourceGain;
     source = null;
+    sourceGain = null;
+    old.onended = null;
+    if (oldGain && ctx) {
+      const now = ctx.currentTime;
+      try {
+        oldGain.gain.cancelScheduledValues(now);
+        oldGain.gain.setValueAtTime(oldGain.gain.value,now);
+        oldGain.gain.linearRampToValueAtTime(0,now+0.008);
+        old.stop(now+0.012);
+      } catch {}
+      setTimeout(() => {
+        try { old.disconnect(); } catch {}
+        try { oldGain.disconnect(); } catch {}
+      },60);
+    } else {
+      try { old.stop(); } catch {}
+      try { old.disconnect(); } catch {}
+    }
   }
 
   function pause() {
@@ -845,13 +883,23 @@
     if (offset >= buffer.duration) offset = 0;
     source = ctx.createBufferSource();
     source.buffer = buffer;
-    source.connect(nodes.input);
+    sourceGain = ctx.createGain();
+    const now = ctx.currentTime;
+    sourceGain.gain.setValueAtTime(0,now);
+    sourceGain.gain.linearRampToValueAtTime(1,now+0.01);
+    source.connect(sourceGain);
+    sourceGain.connect(nodes.input);
     playOffset = clamp(offset,0,Math.max(0,buffer.duration-1/buffer.sampleRate));
     startedAt = ctx.currentTime;
     playing = true;
+    const thisSource = source, thisGain = sourceGain;
     source.onended = () => {
+      if (source !== thisSource) return;
       playing = false;
       source = null;
+      sourceGain = null;
+      try { thisSource.disconnect(); } catch {}
+      try { thisGain.disconnect(); } catch {}
       playOffset = 0;
       state.position = 0;
       syncUI();
@@ -877,7 +925,7 @@
       startSource(playOffset);
       syncUI();
     } catch (error) {
-      notice(error.message || "再生できませんでした。もう一度お試しください。","error");
+      notice(error instanceof UserError ? error.message : "再生できませんでした。もう一度お試しください。","error");
     }
   }
 
@@ -937,6 +985,9 @@
 
   async function loadFile(nextFile) {
     if (!nextFile || busy) return;
+    if (nextFile.size > 150*1024*1024) {
+      if (!confirm("大きなファイルです。処理に時間がかかり、端末によっては失敗することがあります。続けますか？")) return;
+    }
     const token = ++loadToken;
     pause();
     setBusy(true,"音声を読み込んでいます…");
@@ -944,15 +995,25 @@
       ensureContext();
       const bytes = await nextFile.arrayBuffer();
       const originalRate = sourceRate(bytes);
-      const decodeContext = new OfflineContextClass(1,1,originalRate || 48000);
-      let buffer = await decodeContext.decodeAudioData(bytes);
+      let buffer;
+      try {
+        const decodeContext = new OfflineContextClass(1,1,originalRate || 48000);
+        buffer = await decodeContext.decodeAudioData(bytes);
+      } catch (decodeError) {
+        if (originalRate && originalRate !== 48000) {
+          const retryContext = new OfflineContextClass(1,1,48000);
+          buffer = await retryContext.decodeAudioData(bytes);
+        } else {
+          throw decodeError;
+        }
+      }
       if (token !== loadToken) return;
 
       if (buffer.numberOfChannels > 2) {
-        throw new Error("モノラルまたはステレオの音声を選んでください。");
+        throw new UserError("モノラルまたはステレオの音声を選んでください。");
       }
       if (!buffer.length || !Number.isFinite(buffer.duration)) {
-        throw new Error("音声を読み込めませんでした。別のファイルをお試しください。");
+        throw new UserError("音声を読み込めませんでした。別のファイルをお試しください。");
       }
       if (buffer.duration > 600) {
         if (!confirm("この音声は10分を超えています。先頭10分だけを開きますか？")) {
@@ -1004,7 +1065,7 @@
       session();
       notice("読み込みました。再生して音を確認できます。","success");
     } catch (error) {
-      notice(error.message || "このファイルは読み込めませんでした。別のファイルをお試しください。","error");
+      notice(error instanceof UserError ? error.message : "このファイルは読み込めませんでした。別のファイルをお試しください。","error");
     } finally {
       $("fileInput").value = "";
       setBusy(false);
@@ -1191,6 +1252,7 @@
     const attack=Math.exp(-1/(sr*0.003));
     const release=Math.exp(-1/(sr*0.09));
     let gain=1,hold=0;
+    const gateData = Array.from({length:channels},(_,ch) => result.getChannelData(ch));
     for (let b=0;b<blocks;b++) {
       const loud=Math.max(envelope[b],envelope[Math.min(blocks-1,b+1)],envelope[Math.min(blocks-1,b+2)]);
       if (loud>=threshold) hold=12;
@@ -1200,7 +1262,7 @@
       for (let i=b*block;i<end;i++) {
         const coefficient=target>gain ? attack : release;
         gain=target+(gain-target)*coefficient;
-        for (let ch=0;ch<channels;ch++) result.getChannelData(ch)[i]*=gain;
+        for (let ch=0;ch<channels;ch++) gateData[ch][i]*=gain;
       }
       if (b%1024===0) await yieldUI();
     }
@@ -1222,10 +1284,10 @@
         await ctx.resume();
         startSource(offset);
       }
-    } catch {
+    } catch (error) {
       state.noise=0;
       processed=null;
-      notice("ノイズ処理ができませんでした。強さを変えて再度お試しください。元のファイルは変更されていません。","error");
+      notice(error instanceof UserError ? error.message : "ノイズ処理ができませんでした。強さを変えて再度お試しください。元のファイルは変更されていません。","error");
     } finally {
       setBusy(false);
     }
@@ -1240,7 +1302,7 @@
 
   function settingText() {
     if (state.mode==="master") {
-      throw new Error("固定レシピは8バンドのテキストに変換できません。「リンクをコピー」を使ってください。");
+      throw new UserError("固定レシピは8バンドのテキストに変換できません。「リンクをコピー」を使ってください。");
     }
     return [
       "EQ設定 v1",
@@ -1251,29 +1313,36 @@
   }
 
   function parseSettings(text) {
-    if (text.length>10000) throw new Error("設定テキストが長すぎます。");
-    const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
-    if (lines.shift()!=="EQ設定 v1") throw new Error("1行目は「EQ設定 v1」にしてください。");
+    if (text.length>10000) throw new UserError("設定テキストが長すぎます。");
+    const normKey = s => s.normalize("NFKC").replace(/\u2212/g,"-").trim().toLowerCase();
+    const canonical = new Map();
+    for (const name of ["名前","理由",...BAND.map(b=>b.label)]) canonical.set(normKey(name),name);
+    const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).map(line => line.trim()).filter(line => line);
+    if (!lines.length || lines.shift().normalize("NFKC")!=="EQ設定 v1") throw new UserError("1行目は「EQ設定 v1」にしてください。");
     const fields=new Map();
+    const seen=new Set();
     for (const line of lines) {
-      const match=line.match(/^([^:]+):\s*(.*)$/);
-      if (!match) throw new Error("「項目: 値」の書式で入力してください。");
+      const match=line.match(/^([^:：]+)[:：]\s*(.*)$/);
+      if (!match) throw new UserError("「項目: 値」の書式で入力してください。");
       const key=match[1].trim(), value=match[2].trim();
-      if (fields.has(key)) throw new Error(`「${key}」が重複しています。`);
-      if (!["名前","理由",...BAND.map(b=>b.label)].includes(key)) {
-        throw new Error(`「${key}」は設定の項目にありません。`);
+      const nk=normKey(key);
+      if (seen.has(nk)) throw new UserError(`「${key}」が重複しています。`);
+      seen.add(nk);
+      const name=canonical.get(nk);
+      if (name===undefined) {
+        throw new UserError(`「${key}」は設定の項目にありません。`);
       }
-      fields.set(key,value);
+      fields.set(name,value);
     }
     const values=BAND.map(band => {
-      if (!fields.has(band.label)) throw new Error(`「${band.label}」の行がありません。`);
-      const raw=fields.get(band.label);
+      if (!fields.has(band.label)) throw new UserError(`「${band.label}」の行がありません。`);
+      const raw=fields.get(band.label).normalize("NFKC").replace(/\u2212/g,"-");
       if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) {
-        throw new Error(`「${band.label}」は数値だけを入力してください。`);
+        throw new UserError(`「${band.label}」は数値だけを入力してください。`);
       }
       return Number(raw);
     });
-    if (!validValues(values)) throw new Error("値は−12〜＋12、0.5刻みにしてください。");
+    if (!validValues(values)) throw new UserError("値は−12〜＋12、0.5刻みにしてください。");
     return {
       values, name:(fields.get("名前") || "無名").slice(0,80),
       reason:(fields.get("理由") || "").slice(0,240), mode:"normal"
@@ -1281,7 +1350,7 @@
   }
 
   function applyImported(data) {
-    if (!validValues(data.values)) throw new Error("8バンドの値が正しくありません。");
+    if (!validValues(data.values)) throw new UserError("8バンドの値が正しくありません。");
     state.values=data.values.slice();
     state.mode=data.mode==="master" ? "master" : "normal";
     state.preset=String(data.name || "無名").slice(0,80);
@@ -1323,6 +1392,7 @@
 
   function download(blob,name) {
     const url=URL.createObjectURL(blob);
+    setTimeout(() => URL.revokeObjectURL(url),60000);
     const a=document.createElement("a");
     a.href=url;
     a.download=name;
@@ -1519,7 +1589,7 @@
     try {
       if (state.noise && !processed) await prepareNoise();
       const buffer=state.noise ? processed : decoded;
-      if (!buffer) throw new Error("ノイズ処理を完了できませんでした。");
+      if (!buffer) throw new UserError("ノイズ処理を完了できませんでした。");
       const rows=recipe(),chunkSize=Math.floor(buffer.sampleRate*30);
       let peak=0;
       for (let offset=0;offset<buffer.length;offset+=chunkSize) {
@@ -1527,7 +1597,7 @@
         const chunk=await renderChunk(buffer,rows,offset,count);
         for (const data of chunk.channels) {
           for (let i=0;i<data.length;i++) {
-            if (!Number.isFinite(data[i])) throw new Error("音声の計算を完了できませんでした。");
+            if (!Number.isFinite(data[i])) throw new UserError("音声の計算を完了できませんでした。");
             peak=Math.max(peak,Math.abs(data[i]));
           }
         }
@@ -1564,14 +1634,16 @@
         : "なし";
       const noiseDescription=!state.noise
         ? "オフ"
-        : `${state.advanced ? "進階段階（スペクトル減算＋80Hzローカット＋ゲート）" : "基礎段階（80Hzローカット＋ゲート）"}・${noiseLabel}` +
+        : `${state.advanced ? "高度な段階（スペクトル減算＋80Hzローカット＋ゲート）" : "基礎段階（80Hzローカット＋ゲート）"}・${noiseLabel}` +
           (state.advanced && state.sample ? ` / サンプル ${state.sample.start}〜${state.sample.end}秒` : "");
 
+      const dotIndex=file.name.lastIndexOf(".");
+      const extLabel=dotIndex>0 ? file.name.slice(dotIndex+1).toUpperCase() : "拡張子なし";
       receiptText=[
         "処理レシート v1",
         `元ファイル: ${file.name}`,
         `出力ファイル: ${outputName}`,
-        `処理前: ${fmt(decoded.duration)} / ${file.name.split(".").pop().toUpperCase()} / デコード後 ${decoded.sampleRate}Hz / ${decoded.numberOfChannels}ch`,
+        `処理前: ${fmt(decoded.duration)} / ${extLabel} / デコード後 ${decoded.sampleRate}Hz / ${decoded.numberOfChannels}ch`,
         `処理後: ${fmt(buffer.duration)} / WAV PCM 24bit / ${buffer.sampleRate}Hz / ${buffer.numberOfChannels}ch`,
         `プリセット: ${state.preset}（${state.group==="voice" ? "音声" : "音楽"}）`,
         `理由: ${state.reason || "記録なし"}`,
@@ -1615,19 +1687,54 @@
         $("downloadLinks").append(share);
       }
       $("exportProgress").value=100;
-      notice(`書き出しが完了しました：${outputName}`,"success");
+      notice(`書き出しが完了しました：${outputName}。自動でダウンロードが始まらない場合は、下の保存リンクを使ってください。`,"success");
       $("exportStatus").dataset.state="complete";
       session();
     } catch (error) {
       $("exportStatus").dataset.state="error";
-      notice(`${error.message || "書き出しに失敗しました。"} 元のファイルは変更されていません。もう一度お試しください。`,"error");
+      notice(error instanceof UserError
+        ? `${error.message} 元のファイルは変更されていません。もう一度お試しください。`
+        : "書き出しに失敗しました。元のファイルは変更されていません。もう一度お試しください。","error");
     } finally {
       setBusy(false);
     }
   }
 
   const canvas=$("curve"),paint=canvas.getContext("2d");
-  let curveContext=null,curveFilters=[],curveKey="";
+
+  // RBJクックブック式で双二階フィルタ1段の振幅応答（dB）を直接計算する。
+  function biquadResponseDb(type,hz,gain,q,rate,f) {
+    const w0 = 2*Math.PI*Math.min(hz,rate*0.499)/rate;
+    const w = 2*Math.PI*f/rate;
+    const cw0 = Math.cos(w0), sw0 = Math.sin(w0);
+    const alpha = sw0/(2*Math.max(q,1e-6));
+    let b0,b1,b2,a0,a1,a2;
+    if (type === "peaking") {
+      const A = Math.pow(10,gain/40);
+      b0=1+alpha*A; b1=-2*cw0; b2=1-alpha*A;
+      a0=1+alpha/A; a1=-2*cw0; a2=1-alpha/A;
+    } else if (type === "lowpass") {
+      b0=(1-cw0)/2; b1=1-cw0; b2=(1-cw0)/2;
+      a0=1+alpha; a1=-2*cw0; a2=1-alpha;
+    } else if (type === "highpass") {
+      b0=(1+cw0)/2; b1=-(1+cw0); b2=(1+cw0)/2;
+      a0=1+alpha; a1=-2*cw0; a2=1-alpha;
+    } else if (type === "lowshelf") {
+      const A = Math.pow(10,gain/40), s = 2*Math.sqrt(A)*alpha;
+      b0=A*((A+1)-(A-1)*cw0+s); b1=2*A*((A-1)-(A+1)*cw0); b2=A*((A+1)-(A-1)*cw0-s);
+      a0=(A+1)+(A-1)*cw0+s; a1=-2*((A-1)+(A+1)*cw0); a2=(A+1)+(A-1)*cw0-s;
+    } else {
+      const A = Math.pow(10,gain/40), s = 2*Math.sqrt(A)*alpha;
+      b0=A*((A+1)+(A-1)*cw0+s); b1=-2*A*((A-1)+(A+1)*cw0); b2=A*((A+1)+(A-1)*cw0-s);
+      a0=(A+1)-(A-1)*cw0+s; a1=2*((A-1)-(A+1)*cw0); a2=(A+1)-(A-1)*cw0-s;
+    }
+    const cw = Math.cos(w), cw2 = Math.cos(2*w), sw = Math.sin(w), sw2 = Math.sin(2*w);
+    const nr = b0 + b1*cw + b2*cw2, ni = -(b1*sw + b2*sw2);
+    const dr = a0 + a1*cw + a2*cw2, di = -(a1*sw + a2*sw2);
+    const mag = Math.sqrt((nr*nr + ni*ni)/Math.max(dr*dr + di*di,1e-24));
+    return 20*Math.log10(Math.max(mag,1e-12));
+  }
+
   function drawCurve() {
     if (!paint) return;
     const rect=canvas.getBoundingClientRect();
@@ -1645,7 +1752,7 @@
     const yOf=value=>top+(12-clamp(value,-12,12))/24*(bottom-top);
 
     paint.font="12px -apple-system, sans-serif";
-    paint.fillStyle="#7c8797";
+    paint.fillStyle="#5f6b7a";
     [12,6,0,-6,-12].forEach(value => {
       paint.strokeStyle=value===0 ? "#b8c7dc" : "#e4eaf3";
       paint.lineWidth=1;
@@ -1681,61 +1788,68 @@
       paint.fill();
     }
 
-    try {
-      const rows=recipe();
-      const rate=decoded?.sampleRate || 48000;
-      const key=JSON.stringify([rows,rate]);
-      if (key!==curveKey) {
-        curveContext=new OfflineContextClass(1,1,rate);
-        curveFilters=makeFilters(curveContext,rows);
-        curveKey=key;
-      }
-      const count=Math.max(2,Math.ceil(right-left));
-      const frequencies=new Float32Array(count);
-      for (let i=0;i<count;i++) frequencies[i]=Math.min(rate*0.499,20*Math.pow(1000,i/(count-1)));
-      const response=new Float64Array(count);
-      if (state.eqOn) {
-        const magnitude=new Float32Array(count),phase=new Float32Array(count);
-        for (const filter of curveFilters) {
-          filter.getFrequencyResponse(frequencies,magnitude,phase);
-          for (let i=0;i<count;i++) response[i]+=20*Math.log10(Math.max(magnitude[i],1e-12));
-        }
-      }
-      paint.strokeStyle=state.eqOn ? "#007aff" : "#a4afbc";
-      paint.lineWidth=2.4;
-      paint.beginPath();
+    const rows=recipe();
+    const rate=decoded?.sampleRate || 48000;
+    const count=Math.max(2,Math.ceil(right-left));
+    const response=new Float64Array(count);
+    if (state.eqOn) {
       for (let i=0;i<count;i++) {
-        const x=left+i/(count-1)*(right-left), y=yOf(response[i]);
-        if (i===0) paint.moveTo(x,y);
-        else paint.lineTo(x,y);
+        const f=Math.min(rate*0.499,20*Math.pow(1000,i/(count-1)));
+        let sum=0;
+        for (const [type,hz,gain,q] of rows) sum+=biquadResponseDb(type,hz,gain,q,rate,f);
+        response[i]=sum;
       }
-      paint.stroke();
-    } catch {}
+    }
+    paint.strokeStyle=state.eqOn ? "#007aff" : "#a4afbc";
+    paint.lineWidth=2.4;
+    paint.beginPath();
+    for (let i=0;i<count;i++) {
+      const x=left+i/(count-1)*(right-left), y=yOf(response[i]);
+      if (i===0) paint.moveTo(x,y);
+      else paint.lineTo(x,y);
+    }
+    paint.stroke();
   }
 
   let previousDraw=0;
   function animate(now) {
     if (now-previousDraw>=60) {
       previousDraw=now;
-      updateTime();
-      drawCurve();
       if (playing) {
+        if (!scrubbing) updateTime();
+        drawCurve();
         const mark=Math.floor(currentPosition()/5);
         if (mark!==lastPositionSave) {
           lastPositionSave=mark;
           session();
         }
+      } else if (curveDirty) {
+        curveDirty=false;
+        if (!scrubbing) updateTime();
+        drawCurve();
       }
     }
     raf=requestAnimationFrame(animate);
   }
+  window.addEventListener("resize",() => { curveDirty = true; });
 
   $("openBtn").addEventListener("click",() => $("fileInput").click());
   $("fileInput").addEventListener("change",e => loadFile(e.target.files?.[0]));
   ["playDesktop","playMobile"].forEach(id=>$(id).addEventListener("click",togglePlay));
   ["backDesktop","backMobile"].forEach(id=>$(id).addEventListener("click",()=>seekTo(currentPosition()-10)));
   ["nextDesktop","nextMobile"].forEach(id=>$(id).addEventListener("click",()=>seekTo(currentPosition()+10)));
-  $("seek").addEventListener("input",()=>seekTo(Number($("seek").value)/1000*(decoded?.duration || 0)));
+  $("seek").addEventListener("input",() => {
+    if (!decoded || busy) return;
+    scrubbing = true;
+    const seconds = clamp(Number($("seek").value)/1000*decoded.duration,0,decoded.duration);
+    if (!playing) playOffset = seconds;
+    $("currentTime").textContent = fmt(seconds);
+    $("seek").setAttribute("aria-valuetext",`${fmt(seconds)} / ${fmt(decoded.duration)}`);
+  });
+  $("seek").addEventListener("change",() => {
+    scrubbing = false;
+    seekTo(Number($("seek").value)/1000*(decoded?.duration || 0));
+  });
 
   $("volume").addEventListener("input",() => {
     state.volume=Number($("volume").value);
@@ -1787,10 +1901,10 @@
         await ctx.resume();
         startSource(offset);
       }
-    } catch {
+    } catch (error) {
       profile=null;
       processed=null;
-      notice("ノイズを取得できませんでした。短い区間で再度お試しください。","error");
+      notice(error instanceof UserError ? error.message : "ノイズを取得できませんでした。短い区間で再度お試しください。","error");
     } finally {
       setBusy(false);
     }
@@ -1915,6 +2029,7 @@
       const data=JSON.parse(decodeURIComponent(raw));
       if (data.v!==1 || !validValues(data.values)) throw new Error();
       applyImported(data);
+      history.replaceState(null,"",location.pathname + location.search);
       notice("リンクの設定を読み込みました。","success");
     } catch {
       notice("リンク内の設定を読み込めませんでした。設定の書式を確認してください。","error");
@@ -1971,7 +2086,7 @@
       ...BAND.map((band,i)=>`${band.label}: ${db(PRESETS.music[2][1][i])}`)
     ].join("\n");
     const text=[
-      "# オンラインEQプレーヤー",
+      "# おととの（オンラインEQプレーヤー）",
       "仕様 v1.3 / 実装向け補足",
       "10分までの音声を端末内で再生・調整し、24bit PCM WAVで書き出す単一HTMLアプリ。",
       "録音、切り貼り、複数トラック、アップロード、内蔵AI生成は行わない。",
