@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Mike Wilson 牛市判断调查</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #edf0f4;
+        --panel: #ffffff;
+        --panel-2: #f4f7fa;
+        --ink: #101823;
+        --ink-2: #33445a;
+        --muted: #61738a;
+        --line: #d3dce6;
+        --accent: #0e4d9e;
+        --accent-soft: #dbe8f8;
+        --good: #0d7a4c;
+        --good-bg: #e2f3ea;
+        --warn: #9a6a08;
+        --warn-bg: #f8eed3;
+        --bad: #bc2b2b;
+        --bad-bg: #fae4e4;
+        --neutral-bg: #e6ebf1;
+        --band: #0b1524;
+        --band-ink: #eef3f9;
+        --band-muted: #9db1c9;
+        --bar-other: #8fa5bd;
+        --bar-wilson: #0e4d9e;
+        --bar-actual: #101823;
+        --bar-target: #b3c3d6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0f16;
+          --panel: #131c29;
+          --panel-2: #182434;
+          --ink: #e9eff7;
+          --ink-2: #c3d2e4;
+          --muted: #8fa2ba;
+          --line: #2a3a50;
+          --accent: #6aa5ef;
+          --accent-soft: #1d3355;
+          --good: #4cc38a;
+          --good-bg: #123527;
+          --warn: #e0b34e;
+          --warn-bg: #3a2f10;
+          --bad: #f27d7d;
+          --bad-bg: #3d1a1a;
+          --neutral-bg: #223146;
+          --band: #060b13;
+          --band-ink: #eef3f9;
+          --band-muted: #93a8c2;
+          --bar-other: #5d748f;
+          --bar-wilson: #6aa5ef;
+          --bar-actual: #e9eff7;
+          --bar-target: #41597a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 56px; }
+
+      /* ---------- verdict band ---------- */
+      .band {
+        background: var(--band);
+        color: var(--band-ink);
+        padding: 40px 0 34px;
+        border-bottom: 4px solid var(--accent);
+      }
+      .band .wrap { padding-bottom: 0; }
+      .band .kicker {
+        font-size: 14px; letter-spacing: .14em; color: var(--band-muted);
+        margin: 0 0 14px; font-weight: 500;
+      }
+      .band h1 {
+        font-family: "Noto Serif SC", serif;
+        font-weight: 900;
+        font-size: clamp(28px, 5.4vw, 44px);
+        line-height: 1.3;
+        margin: 0 0 18px;
+      }
+      .band h1 .hl { color: #7fb0f2; }
+      .band .lede { font-size: 18px; line-height: 1.8; color: var(--band-ink); margin: 0 0 8px; max-width: 46em; }
+      .band .lede strong { color: #fff; }
+      .band .meta { font-size: 14px; color: var(--band-muted); margin-top: 16px; }
+
+      .keynums {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+        margin-top: 26px;
+      }
+      .keynum {
+        border: 1px solid #2b3d59; border-radius: 10px; padding: 14px 16px;
+        background: rgba(255,255,255,.03);
+      }
+      .keynum .v { font-family: "IBM Plex Mono", monospace; font-size: clamp(22px, 3.6vw, 30px); font-weight: 600; color: #fff; line-height: 1.2; }
+      .keynum .v small { font-size: 15px; color: var(--band-muted); }
+      .keynum .k { font-size: 13.5px; color: var(--band-muted); margin-top: 4px; line-height: 1.5; }
+      @media (max-width: 640px) { .keynums { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-no {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+        color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px;
+        padding: 1px 9px; white-space: nowrap; line-height: 1.6;
+      }
+      h2 {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: clamp(23px, 4vw, 30px); line-height: 1.35; margin: 0;
+      }
+      .sec-sub { color: var(--muted); font-size: 15.5px; margin: 4px 0 18px; }
+      p { margin: 0 0 14px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 22px 24px; margin-bottom: 16px;
+      }
+      .card h3 { font-size: 19px; margin: 0 0 10px; line-height: 1.45; }
+      .src { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+      .src a { color: var(--muted); }
+      blockquote {
+        margin: 14px 0; padding: 4px 0 4px 18px;
+        border-left: 3px solid var(--accent);
+        font-family: "Noto Serif SC", serif; font-size: 18px; line-height: 1.7;
+      }
+      blockquote .who { display: block; font-family: "Noto Sans SC", sans-serif; font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+      /* legs rating */
+      .legs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+      @media (max-width: 640px) { .legs { grid-template-columns: 1fr; } }
+      .leg { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+      .leg .t { font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .leg p { font-size: 15.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.7; }
+      .chip {
+        display: inline-block; font-size: 13px; font-weight: 700; line-height: 1.5;
+        padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+      }
+      .chip.good { background: var(--good-bg); color: var(--good); }
+      .chip.warn { background: var(--warn-bg); color: var(--warn); }
+      .chip.bad { background: var(--bad-bg); color: var(--bad); }
+      .chip.neutral { background: var(--neutral-bg); color: var(--ink-2); }
+      .dots { letter-spacing: 3px; font-size: 14px; color: var(--accent); margin-top: 8px; }
+      .dots .off { color: var(--line); }
+
+      /* formula */
+      .formula {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        font-size: clamp(19px, 3.4vw, 26px); margin: 6px 0 4px;
+      }
+      .formula .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; }
+      .formula .box small { display: block; font-family: "Noto Sans SC", sans-serif; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+      .formula .eq { color: var(--accent); }
+
+      .eps-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 4px; }
+      @media (max-width: 640px) { .eps-steps { grid-template-columns: 1fr; } }
+      .eps-step { background: var(--panel-2); border-radius: 10px; padding: 14px 16px; }
+      .eps-step .y { font-size: 14px; color: var(--muted); }
+      .eps-step .v { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 600; }
+      .eps-step .g { color: var(--good); font-weight: 700; font-size: 15px; }
+
+      /* timeline */
+      .tl { position: relative; margin: 8px 0 0; padding-left: 26px; }
+      .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+      .tl-item { position: relative; padding: 0 0 20px; }
+      .tl-item::before {
+        content: ""; position: absolute; left: -25px; top: 9px; width: 12px; height: 12px;
+        border-radius: 50%; background: var(--panel); border: 3px solid var(--accent);
+      }
+      .tl-item.hit::before { border-color: var(--bad); }
+      .tl-item .d { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--accent); }
+      .tl-item.hit .d { color: var(--bad); }
+      .tl-item .h { font-weight: 700; font-size: 17px; }
+      .tl-item p { font-size: 15.5px; color: var(--ink-2); margin: 2px 0 0; }
+
+      /* tables */
+      .tbl-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: 15.5px; min-width: 560px; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-size: 14px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+      td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      tr.hl-row td { background: var(--accent-soft); font-weight: 700; }
+      .verdict-cell { min-width: 108px; }
+
+      /* charts */
+      .chart-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
+      .chart-box h3 { font-size: 18px; margin: 0 0 4px; }
+      .chart-box .note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+      svg text { font-family: "Noto Sans SC", sans-serif; }
+      .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+      .legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+
+      /* calculator */
+      .calc { background: var(--panel); border: 1.5px solid var(--accent); border-radius: 12px; padding: 22px 24px; }
+      .calc .out { text-align: center; padding: 8px 0 4px; }
+      .calc .out .big { font-family: "IBM Plex Mono", monospace; font-size: clamp(40px, 8vw, 58px); font-weight: 600; line-height: 1.1; color: var(--accent); }
+      .calc .out .delta { font-size: 16px; color: var(--ink-2); margin-top: 4px; }
+      .calc .out .zone { font-weight: 700; margin-top: 2px; }
+      .ctl { margin-top: 18px; }
+      .ctl label { display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+      .ctl label .val { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+      .ctl input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+      .presets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .presets button {
+        font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+        background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px;
+      }
+      .presets button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .presets button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      ul.checks { list-style: none; margin: 0; padding: 0; }
+      ul.checks li { padding: 12px 0 12px 34px; position: relative; border-bottom: 1px solid var(--line); }
+      ul.checks li:last-child { border-bottom: none; }
+      ul.checks li::before {
+        content: ""; position: absolute; left: 2px; top: 19px; width: 16px; height: 16px;
+        border: 2px solid var(--accent); border-radius: 4px;
+      }
+      ul.checks li b { display: block; font-size: 16.5px; }
+      ul.checks li span { font-size: 15.5px; color: var(--ink-2); }
+      ol.risks { margin: 0; padding-left: 22px; }
+      ol.risks li { margin-bottom: 12px; }
+      ol.risks li b { font-size: 16.5px; }
+
+      .open-q { background: var(--panel-2); border: 1px dashed var(--muted); border-radius: 12px; padding: 18px 22px; }
+      .open-q ul { margin: 6px 0 0; padding-left: 20px; }
+      .open-q li { margin-bottom: 8px; font-size: 15.5px; }
+
+      /* 手机上把体检表堆叠成卡片，不横向滚动 */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table { min-width: 0; }
+        .tbl-wrap table, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap td { display: block; width: 100%; }
+        .tbl-wrap thead { display: none; }
+        .tbl-wrap tbody tr { padding: 14px 2px 16px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tbody tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 6px; }
+        .tbl-wrap td:first-child { font-size: 16.5px; padding-bottom: 6px; }
+        .tbl-wrap .verdict-cell { min-width: 0; padding-top: 8px; }
+      }
+
+      .sources { font-size: 14.5px; }
+      .sources li { margin-bottom: 7px; }
+      footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= 结论 ================= -->
+    <header class="band">
+      <div class="wrap">
+        <p class="kicker">调查报告 · 摩根士丹利首席美股策略师 MIKE WILSON</p>
+        <h1>「牛市要来了、标普看到 <span class="hl">8,700</span>」——<br />这个判断靠不靠谱？</h1>
+        <p class="lede">
+          结论先说：<strong>方向可以听，点位要打折。</strong>8,700 点在华尔街不算最狂野——高盛、巴克莱给了一模一样的数字，它只比 13 家大行的平均高约 200 点。但它成立的前提里，最脆弱的一条（美联储加息到 4.375% 就停手）<strong>在报告发布后三周内，先被美联储的点阵图、再被摩根士丹利自家的经济学家推翻了</strong>。按他自己的盈利数字、再打上历史常态的折扣，诚实的中枢更接近 <strong>8,200–8,500</strong>，而不是 8,700。
+        </p>
+        <div class="keynums">
+          <div class="keynum"><div class="v">8,700</div><div class="k">Wilson 的 12 个月目标（2026 年 11 月 16 日发布）</div></div>
+          <div class="keynum"><div class="v">7,047<small> 点</small></div><div class="k">标普 500 最新收盘（12 月 10 日，当日 −2.91%）</div></div>
+          <div class="keynum"><div class="v">8,508</div><div class="k">13 家大行 2027 年末目标平均值（路透 12 月 4 日汇总）</div></div>
+          <div class="keynum"><div class="v">+13.5<small>%</small></div><div class="k">他「年底 8,000 点」的说法如今需要的涨幅——只剩约 14 个交易日</div></div>
+        </div>
+        <p class="meta">调查基于摩根士丹利 2026 年 11 月 16 日原始报告文本及 30 余个公开来源，资料截至 2026 年 12 月 13 日。文中每个数字都标注了出处；查不到、说法互相矛盾的地方，单列在文末「尚未核实」一节，不替任何一方圆场。</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- 四条腿 -->
+      <section aria-labelledby="legs-h">
+        <div class="sec-head"><span class="sec-no">总评</span><h2 id="legs-h">把 8,700 拆成四条腿，逐条验</h2></div>
+        <p class="sec-sub">这个目标不是一句口号，它是四个假设叠起来的。四条腿的成色差别很大：</p>
+        <div class="legs">
+          <div class="leg">
+            <div class="t">盈利腿 <span class="chip good">相对可信</span></div>
+            <div class="dots">●●●●<span class="off">●</span></div>
+            <p>他预测 2027 年每股盈利 $420（+14%），其实<strong>低于</strong>市场共识的约 $428。激进的部分不在盈利数字本身——这一条是他整个判断里最扎实的一腿。</p>
+          </div>
+          <div class="leg">
+            <div class="t">估值腿 <span class="chip warn">脆弱</span></div>
+            <div class="dots">●●<span class="off">●●●</span></div>
+            <p>目标靠市盈率从约 18 倍回升到 19 倍。可按 2026 年盈利算，标普的盈利收益率只比 5% 的十年期国债高 <strong>0.11 个百分点</strong>——买股票的风险补偿几乎为零，倍数没有任何容错空间。</p>
+          </div>
+          <div class="leg">
+            <div class="t">利率假设 <span class="chip bad">已被削弱</span></div>
+            <div class="dots">●<span class="off">●●●●</span></div>
+            <p>他假设美联储 2027 年 3 月加到 4.375% 就停。12 月 9 日点阵图却指向 2027 年再加两次；次日<strong>摩根士丹利自己的经济学家</strong>改口为加三次、到 4.75–5.00%。而「比预期更鹰」正是他本人在报告里写明的头号风险。</p>
+          </div>
+          <div class="leg">
+            <div class="t">短期时机 <span class="chip bad">已基本落空</span></div>
+            <div class="dots">●<span class="off">●●●●</span></div>
+            <p>11 月 30 日他宣布「回调结束」，12 月 7–8 日又说年底能到 8,000 点。两天后标普跌 2.91%、跌破他自己划的 7,100–7,300 买入区。年底目标需要剩余约 14 个交易日涨 13.5%——即便没被正式撤回，实际上已经不成立。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 1 他说了什么 ================= -->
+      <section aria-labelledby="s1">
+        <div class="sec-head"><span class="sec-no">01</span><h2 id="s1">他到底说了什么</h2></div>
+        <p class="sec-sub">先把原话摆清楚，再谈可信度。以下均出自摩根士丹利 2026 年 11 月 16 日的《2027 年美股展望：中周期转型演进》（The Mid Cycle Transition Evolves）原始文本。</p>
+
+        <div class="card">
+          <h3>8,700 是怎么算出来的</h3>
+          <div class="formula">
+            <span class="box">19<small>目标市盈率（倍）</small></span>
+            <span class="eq">×</span>
+            <span class="box">$458<small>2028 年每股盈利预测</small></span>
+            <span class="eq">=</span>
+            <span class="box">8,700<small>标普 500 目标点位</small></span>
+          </div>
+          <p>注意一个关键细节：这个目标是拿<strong>2028 年</strong>的盈利乘出来的，等于提前把后年的钱算进明年的股价。发布时指数约 7,562 点（11 月 13 日收盘），对应约 15% 的上涨空间；此前他的目标是 8,000 点。</p>
+          <div class="eps-steps">
+            <div class="eps-step"><div class="y">2026 年 EPS</div><div class="v">$369</div><div class="g">同比 +34%</div></div>
+            <div class="eps-step"><div class="y">2027 年 EPS</div><div class="v">$420</div><div class="g">同比 +14%</div></div>
+            <div class="eps-step"><div class="y">2028 年 EPS</div><div class="v">$458</div><div class="g">同比 +9%</div></div>
+          </div>
+          <blockquote>
+            「盈利增长仍是我们目标的主要驱动力，估值温和扩张提供额外上行……近期回调已把市场倍数压到我们估计的公允价值之下，因此 19 倍的目标倍数并不需要苛刻的估值假设。」
+            <span class="who">——Wilson，2026 年 11 月 16 日报告原文</span>
+          </blockquote>
+          <blockquote>
+            「对我们建设性判断的主要风险，是比预期更鹰派的货币政策——无论通过政策利率还是资产负债表——导致金融条件重新收紧、压制估值倍数。」
+            <span class="who">——同一份报告。记住这句话，第 03 节要用它来对照现实</span>
+          </blockquote>
+          <p class="src">来源：摩根士丹利原始报告文本（<a href="https://www.dailyreport-ht.top/api/pdf?source=F%3A%5Cshare%5Clocal-rag%5Cextracted_text%5C2026%5C1116%5CMS_2027%20US%20Equities%20Outlook%20-%20The%20Mid%20Cycle%20Transition%20Evolves_20261116.pdf.md">转载页</a>）；涨幅与发布时点位另见 <a href="https://www.tradingview.com/news/stocktwits:2976abb70094b:0-morgan-stanley-s-mike-wilson-is-bullish-on-s-p-500-with-a-15-upside-view-for-2027/">TradingView / Stocktwits，2026-11-16</a>。</p>
+        </div>
+
+        <div class="card">
+          <h3>他的论证逻辑，四根支柱</h3>
+          <p><strong>① 「中周期转型」结束，盈利在变宽。</strong>他认为 2025 年 4 月「滚动衰退」结束后盈利复苏已经铺开：罗素 3000 成分股的中位数每股盈利增速在 15% 上下，不再只是几家巨头独舞。6 月开始的这轮回调里，约 65% 的罗素 3000 股票跌幅超过 20%，指数一度靠近他划的 7,100–7,300 支撑区——在他看来，回调「已进入最后一局」，是下一波上涨的跳板。</p>
+          <p><strong>② AI 从「烧钱」转向「见效」。</strong>44% 的标普 500 公司已能说出至少一项可量化的 AI 收益（一年前是 32%）；其中 26% 能给出可测量的财务收益（一年前 16%）。超大云厂商 2027 年资本开支约 1.6 万亿美元、2028 年约 1.8 万亿美元的假设被保留。他的框架是：2027 年将越来越成为「AI 采用者拿回报」的一年。</p>
+          <p><strong>③ 油价与利率波动帮忙。</strong>报告预期原油下跌 12–16%、布伦特到 2027 年四季度约 $75/桶，既压通胀、也利好消费股。</p>
+          <p><strong>④ 板块选择：</strong>第一名是<strong>工业</strong>（盈利修正向上、订单积压扩大、回调后估值便宜）；金融、消费可选也看好；AI「卖铲子」的超大云厂商仍有吸引力；大小盘之间保持中性。情景区间：乐观情景 10,000 点，悲观情景 6,000 点（他在后来 CNBC 访谈里把下行情景说成 6,200 点，两处数字不一致，见文末）。</p>
+          <p class="src">来源：同上原始报告；油价与板块细节另见 <a href="https://www.thestreet.com/investing/stocks/morgan-stanley-raises-sp500-2027-target">TheStreet，2026-11-16</a>；情景值见 <a href="https://www.macrostream.ai/articles/6afab685cdb682e4b8689a82">Macrostream 汇总</a>。</p>
+        </div>
+
+        <div class="card">
+          <h3>发布之后，他还在不断加码——然后市场给了回应</h3>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="d">2026-10-25 前后</div>
+              <div class="h">预热：「回调进入最后一局」</div>
+              <p>同时警告半导体还可能再跌最多 15%；年底目标当时为 8,000 点。11 月 9 日他重复了这一说法，并给出 7,100–7,300 的区间。</p>
+            </div>
+            <div class="tl-item">
+              <div class="d">2026-11-16</div>
+              <div class="h">正式发布：目标上调至 8,700</div>
+              <p>配套的全球策略报告（11 月 15 日）把全球股票上调至「最大超配」，标题就叫《拥抱风险》（Embracing Risk）。</p>
+            </div>
+            <div class="tl-item">
+              <div class="d">2026-11-30</div>
+              <div class="h">宣布「回调已经结束，牛市下一程开始」</div>
+              <p>依据：11 月 20 日收盘 6,910 点出现投降式抛售，他的情绪指标跌到 −1.6、VIX 约 36、对冲基金杠杆接近历史低位；他称在低点时市场定价的是 2027 年盈利 −6%，而他的预测是 +14%。半导体回调被他首次宣布「完成」，「新鲜资金买入名单」集中加了芯片、存储和电力基础设施。</p>
+            </div>
+            <div class="tl-item">
+              <div class="d">2026-12-02</div>
+              <div class="h">CNBC：「现在可以重新进取了」</div>
+              <p>他警告：等美联储把话说透再动手，「就太晚了」。</p>
+            </div>
+            <div class="tl-item">
+              <div class="d">2026-12-07 / 12-08</div>
+              <div class="h">加码到最高点：12 月议息是「最后的扫清事件」</div>
+              <p>7 日报告与播客称回调结束、议息后将逆转悲观情绪、点燃年底行情，决议当天若先跌他会买；年底目标维持 8,000 点（新高），2027 年末 8,700。8 日上 CNBC 称「一个新的周期性牛市已在 11 月开启」；另一段 9 日见报的访谈里，他说若市场提前交易美联储转向，8,700 最快 2027 年 6 月就能到，下行情景 6,200 点的前提是「AI 交易彻底崩塌 + 衰退」，属尾部风险。</p>
+            </div>
+            <div class="tl-item hit">
+              <div class="d">2026-12-09</div>
+              <div class="h">美联储加息 25 个基点，且点阵图比他预想的鹰得多</div>
+              <p>利率升至 4.00–4.25%，12 位委员全票通过。2027 年点阵图<strong>中位数升至 4.6%</strong>（比 9 月高 50 个基点），意味着 2027 年还要再加约两次；18 位官员中 17 位认为至少加两次，8 位认为加三次。当天指数盘中一度跌 1.4%，40 分钟内拉回、收盘基本持平（7,258 点）——这一天本身，站在他那边。</p>
+            </div>
+            <div class="tl-item hit">
+              <div class="d">2026-12-10</div>
+              <div class="h">坏消息在 24 小时内连环兑现：自家经济学家改口、指数大跌 2.91%</div>
+              <p>摩根士丹利经济学家把预测改为 2027 年 1、3、4 月<strong>连续加息三次</strong>至 4.75–5.00%。前一天（12 月 9 日）AI 基础设施公司 Nscale 已因融资未落实，暂停其与 Anthropic 约 446–450 亿美元算力协议对应的 Monarch 数据中心园区——这条消息与鹰派点阵图一起，成为次日大跌的被点名驱动因素。12 月 10 日标普收跌至 7,046.57 点，跌破 7,100–7,300 支撑区下沿，较 10 月 6 日的历史高点 7,818.93 回落 9.9%。</p>
+            </div>
+          </div>
+          <p class="src">来源：11 月 30 日表态见 <a href="https://unbiasedheadlines.com/article/morgan-stanleys-wilson-declares-sp-500-correction-over-keeps-8700-target">Unbiased Headlines</a> 及 <a href="https://lite.dailyadvent.com/detail/1fed59f0261201en_in?uid=f4cf24beecf1f729343e6d30f8877803&country=in&language=en&category=politics&page=12">Daily Advent 转载</a>；12 月 7 日报告见 <a href="https://unusualwhales.com/news/morgan-stanley-mike-wilson-correction-over-fed-year-end-rally">Unusual Whales，2026-12-09</a>；12 月 8 日 CNBC 发言见 <a href="https://www.webull.com/news/16063422859576320">Webull / Benzinga</a>；「最快 6 月到 8,700」见 <a href="https://www.tradingview.com/news/stocktwits:325bb828f094b:0-s-p-500-2027-outlook-morgan-stanley-sees-8-700-wells-fargo-says-earnings-must-justify-stock-valuations/">TradingView / Stocktwits，2026-12-09</a>；12 月议息见 <a href="https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points">Chase 议息纪要</a> 与 <a href="https://research.sebgroup.com/api/puppeteer/mficc/84463">SEB 研究纪要</a>。</p>
+        </div>
+      </section>
+
+      <!-- ================= 2 历史战绩 ================= -->
+      <section aria-labelledby="s2">
+        <div class="sec-head"><span class="sec-no">02</span><h2 id="s2">这个人过去喊得准不准</h2></div>
+        <p class="sec-sub">这是判断「靠不靠谱」最硬的一块证据。他的履历是真实的两极：一头是教科书级的成功，一头是华尔街最著名的翻车之一。</p>
+
+        <div class="card">
+          <h3>先说他封神的那一次：2022 年</h3>
+          <p>2021 年 11 月，他给出 2022 年末目标 4,400 点，比当时点位还低约 5%，理由是盈利放缓、收益率上行、成本压力。2022 年标普实际收在 <strong>3,839.50 点（全年 −19.4%）</strong>——方向完全喊对，跌幅比他预想的还深。2022 年 10 月他的战术判断更出彩：守住 3,600 点一线（10 月 12 日收盘低点 3,577 点）、随后反弹过 4,000 点（11 月 30 日到 4,080 点）都应验了。他因此被 Institutional Investor 评为年度最佳组合策略师。这一年的他，是真有本事。</p>
+          <p class="src">来源：<a href="https://myinvestingnews.com/mike-wilson-correction-end-track-record/">My Investing News 的 16 次喊单审计</a>；<a href="https://www.avaresearch.com/articles/asset-management/why-wall-street-year-end-targets-are-useless?print=true">AVA Research 策略师准确度分析</a>。</p>
+        </div>
+
+        <div class="card">
+          <h3>然后是出名的那次翻车：2023 年</h3>
+          <p>2022 年 11 月，他在 CNBC 上说标普「在 2023 年头四个月某个时点」会跌到 <strong>3,000–3,300 点</strong>。那段时间指数的最低收盘是 3,808 点——离他的下限还差 500 多点，全年更是一路涨到 <strong>4,769.83 点收官（+24%）</strong>，收在他 3,900 点目标的上方 22.3%。2023 年上半年，他反复把 AI 和通胀回落驱动的这轮上涨称作「熊市陷阱」「假动作」，1 月说「我们的工作和流程都压倒性地看空盈利」，6 月前后又说「大跌的风险罕见地高」。从 2023 年 1 月到 2024 年 5 月，指数涨了 38% 以上，而他的预测是下跌。</p>
+          <blockquote>
+            「我们错了。2023 年的故事是：通胀回落、成本削减之下，估值比我们预期的更高。」
+            <span class="who">——Wilson，2023 年 7 月 24 日公开致歉</span>
+          </blockquote>
+          <p>但要注意致歉的「成色」：他承认错了，却<strong>没有改目标</strong>——3,900 点维持不变，只说自己「对 2023 年盈利仍然悲观」，并把视线挪到 2024 年 6 月的 4,200 点目标（仍比当时点位低约 8%）。彭博事后复盘认为他的错因是：预期通胀回落会像 2008 年那样侵蚀定价权、引发盈利崩塌；现实却是企业靠削成本保住了利润率，倍数还因 AI 扩张了。这一段给他留下了「华尔街最大空头」「最固执的空头」的名声。</p>
+          <p class="src">来源：<a href="https://www.thestreet.com/investing/stocks/wall-street-analyst-admits-we-were-wrong">TheStreet，2023-07-24</a>；<a href="https://www.advisorperspectives.com/articles/2023/07/25/morgan-stanleys-wilson-offers-stocks-mea-culpa">Bloomberg 经 Advisor Perspectives 转载</a>；<a href="https://www.fastbull.com/news-detail/everything-wall-street-got-wrong-in-2023-554561_0">Bloomberg《2023 年华尔街错了什么》经 FastBull 转载</a>。</p>
+        </div>
+
+        <div class="chart-box">
+          <h3>年度目标 vs 实际收盘：2023–2025</h3>
+          <p class="note">灰蓝 = 他给出的目标；深色 = 当年实际收盘。2024 年他给过两个版本——年初的 4,500 和年中转向后的最终版 5,700，两个都画出来，因为「按哪个版本打分」正是外界争论的焦点。</p>
+          <div id="track-chart" role="img" aria-label="柱状图：2023 年目标 3900、实际 4770；2024 年初目标 4500、最终目标 5700、实际 5882；2025 年目标 6500、实际 6846"></div>
+          <div class="legend">
+            <span><span class="sw" style="background:var(--bar-target)"></span>Wilson 的目标</span>
+            <span><span class="sw" style="background:var(--bar-actual)"></span>实际年末收盘</span>
+          </div>
+          <p class="src">数据来源：<a href="https://myinvestingnews.com/mike-wilson-correction-end-track-record/">My Investing News 审计</a>、<a href="https://anachart.com/strategist/mike-wilson/">AnaChart 目标历史</a>、<a href="https://advorahq.com/stock-market-forecast-2027/">AdVora 记分卡汇总</a>。2025 年实际收盘 6,845.50 点由三个来源一致确认（个别自媒体给出的 6,580 系误报，未采用）。</p>
+        </div>
+
+        <div class="card">
+          <h3>怎么读这张图：2024 年那次转向，是这次的前车之鉴</h3>
+          <p>2024 年 5 月，Wilson 放弃了坚持已久的 4,500 点看法，把基准情形上调到 5,400 点，理由是宏观结果「越来越难以预测」。指数随后远远涨过 5,400——<strong>方向对了，但转向晚、幅度怂</strong>：他是在自己反对了 38% 的涨幅之后才转的。看多和看空两派现在都拿这件事当模板：他的转向往往「方向对、时机晚、幅度保守」。耐人寻味的是，这一次恰好反过来——时机激进（回调刚结束就喊新牛市）、幅度也站在全街前列。</p>
+          <p><strong>记分卡汇总：</strong>My Investing News 按他自己给出的点位和时间窗口、10% 容差，审计了 2022 年以来 16 次有明确日期的喊单：<strong>7 次经得起时间检验——其中 2021 年末至 2023 年末的空头时代 9 次只对 2 次；2024 年 11 月展望以来 7 次对了 5 次</strong>。近期的命中包括：2026 年 3 月喊「4 月初前跌向 6,300」（3 月 30 日收在 6,343.72，为年内低点）、2025 年 11 月给的 7,800 点 12 个月目标在 2026 年 10 月 6 日兑现。AnaChart 的口径只打分「最终修订版」，所以数字好看得多（2024 年 −3.1%、2025 年 −5.0%）——同一段历史，两种算法，结论可以差很远，这一点本身值得记住。</p>
+          <p><strong>也别只怪他一个人：</strong>策略师这个行当整体就不准——2000 年以来群体平均误差约 15–20 个百分点；2008–2025 年共识中位数误差 13.2%，2024 年低估了 21.6 个百分点。「永久空头（permabear）」的标签是他 2022–2024 年挣来的，但作为对他<em>当前</em>立场的描述已经过期：他从 2024 年 11 月的展望起就建设性看多。批评者 AVA Research 则认为，从多年看空落空、一跃跳到（按其口径）全街最看多，「看起来不像新洞见，更像在修复信誉」——这是观点文章的判断，不是记分卡，本页照原样呈现、不背书。</p>
+          <p class="src">来源：<a href="https://www.fastbull.com/news-detail/wall-streets-biggest-bear-just-turned-bullish-on-3830993_0">Forbes 经 FastBull 转载（2024 年 5 月转向）</a>；<a href="https://myinvestingnews.com/mike-wilson-correction-end-track-record/">My Investing News</a>；<a href="https://anachart.com/strategist/mike-wilson/">AnaChart</a>；<a href="https://www.avaresearch.com/articles/asset-management/why-wall-street-year-end-targets-are-useless?print=true">AVA Research</a>；<a href="https://www.financialsamurai.com/a-fire-investor-with-no-paycheck-cannot-afford-to-be-too-wrong/">Financial Samurai（观点；其 2025 年收盘数字有误）</a>。</p>
+        </div>
+      </section>
+
+      <!-- ================= 3 假设体检 ================= -->
+      <section aria-labelledby="s3">
+        <div class="sec-head"><span class="sec-no">03</span><h2 id="s3">发布后三周，他的假设逐项体检</h2></div>
+        <p class="sec-sub">11 月 16 日到 12 月 10 日，短短 24 天。用他报告里自己的框架——头号风险是「比预期更鹰的美联储」——逐项打分：</p>
+
+        <div class="card tbl-wrap" style="padding:10px 14px;">
+          <table>
+            <thead>
+              <tr><th style="min-width:170px;">11 月 16 日的假设</th><th>之后发生了什么</th><th class="verdict-cell">判定</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>美联储在 4.375% 中点见顶</strong>：2026 年 12 月与 2027 年 3 月各加一次、共两次，然后全年按兵不动，2028 年才降息</td>
+                <td>12 月 9 日议息：加息 25 个基点至 4.00–4.25%，<strong>12–0 全票</strong>；2027 年点阵图<strong>中位数 4.6%</strong>（较 9 月上移 50 个基点）＝2027 年还要再加约两次；17/18 位官员预计至少两次，8 位预计三次（到 4.75–5.00%）；2028 年中位数也上调到 4.1%</td>
+                <td><span class="chip bad">被削弱</span></td>
+              </tr>
+              <tr>
+                <td>同上——这是摩根士丹利全行的口径</td>
+                <td>12 月 10 日，<strong>摩根士丹利经济学家</strong>把预测改成 2027 年 1、3、4 月连续加息三次至 4.75–5.00%（会前只预计 3 月加一次）；对前两次「信心相当高」。全行十年期国债年末预测也从 5.00% 微调到 5.10%</td>
+                <td><span class="chip bad">被自家推翻</span></td>
+              </tr>
+              <tr>
+                <td>十年期国债收益率约 5.00–5.05%，利率波动趋稳</td>
+                <td>12 月 10 日十年期约 4.92–4.93%，比一周前的约 5.10% 还低——议息后收益率不升反降</td>
+                <td><span class="chip good">基本成立</span></td>
+              </tr>
+              <tr>
+                <td>AI 资本开支周期完好（2027 年约 1.6 万亿美元）；融资只是「争论」，不是「断裂」</td>
+                <td>12 月 9 日，Nscale 开始「有序缩减」/暂停其西弗吉尼亚 Monarch 园区——正是它与 Anthropic 约 446–450 亿美元算力大单的落地地——原因是「Monarch 的完整融资尚未落实」，还有至少 300 亿美元要筹；其 11 月的 S-1 修正案曾披露 Anthropic 协议<strong>没有任何有约束力的融资承诺</strong>，且 Anthropic 可无责终止后期批次；IPO 推迟到 2027 年；英伟达为过桥贷款提供信用担保的谈判拖延，英伟达自己在 12 月 9 日的 10-Q 里也警告新云厂商的融资约束可能拖慢部署</td>
+                <td><span class="chip warn">出现裂缝，未断裂</span></td>
+              </tr>
+              <tr>
+                <td>「回调结束、低点已现」（11 月 30 日–12 月 7 日的加码判断）</td>
+                <td>12 月 10 日标普 <strong>−2.91% 收于 7,046.57</strong>（道指 −3.13%、纳指 −3.03%、VIX 升破 26），是 11 月 20 日以来最深跌幅，较 10 月 6 日高点回落 9.9%，且收在 7,100–7,300 支撑区<strong>下方</strong>。驱动因素正是：鹰派点阵图 + Nscale/AI 融资担忧 + 11 月 CPI（总体同比 +3.7%、核心 +2.9%）让美联储「没有理由松口」。年底 8,000 点自此需要约 14 个交易日涨 13.5%</td>
+                <td><span class="chip bad">近期一腿已受损</span></td>
+              </tr>
+              <tr>
+                <td>EPS 路径 $369 / $420 / $458，盈利宽度持续扩散</td>
+                <td>发布以来没有盈利数据能证伪这一条。共识 2027 年 EPS（FactSet 自下而上约 $428）还高于他的 $420；但高盛 12 月 4 日提示：到 2028 年标普盈利可能比共识低 8%——风险恰好压在 $458 这一腿上</td>
+                <td><span class="chip neutral">尚未检验</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>这一节的净结论</h3>
+          <p>12 月发生的事<strong>没有碰到盈利故事</strong>——那是 8,700 的发动机。它打中的是<strong>倍数故事</strong>：更小、但按批评者的说法（见第 05 节）恰恰是决定性的那一腿，而且走的正是 Wilson 自己点名的头号风险通道。他在议息前说金融条件「已经替美联储干了活」、美联储会「比担心的更温和」——关于点阵图，他说错了：中位数鹰派上移 50 个基点，自家经济学家走得比点阵图还远。</p>
+          <p>公平起见，看多方最强的反驳也成立一半：12 月 9 日决议当天，指数盘中跌 1.4% 后 40 分钟拉回、收盘持平，收益率会后下行；而 Wilson 事先就放话「决议引发的下跌我会买」——所以按他自己的框架，12 月 10 日是<strong>入场点而不是证伪点</strong>。真正的证伪线是 11 月 20 日的低点 <strong>6,910 点</strong>：守住，这轮就还是他说的「回踩确认」；跌破，按他自家框架，下一个参照不是 8,000，而是 6,000–6,200 的熊市情形。</p>
+          <p class="src">来源：<a href="https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points">Chase 议息总结</a>；<a href="https://research.sebgroup.com/api/puppeteer/mficc/84463">SEB 议息纪要</a>；<a href="https://investinglive.com/central-banks/morgan-stanley-now-sees-3-back-to-back-fed-hikes-outpacing-bofa-and-barclays/">investingLive（引路透）摩根士丹利三次加息修正</a>；<a href="https://www.morningstar.com/news/dow-jones/2026120910761/nscale-pauses-anthropic-data-center-project-amid-cash-crunch">Morningstar / 道琼斯：Nscale 暂停</a>；<a href="https://servernewshub.com/nscale-monarch-anthropic-data-center-pause-december-2026/">ServerNewsHub：Monarch 细节</a>；<a href="https://biz.chosun.com/en/en-international/2026/12/11/L4JMWA7I4REFVDBTNJE5PJ7PPQ/">ChosunBiz：12 月 10 日行情</a>；<a href="https://www.athenews.com/2026/12/wall-street-rout-dow-1587-fed-hike-ai-funding-fears.html">AtheNews（路透/美联社）：12 月 10 日大跌</a>。</p>
+        </div>
+      </section>
+
+      <!-- ================= 4 同行对比 ================= -->
+      <section aria-labelledby="s4">
+        <div class="sec-head"><span class="sec-no">04</span><h2 id="s4">他是全街最看多的人吗？不是</h2></div>
+        <p class="sec-sub">这是视频标题最容易误导的地方。把 2027 年末目标排成一张图，Wilson 的位置一目了然：</p>
+
+        <div class="chart-box">
+          <h3>各大行 2027 年末标普 500 目标</h3>
+          <p class="note">数据为路透 2026 年 12 月 4 日汇总的 13 家券商口径。虚线为两条参照：13 家平均值 8,508，以及 12 月 10 日实际收盘 7,047。</p>
+          <div id="peer-chart" role="img" aria-label="横向柱状图：各大行 2027 年末标普目标从美银 7800 到德银、杰富瑞 9000 不等，摩根士丹利 Wilson 为 8700，与高盛、巴克莱并列"></div>
+          <p class="src">来源：<a href="https://capital.com/en-gb/news/major-brokerages-expect-s-p-500-index-to-extend-gains-in">路透 factbox 经 Capital.com 转载，2026-12-04</a>；<a href="https://advorahq.com/stock-market-forecast-2027/">AdVora 带日期的目标表</a>。另有口径差异提示：路透对 42 位策略师的调查（11 月 16–24 日）中位数只有 8,150；T.S. Lombard 汇总的 16 位预测者中位数恰为 8,700、均值 8,552——「平均水平」取决于你问哪一桌人。</p>
+        </div>
+
+        <div class="card">
+          <h3>两个比排名更有意思的发现</h3>
+          <p><strong>① 全街最低分和 Wilson 用的是同一个盈利数字。</strong>美银的 7,800 点用的也是 2027 年 EPS $420——和 Wilson 一模一样。两者 900 点的差距，全部来自倍数和取数年份：美银约 18.6 倍 × 2027 年盈利，Wilson 是 19 倍 × <strong>2028 年</strong>盈利。换句话说，这场争论的本质不是「盈利行不行」，而是「该给多少倍、该提前算到哪一年」。</p>
+          <p><strong>② 高盛到达 8,700 的路线和他正好相反。</strong>高盛（Snider）用 2027 年 EPS $415、2028 年 $460，但倍数<strong>全程 18 倍、不扩张</strong>——靠盈利更多，不靠估值变贵。两家同日撞目标、标题雷同，内里是两套互相否定的假设（详见下一节）。另外注意各行「双臂」现象：UBS 财富管理给 8,200、UBS 全球研究给 8,900；富国证券 8,200、富国投资研究院曾给 8,200–8,400 区间——引用任何一家的数字前，先看清是哪只手。</p>
+          <p class="src">来源：同上路透汇总；<a href="https://admiralmarkets.com/analytics/traders-blog/morgan-stanley-barclays-2027-outlook-sp500-8700">Admirals：摩根士丹利/巴克莱 8,700 报道</a>；<a href="https://www.tradingview.com/news/seekingalpha:6ba916e50094b:0-wall-street-leaning-very-bullish-on-stocks-for-2027/">TradingView / Seeking Alpha（T.S. Lombard 汇总），2026-12-08</a>。</p>
+        </div>
+      </section>
+
+      <!-- ================= 5 反方意见 ================= -->
+      <section aria-labelledby="s5">
+        <div class="sec-head"><span class="sec-no">05</span><h2 id="s5">反方最有力的四条批评</h2></div>
+        <p class="sec-sub">只收有具体数字或公开表态支撑的，不收情绪输出。</p>
+
+        <div class="card">
+          <h3>批评一：「没有估值缓冲——盈利必须分毫不差地到账两次」</h3>
+          <p>AInvest 的两篇拆解算了笔账：以 12 月 7 日收盘 7,222.54 点、十年期收益率 5.002% 计，标普按 2026 年盈利算的盈利收益率是 5.11%，只比无风险利率高 <strong>0.11 个百分点</strong>；按 2027 年预测算也只有 0.81 个百分点。「你拿到的补偿几乎为零，却要完全依赖那条盈利曲线兑现。」同时倍数从 19.6 倍漂向 19.0 倍意味着估值不帮忙——$369 → $458（两年 +24.1%）必须基本足额到账，目标才成立。</p>
+          <p class="src">来源：<a href="https://www.ainvest.com/news/morgan-stanleys-bull-market-call-is-really-a-bet-on-458-of-s-and-p-earnings-2612/">AInvest《押注 $458》</a>；<a href="https://www.ainvest.com/news/morgan-stanley-says-do-not-wait-for-the-fed-its-8-700-s-and-p-500-target-is-two-bets-in-one-2612/">AInvest《一个目标、两个赌注》</a>。</p>
+        </div>
+
+        <div class="card">
+          <h3>批评二：高盛当众不同意他的倍数——虽然目标相同</h3>
+          <p>《巴伦周刊》11 月 17 日的报道标题就是「为什么高盛和摩根士丹利意见相左」。高盛的 Snider 写道：近期的估值回落「在利率高企的背景下看起来是合理的」，「高利率、盈利增速放缓和 AI 带来的不确定性，应会阻止 2027 年出现广泛的倍数扩张」。也就是说：他否决 Wilson 的 18 倍 → 19 倍这一腿，只靠盈利把 8,700 撑起来。当两家最看多的机构对「靠什么涨」都谈不拢时，目标点位本身的共识含金量要打折。</p>
+          <p class="src">来源：<a href="https://www.barrons.com/livecoverage/stock-market-news-today-111726/card/should-you-buy-the-dip-why-goldman-sachs-and-morgan-stanley-disagree--Z1h2cxmBKhy0inLLPIxh">Barron's，2026-11-17</a>。</p>
+        </div>
+
+        <div class="card">
+          <h3>批评三：盈利预测这个品种，历史上系统性偏乐观</h3>
+          <p>FactSet 的 John Butters（12 月 4 日）：过去 25 年里，分析师对次年盈利的预测有 16 年高于最终实际值；按平均 5.9% 的高估幅度修正，2027 年共识 EPS 约为 <strong>$402.64</strong>——低于所有主要多头的输入值。路透专栏作者 Mike Dolan 的统计更狠：1992 年以来分析师平均预测盈利增长 22.3%，实际兑现约 9.5%。这不是说 Wilson 一定错，而是说「盈利腿最扎实」这句话，要先扣掉这个行业性的乐观偏差再听。</p>
+          <p class="src">来源：转引自 <a href="https://mostlymarkets.org/news/2026-12-06/bulls-vs-bears-on-2027-can-the-s-and-p-500-reach-8700-with-the-fed-still-hiking/">MostlyMarkets 多空汇总，2026-12-06</a>（含 FactSet 与 Dolan 数据）。</p>
+        </div>
+
+        <div class="card">
+          <h3>批评四：「新牛市」是话术，且他自家的资金流在反向操作</h3>
+          <p>10 月 6 日到 11 月 20 日的跌幅是 11.6%——按定义是回调、不是熊市；把 11 月称作「新一轮周期性牛市的起点」，等于把计时器清零重来（AInvest）。怀疑者 Neil Sethi 把 Wilson 的「投降—回踩—确认」三步买入信号拿去回测 1962 年以来每一次回调低点回踩，发现「安静的回踩」并不可靠地等于警报解除；低点一旦跌破，摩根士丹利自家的 6,000 点熊市情形就会被重新激活。此外，12 月 7 日的报道注意到一个内部矛盾：就在 Wilson 催客户买入反弹时，<strong>摩根士丹利主经纪商数据显示对冲基金仍在卖出超大云厂商</strong>。背景板上还有两个冷数字：标普席勒市盈率（CAPE）11 月达到 38.3，是互联网泡沫时期以来才见过的水平；苹果 + 英伟达 + 微软约占指数 21.2%，且都绑在同一条资本开支周期上。</p>
+          <p class="src">来源：<a href="https://investinglive.com/stocks/morgan-stanley-s-wilson-says-the-low-is-in-his-3-step-buy-signal-and-a-skeptic-s-view/">investingLive：怀疑者视角，2026-12-07</a>；<a href="https://www.activeinvestormag.com/story/2026-12-07-am-morgan-stanley-s-wilson-says-the-stock-correction-is-over-an/">ActiveInvestorMag，2026-12-07</a>；<a href="https://www.fool.com/investing/2026/12/13/stock-market-2nd-time-145-years-this-happens-next/">Motley Fool：CAPE 38.3，2026-12-13</a>。</p>
+        </div>
+      </section>
+
+      <!-- ================= 6 测算器 ================= -->
+      <section aria-labelledby="s6">
+        <div class="sec-head"><span class="sec-no">06</span><h2 id="s6">自己动手：8,700 对参数有多敏感</h2></div>
+        <p class="sec-sub">目标点位 = 2028 年 EPS × 市盈率，就这么简单。拖动两个参数，看看换个假设、终点落在哪里。预设按钮都是报告里有出处的真实情景：</p>
+
+        <div class="calc" aria-label="情景测算器">
+          <div class="out">
+            <div class="big mono" id="calc-out">8,700</div>
+            <div class="delta" id="calc-delta"></div>
+            <div class="zone" id="calc-zone"></div>
+          </div>
+          <div class="ctl">
+            <label for="eps-range">2028 年每股盈利（EPS）<span class="val" id="eps-val">$458</span></label>
+            <input type="range" id="eps-range" min="380" max="480" step="1" value="458" />
+          </div>
+          <div class="ctl">
+            <label for="pe-range">市盈率倍数<span class="val" id="pe-val">19.0×</span></label>
+            <input type="range" id="pe-range" min="16" max="21" step="0.5" value="19" />
+          </div>
+          <div class="presets" role="group" aria-label="预设情景">
+            <button type="button" data-eps="458" data-pe="19" aria-pressed="true">Wilson 基准：$458 × 19 倍</button>
+            <button type="button" data-eps="430" data-pe="19" aria-pressed="false">盈利打常态折扣：$430 × 19 倍</button>
+            <button type="button" data-eps="430" data-pe="18" aria-pressed="false">再加高盛式不扩张：$430 × 18 倍</button>
+            <button type="button" data-eps="402" data-pe="19" aria-pressed="false">按 Butters 的高估修正：$402 × 19 倍</button>
+          </div>
+          <p class="src" style="margin-top:16px;">折扣依据：FactSet 的 Butters 统计，分析师次年盈利预测 25 年里 16 年偏高、平均高估 5.9%；调查报告据此测算 $458 打折后约 $430、再配 19 倍约 8,170 点，配 18 倍落在 7,700–7,900 点一带——大致就是富国/摩根大通（8,200）和美银（7,800）的位置。涨跌幅以 12 月 10 日收盘 7,046.57 点为基准。</p>
+        </div>
+      </section>
+
+      <!-- ================= 7 结论 ================= -->
+      <section aria-labelledby="s7">
+        <div class="sec-head"><span class="sec-no">07</span><h2 id="s7">结论：要成真，需要什么都对</h2></div>
+        <p class="sec-sub">8,700（约在 2027 年 11–12 月兑现）需要下面五件事基本同时成立——它们环环相扣，断一环就掉一档：</p>
+
+        <div class="card">
+          <ul class="checks">
+            <li><b>盈利按表交付</b><span>2026 年 $369（+34%）先如数打印出来，2027 年再 +14% 到 $420，并且 2028 年 $458 的路径可信——因为目标是拿 2028 年的数字乘的。盈利宽度要继续扩散（中位数股票保持双位数增长），指数不能只靠少数 AI 股；利润率的接力棒要从早周期的经营杠杆，顺利交到 AI 采用带来的效率提升手里。</span></li>
+            <li><b>美联储停在 Wilson 的位置——不是点阵图的位置，更不是他自家经济学家的</b><span>在 2027 年一季度于约 4.375% 见顶。每多加一次息，都按他自己的风险框架直接压 19 倍这一腿。若出现鸽派意外，他「最快 2027 年 6 月到 8,700」的情景反而会打开；但 12 月点阵图指的是反方向。</span></li>
+            <li><b>十年期收益率守在约 5%，不能冲高</b><span>在 5% 处，股票的盈利收益率溢价只有 0.1–0.8 个百分点；一次实际收益率冲击就能把倍数腿打断——这一点他的报告自己也标注了。</span></li>
+            <li><b>AI 融资停留在「争论」，不能变成「连环暂停」</b><span>Nscale 的 Monarch 园区要在 2027 年一季度按其指引落实那至少 300 亿美元融资，且不能再有超大云厂商级别的项目步其后尘。资本开支的钱，就是指数盈利增长里一大块的收入来源。</span></li>
+            <li><b>油价下跌、不出新的冲击</b><span>低油价同时在为通胀路径（进而美联储路径）和他的消费可选板块判断干活。</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>风险按远近排</h3>
+          <ol class="risks">
+            <li><b>利率——已经在兑现。</b>12 月点阵图鹰派上移 50 个基点；摩根士丹利经济学家预计 2027 年三次加息至 4.75–5.00%；市场对 1 月加息的定价约 72–78%。这是他亲口点名的头号风险，按时到场了。</li>
+            <li><b>短期判断已经在水下。</b>「回调结束」之后 12 月 10 日跌 2.91% 至 7,046.57，跌破支撑区、较高点回落 9.9%。6,910 点（11 月 20 日低点）若守不住，他框架里的下一个参照是 6,000–6,200 的熊市情形，不是 8,000。</li>
+            <li><b>AI 基础设施信用。</b>Nscale 是已披露风险的新云厂商层面的融资失败，还不是需求失败——但 Anthropic 可以无责退出后期批次，英伟达自己的 filing 也点名了这一层。情绪传导是即时的：它正是 12 月 10 日大跌的被点名驱动因素之一。</li>
+            <li><b>预测的基准概率。</b>次年盈利预测平均高估约 6%；打完常态折扣，落点是 8,200 上下的全街中部，而不是灾难——但也不是 8,700。</li>
+            <li><b>策略师预测这个行当本身。</b>即便是 Wilson 改善后的近期战绩，也只是 7 次对 5 次；他的看多转向（2024 年 5 月）有「对但晚」的前科；他的空头时代则证明，他可以在承认一半错误的同时，把一个错误看法再坚持 18 个月。</li>
+          </ol>
+          <p style="margin-top:16px;"><strong>最终定性：</strong>把 8,700 当作一个<strong>可信但处于上四分位的情景</strong>来听，不要当作中枢预测——它有高盛、巴克莱同行背书，只比券商平均高约 200 点，盈利腿甚至比共识保守，而他自 2024 年末以来的周期择时记录确实不错。要扣分的是三处：利率假设 24 天内就在自家屋里被 supersede（取代）；倍数相对 5% 国债几乎没有风险溢价；「回调结束、年底 8,000」的短期腿已被 12 月的行情实质打破。<strong>接下来最值得盯的三个信号：6,910 点守不守得住、2027 年 1 月美联储动不动、Nscale 一季度能不能把融资补上。</strong>这三件事，比再听十个视频更能告诉你他这次对不对。</p>
+        </div>
+      </section>
+
+      <!-- ================= 尚未核实 ================= -->
+      <section aria-labelledby="s8">
+        <div class="sec-head"><span class="sec-no">附</span><h2 id="s8">尚未核实 / 说法不一致的地方</h2></div>
+        <div class="open-q">
+          <p style="margin:0;">调查中遇到以下问题，现有来源无法定论，本页不替任何一方选边：</p>
+          <ul>
+            <li><strong>熊市情形到底是 6,000 还是 6,200？</strong>11 月展望的二手汇总写 6,000 点（牛市情形 10,000 点）；他后来在 CNBC 访谈中给出的下行情景是 6,200 点。原始报告深处的情景表未能完整提取，本页按「6,000–6,200」并列呈现。</li>
+            <li><strong>12 月 10 日大跌之后，他有没有正式下调或撤回 8,000 / 8,700？</strong>截至 12 月 13 日的来源中没有找到任何目标修订——找到的只有经济学家对加息路径的修订。没有消息不等于没有修订，只能说未见公开报道。</li>
+            <li><strong>他的 2026 年末目标到底是 7,800 还是 8,000？</strong>AnaChart 记录为 7,800 点（2025 年 11 月 19 日设定）；12 月多篇报道则称年底目标「维持 8,000」。而 8,000 同时也是 11 月 16 日上调前的旧 12 个月目标。两种说法并存，未能调和。</li>
+            <li><strong>记分卡的精确数字因方法而异。</strong>「错了多少」取决于打分取年初目标还是最终修订版：2024 年按年初算是错 30.7%，按最终版只错 3.1%。本页两种口径都给出，不采单一版本。</li>
+            <li>本调查全部基于 2026 年 12 月 13 日读取的公开网络来源，未做实时行情核验；12 月的部分信息来自可信度较低的聚合类媒体，凡承载关键事实处，均已用第二来源或原始报告/路透汇总交叉确认。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= 来源 ================= -->
+      <section aria-labelledby="s9">
+        <div class="sec-head"><span class="sec-no">出处</span><h2 id="s9">主要来源清单</h2></div>
+        <div class="card sources">
+          <p style="margin-bottom:10px;"><strong>一手来源</strong></p>
+          <ul style="margin:0 0 16px; padding-left:20px;">
+            <li>摩根士丹利《2027 US Equities Outlook: The Mid Cycle Transition Evolves》，2026-11-16（<a href="https://www.dailyreport-ht.top/api/pdf?source=F%3A%5Cshare%5Clocal-rag%5Cextracted_text%5C2026%5C1116%5CMS_2027%20US%20Equities%20Outlook%20-%20The%20Mid%20Cycle%20Transition%20Evolves_20261116.pdf.md">报告文本转载页</a>）</li>
+            <li>摩根士丹利《2027 Global Strategy Outlook: Embracing Risk》，2026-11-15（<a href="https://www.dailyreport-ht.top/api/pdf?source=F%3A%5Cshare%5Clocal-rag%5Cextracted_text%5C2026%5C1116%5CMS_2027%20Global%20Strategy%20Outlook%20-%20Embracing%20Risk_20261116.pdf.md">报告文本转载页</a>）；其利率预测的《华尔街日报》摘要（<a href="https://www.wsj.com/finance/jgbs-edge-lower-ahead-of-20-year-auction-91707090">WSJ</a>）</li>
+          </ul>
+          <p style="margin-bottom:10px;"><strong>判断的后续表态</strong></p>
+          <ul style="margin:0 0 16px; padding-left:20px;">
+            <li><a href="https://unusualwhales.com/news/morgan-stanley-mike-wilson-correction-over-fed-year-end-rally">Unusual Whales：12 月 7 日报告，2026-12-09</a></li>
+            <li><a href="https://www.thestreet.com/fed/morgan-stanley-mike-wilson-warns-investors-waiting-for-federal-reserve">TheStreet：12 月 2 日 CNBC 发言</a></li>
+            <li><a href="https://www.webull.com/news/16063422859576320">Webull / Benzinga：12 月 8 日 CNBC 发言</a></li>
+            <li><a href="https://www.activeinvestormag.com/shelf/markets/">ActiveInvestorMag：10 月下旬「最后一局」表态</a>；<a href="https://c8alpha.com/voices/mike-wilson">c8alpha 发言追踪（11 月 9 日）</a></li>
+          </ul>
+          <p style="margin-bottom:10px;"><strong>历史战绩与记分卡</strong></p>
+          <ul style="margin:0 0 16px; padding-left:20px;">
+            <li><a href="https://myinvestingnews.com/mike-wilson-correction-end-track-record/">My Investing News：16 次喊单审计</a></li>
+            <li><a href="https://anachart.com/strategist/mike-wilson/">AnaChart：Wilson 目标历史</a></li>
+            <li><a href="https://www.thestreet.com/investing/stocks/wall-street-analyst-admits-we-were-wrong">TheStreet：2023 年 7 月 24 日致歉</a>；<a href="https://www.fa-mag.com/news/-we-were-wrong---morgan-stanley-s-wilson-offers-stocks-mea-culpa-74012.html?section=">Bloomberg 经 FA-Mag 转载</a></li>
+          </ul>
+          <p style="margin-bottom:10px;"><strong>发布后的变化、同行与批评</strong></p>
+          <ul style="margin:0; padding-left:20px;">
+            <li><a href="https://capital.com/en-gb/news/major-brokerages-expect-s-p-500-index-to-extend-gains-in">路透 13 家券商目标汇总，2026-12-04</a></li>
+            <li><a href="https://investinglive.com/central-banks/morgan-stanley-now-sees-3-back-to-back-fed-hikes-outpacing-bofa-and-barclays/">investingLive：摩根士丹利经济学家改口三次加息，2026-12-10</a></li>
+            <li><a href="https://www.morningstar.com/news/dow-jones/2026120910761/nscale-pauses-anthropic-data-center-project-amid-cash-crunch">Morningstar / 道琼斯：Nscale 暂停 Monarch，2026-12-09</a></li>
+            <li><a href="https://www.barrons.com/livecoverage/stock-market-news-today-111726/card/should-you-buy-the-dip-why-goldman-sachs-and-morgan-stanley-disagree--Z1h2cxmBKhy0inLLPIxh">Barron's：高盛与摩根士丹利之争，2026-11-17</a></li>
+            <li><a href="https://www.ainvest.com/news/morgan-stanleys-bull-market-call-is-really-a-bet-on-458-of-s-and-p-earnings-2612/">AInvest：$458 之赌</a>；<a href="https://mostlymarkets.org/news/2026-12-06/bulls-vs-bears-on-2027-can-the-s-and-p-500-reach-8700-with-the-fed-still-hiking/">MostlyMarkets：2027 多空对决，2026-12-06</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>本页为公开信息的调查整理，不构成投资建议。所有点位、预测与引文均来自上列来源，资料截至 2026 年 12 月 13 日；市场数据为当时报道口径，非实时行情。Mike Wilson 为 Morgan Stanley 首席美国股票策略师兼首席投资官；用户口述的「Macke Wilson」即此人。</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var CURRENT = 7046.57;
+
+        /* ---------- 同行目标图（数据单一来源） ---------- */
+        var PEERS = [
+          { firm: "美银 BofA", target: 7800 },
+          { firm: "摩根大通 JPMorgan", target: 8200 },
+          { firm: "UBS 财富管理", target: 8200 },
+          { firm: "富国 Wells Fargo", target: 8200 },
+          { firm: "花旗 Citi", target: 8300 },
+          { firm: "Seaport", target: 8400 },
+          { firm: "法兴 SocGen", target: 8500 },
+          { firm: "高盛 Goldman Sachs", target: 8700 },
+          { firm: "摩根士丹利 · Wilson", target: 8700, wilson: true },
+          { firm: "巴克莱 Barclays", target: 8700 },
+          { firm: "UBS 全球研究", target: 8900 },
+          { firm: "德银 Deutsche Bank", target: 9000 },
+          { firm: "杰富瑞 Jefferies", target: 9000 }
+        ];
+        var AVG = 8508;
+
+        function buildPeerChart() {
+          var host = document.getElementById("peer-chart");
+          if (!host) return;
+          var W = 780, labelW = 168, plotW = W - labelW - 70, rowH = 30, top = 26, H = top + PEERS.length * rowH + 30;
+          var max = 9500;
+          var x = function (v) { return labelW + (v / max) * plotW; };
+          var css = getComputedStyle(document.documentElement);
+          var cOther = css.getPropertyValue("--bar-other").trim();
+          var cWilson = css.getPropertyValue("--bar-wilson").trim();
+          var cInk = css.getPropertyValue("--ink").trim();
+          var cMuted = css.getPropertyValue("--muted").trim();
+          var cLine = css.getPropertyValue("--line").trim();
+          var cBad = css.getPropertyValue("--bad").trim();
+          var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="presentation" aria-hidden="true">';
+          [0, 2500, 5000, 7500].forEach(function (t) {
+            s += '<line x1="' + x(t) + '" y1="' + (top - 8) + '" x2="' + x(t) + '" y2="' + (H - 26) + '" stroke="' + cLine + '" stroke-width="1"/>';
+            s += '<text x="' + x(t) + '" y="' + (H - 8) + '" font-size="12" fill="' + cMuted + '" text-anchor="middle">' + t.toLocaleString("en-US") + "</text>";
+          });
+          PEERS.forEach(function (p, i) {
+            var y = top + i * rowH;
+            s += '<text x="' + (labelW - 10) + '" y="' + (y + 16) + '" font-size="13.5" fill="' + (p.wilson ? cWilson : cInk) + '" text-anchor="end" font-weight="' + (p.wilson ? "700" : "400") + '">' + p.firm + "</text>";
+            s += '<rect x="' + labelW + '" y="' + (y + 3) + '" width="' + Math.max(2, (p.target / max) * plotW) + '" height="17" rx="3" fill="' + (p.wilson ? cWilson : cOther) + '"/>';
+            s += '<text x="' + (x(p.target) + 8) + '" y="' + (y + 16) + '" font-size="13.5" font-weight="600" fill="' + (p.wilson ? cWilson : cInk) + '">' + p.target.toLocaleString("en-US") + "</text>";
+          });
+          s += '<line x1="' + x(AVG) + '" y1="' + (top - 10) + '" x2="' + x(AVG) + '" y2="' + (H - 26) + '" stroke="' + cInk + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+          s += '<text x="' + x(AVG) + '" y="' + (top - 14) + '" font-size="12.5" font-weight="700" fill="' + cInk + '" text-anchor="middle">13 家平均 8,508</text>';
+          s += '<line x1="' + x(CURRENT) + '" y1="' + (top - 10) + '" x2="' + x(CURRENT) + '" y2="' + (H - 26) + '" stroke="' + cBad + '" stroke-width="1.5" stroke-dasharray="2 4"/>';
+          s += '<text x="' + x(CURRENT) + '" y="' + (H - 8) + '" font-size="0" fill="' + cBad + '"></text>';
+          s += "</svg>";
+          host.innerHTML = s;
+          var note = document.createElement("p");
+          note.className = "note";
+          note.style.marginTop = "2px";
+          note.textContent = "红色虚线 = 12 月 10 日实际收盘 7,047 点：所有大行的目标都在现价上方，分歧只在涨多涨少。";
+          host.appendChild(note);
+        }
+
+        /* ---------- 历史战绩图 ---------- */
+        var TRACK = [
+          { label: "2023 年 · 目标", value: 3900, kind: "target" },
+          { label: "2023 年 · 实际", value: 4769.83, kind: "actual", txt: "4,770（目标上方 +22.3%）" },
+          { label: "2024 年 · 年初目标", value: 4500, kind: "target" },
+          { label: "2024 年 · 最终目标", value: 5700, kind: "target" },
+          { label: "2024 年 · 实际", value: 5881.63, kind: "actual", txt: "5,882（年初目标上方 +30.7%）" },
+          { label: "2025 年 · 目标", value: 6500, kind: "target" },
+          { label: "2025 年 · 实际", value: 6845.50, kind: "actual", txt: "6,846（目标上方 +5.3%）" }
+        ];
+        function buildTrackChart() {
+          var host = document.getElementById("track-chart");
+          if (!host) return;
+          var W = 780, labelW = 150, plotW = W - labelW - 190, rowH = 32, top = 10, H = top + TRACK.length * rowH + 26;
+          var max = 7500;
+          var x = function (v) { return labelW + (v / max) * plotW; };
+          var css = getComputedStyle(document.documentElement);
+          var cT = css.getPropertyValue("--bar-target").trim();
+          var cA = css.getPropertyValue("--bar-actual").trim();
+          var cInk = css.getPropertyValue("--ink").trim();
+          var cMuted = css.getPropertyValue("--muted").trim();
+          var cLine = css.getPropertyValue("--line").trim();
+          var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="presentation" aria-hidden="true">';
+          [0, 2500, 5000, 7500].forEach(function (t) {
+            s += '<line x1="' + x(t) + '" y1="' + (top - 4) + '" x2="' + x(t) + '" y2="' + (H - 22) + '" stroke="' + cLine + '" stroke-width="1"/>';
+            s += '<text x="' + x(t) + '" y="' + (H - 6) + '" font-size="12" fill="' + cMuted + '" text-anchor="middle">' + t.toLocaleString("en-US") + "</text>";
+          });
+          TRACK.forEach(function (r, i) {
+            var y = top + i * rowH + (i >= 2 && i < 5 ? 6 : 0) + (i >= 5 ? 12 : 0);
+            var isA = r.kind === "actual";
+            s += '<text x="' + (labelW - 10) + '" y="' + (y + 16) + '" font-size="13.5" fill="' + cInk + '" text-anchor="end" font-weight="' + (isA ? "700" : "400") + '">' + r.label + "</text>";
+            s += '<rect x="' + labelW + '" y="' + (y + 3) + '" width="' + Math.max(2, (r.value / max) * plotW) + '" height="17" rx="3" fill="' + (isA ? cA : cT) + '"/>';
+            s += '<text x="' + (x(r.value) + 8) + '" y="' + (y + 16) + '" font-size="13" font-weight="' + (isA ? "700" : "500") + '" fill="' + cInk + '">' + (r.txt || Math.round(r.value).toLocaleString("en-US")) + "</text>";
+          });
+          s += "</svg>";
+          host.innerHTML = s;
+        }
+
+        /* ---------- 测算器 ---------- */
+        var epsR = document.getElementById("eps-range");
+        var peR = document.getElementById("pe-range");
+        var epsV = document.getElementById("eps-val");
+        var peV = document.getElementById("pe-val");
+        var out = document.getElementById("calc-out");
+        var delta = document.getElementById("calc-delta");
+        var zone = document.getElementById("calc-zone");
+        var presetBtns = document.querySelectorAll(".presets button");
+
+        function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+        function zoneOf(v) {
+          if (v < 6500) return "落在他的熊市情形（6,000–6,200）上方不远——衰退定价区";
+          if (v < 8000) return "落在全街偏低区（美银 7,800 一带）";
+          if (v < 8550) return "落在全街中枢区（8,200–8,500）——调查认为的诚实中枢";
+          if (v <= 9050) return "落在偏乐观区（8,700–9,000）——Wilson 所在的档位，但不是全街最高：其上还有 UBS 全球研究 8,900 与德银、杰富瑞 9,000";
+          return "超过全街最高目标 9,000——目前无人敢给的区域";
+        }
+        function updateCalc(fromPreset) {
+          var eps = parseFloat(epsR.value), pe = parseFloat(peR.value);
+          var v = eps * pe;
+          epsV.textContent = "$" + eps;
+          peV.textContent = pe.toFixed(1) + "×";
+          out.textContent = fmt(v);
+          var pct = (v / CURRENT - 1) * 100;
+          delta.textContent = "较 12 月 10 日收盘 7,047 点：" + (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+          zone.textContent = zoneOf(v);
+          if (!fromPreset) {
+            presetBtns.forEach(function (b) {
+              var match = parseFloat(b.getAttribute("data-eps")) === eps && parseFloat(b.getAttribute("data-pe")) === pe;
+              b.setAttribute("aria-pressed", match ? "true" : "false");
+            });
+          }
+        }
+        epsR.addEventListener("input", function () { updateCalc(false); });
+        peR.addEventListener("input", function () { updateCalc(false); });
+        presetBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            epsR.value = b.getAttribute("data-eps");
+            peR.value = b.getAttribute("data-pe");
+            presetBtns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+            updateCalc(true);
+          });
+        });
+
+        buildPeerChart();
+        buildTrackChart();
+        updateCalc(true);
+
+        /* 深色模式切换时重绘图表颜色 */
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function () { buildPeerChart(); buildTrackChart(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      })();
+    </script>
+  </body>
+</html>
