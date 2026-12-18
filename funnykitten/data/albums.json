@@ -1,7 +1,38 @@
 {
   "artist": "FunnyKitten",
-  "generated": "2026-12-13",
+  "generated": "2026-12-18",
   "albums": [
+    {
+      "fk": 32,
+      "title": "雨の静けさ",
+      "romaji": "Ame no Shizukesa",
+      "type": "album",
+      "release": "2026-12-18",
+      "spotify": "https://open.spotify.com/album/57zK2Z6KBfYRrmpA2easED",
+      "cover": "covers/fk032.jpg",
+      "status": "released",
+      "badge": "New"
+    },
+    {
+      "fk": 31,
+      "title": "雲を見上げる丘",
+      "romaji": "Kumo o Miageru Oka",
+      "type": "album",
+      "release": "2026-12-15",
+      "spotify": "https://open.spotify.com/artist/1QMAgyZKFia5BhgxbnywAD",
+      "cover": "covers/fk031.jpg",
+      "status": "released"
+    },
+    {
+      "fk": 30,
+      "title": "雲の静けさ",
+      "romaji": "Kumo no Shizukesa",
+      "type": "album",
+      "release": "2026-12-14",
+      "spotify": "https://open.spotify.com/artist/1QMAgyZKFia5BhgxbnywAD",
+      "cover": "covers/fk030.jpg",
+      "status": "released"
+    },
     {
       "fk": 29,
       "title": "水辺のベンチ",
@@ -10,8 +41,7 @@
       "release": "2026-12-13",
       "spotify": "https://open.spotify.com/artist/1QMAgyZKFia5BhgxbnywAD",
       "cover": "covers/fk029.jpg",
-      "status": "released",
-      "badge": "New"
+      "status": "released"
     },
     {
       "fk": 28,
