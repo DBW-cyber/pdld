@@ -44,6 +44,12 @@
   .entry .desc { font-size: 14px; color: #9aa3c7; margin-top: 4px; }
   .entry .go { font-size: 12px; color: #e0bc5c; margin-top: 8px; letter-spacing: .08em; }
   footer { text-align: center; font-size: 12px; color: #9aa3c7; margin-top: 40px; }
+  .socials { display: flex; justify-content: center; gap: 34px; margin-bottom: 18px; }
+  .socials a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
+  .socials svg { width: 25px; height: 25px; fill: #e0bc5c; transition: fill .2s ease; }
+  .socials a span { font-size: 9px; letter-spacing: .24em; color: #9aa3c7; transition: color .2s ease; }
+  .socials a:hover svg { fill: #f6e3a1; }
+  .socials a:hover span { color: #cfd3e8; }
 </style>
 </head>
 <body>
@@ -78,7 +84,14 @@
     <div class="go">働き方を調べる →</div>
   </a>
 
-  <footer>© 2026 MLucky（エムラッキー）</footer>
+  <footer>
+    <div class="socials">
+      <a href="https://www.youtube.com/@Rain_for_DeepSleep" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YOUTUBE</span></a>
+      <a href="https://jp.pinterest.com/mluckyaijp/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg><span>PINTEREST</span></a>
+      <a href="https://note.com/mluckyaijp" target="_blank" rel="noopener" aria-label="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.15 20 L8.05 20 Q9 20 9 19.05 L9 13.9 C9 11.6 10.35 10.85 12 10.85 C13.65 10.85 15 11.5 15 13.4 L15 19.05 Q15 20 15.95 20 L18.85 20 Q19.8 20 19.8 19.05 L19.8 13.6 C19.8 9 16.9 6.2 12.7 6.2 L5.15 6.2 Q4.2 6.2 4.2 7.15 L4.2 19.05 Q4.2 20 5.15 20 Z"/></svg><span>NOTE</span></a>
+    </div>
+    © 2026 MLucky（エムラッキー）
+  </footer>
 </div>
 </body>
 </html>
