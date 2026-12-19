@@ -201,6 +201,9 @@ img{display:block;max-width:100%}
 .footer-socials a svg{width:24px;height:24px;fill:currentColor;display:block}
 .footer-socials a:hover{color:var(--amber-soft)}
 .footer-note{color:var(--cream-faint);font-size:.86rem;margin-top:.3rem}
+.footer-mlucky{margin:1.8rem 0 .6rem}
+.footer-mlucky a{color:var(--cream-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
+.footer-mlucky a:hover{color:var(--amber-soft)}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
