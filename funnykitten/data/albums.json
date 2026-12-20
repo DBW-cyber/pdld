@@ -8,10 +8,20 @@
    "romaji": "Ame no Hi no Madobe",
    "type": "album",
    "release": "2026-12-20",
-   "spotify": "https://open.spotify.com/artist/1QMAgyZKFia5BhgxbnywAD",
+   "spotify": "https://open.spotify.com/album/4fHa0TOiac6XctdnB67lfe",
    "cover": "covers/fk033.jpg",
    "status": "released",
    "badge": "New"
+  },
+  {
+   "fk": 34,
+   "title": "霧の静けさ",
+   "romaji": "Kiri no Shizukesa",
+   "type": "album",
+   "release": "2026-12-20",
+   "spotify": "https://open.spotify.com/album/4aPc1HluTaCD2FECHEIsjX",
+   "cover": "covers/fk034.jpg",
+   "status": "released"
   },
   {
    "fk": 32,
