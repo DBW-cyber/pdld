@@ -1,7 +1,18 @@
 {
  "artist": "FunnyKitten",
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "albums": [
+  {
+   "fk": 35,
+   "title": "霧の朝の駅",
+   "romaji": "Kiri no Asa no Eki",
+   "type": "album",
+   "release": "2026-12-21",
+   "spotify": "https://open.spotify.com/album/7HRY20xsAwzKVUeTKPmnOs",
+   "cover": "covers/fk035.jpg",
+   "status": "released",
+   "badge": "New"
+  },
   {
    "fk": 33,
    "title": "雨の日の窓辺",
@@ -10,8 +21,7 @@
    "release": "2026-12-20",
    "spotify": "https://open.spotify.com/album/4fHa0TOiac6XctdnB67lfe",
    "cover": "covers/fk033.jpg",
-   "status": "released",
-   "badge": "New"
+   "status": "released"
   },
   {
    "fk": 34,
