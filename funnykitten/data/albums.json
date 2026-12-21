@@ -1,7 +1,48 @@
 {
  "artist": "FunnyKitten",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "albums": [
+  {
+   "fk": 36,
+   "title": "晴天の静けさ",
+   "romaji": "Seiten no Shizukesa",
+   "type": "album",
+   "release": "2026-12-22",
+   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
+   "cover": "covers/fk036.jpg",
+   "status": "released",
+   "badge": "New"
+  },
+  {
+   "fk": 36,
+   "title": "晴天の静けさ",
+   "romaji": "Seiten no Shizukesa",
+   "type": "album",
+   "release": "2026-12-22",
+   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
+   "cover": "covers/fk036.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 36,
+   "title": "晴天の静けさ",
+   "romaji": "Seiten no Shizukesa",
+   "type": "album",
+   "release": "2026-12-22",
+   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
+   "cover": "covers/fk036.jpg",
+   "status": "released"
+  },
+  {
+   "fk": 36,
+   "title": "晴天の静けさ",
+   "romaji": "Seiten no Shizukesa",
+   "type": "album",
+   "release": "2026-12-22",
+   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
+   "cover": "covers/fk036.jpg",
+   "status": "released"
+  },
   {
    "fk": 35,
    "title": "霧の朝の駅",
@@ -10,8 +51,7 @@
    "release": "2026-12-21",
    "spotify": "https://open.spotify.com/album/7HRY20xsAwzKVUeTKPmnOs",
    "cover": "covers/fk035.jpg",
-   "status": "released",
-   "badge": "New"
+   "status": "released"
   },
   {
    "fk": 34,
