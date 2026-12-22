@@ -807,7 +807,8 @@ aside.side {
 <footer>出典：<b>楽天証券</b>（基準価額 12/21、本運行で直接確認）／ <b>Finnhubほか</b>（10銘柄終値）／ <b>Reuters・APほか</b>（市場全般）／各社公式決算（売上・純利益）／ <b>CBOE公式データに基づく複数源</b>（VIX 12/21終値 17.00、曲線は前回実績点列＋最終点補完）｜ 取得：2026-12-22 07:00 JST（前日07:00→当日07:00 结算）<br>投資勧誘ではありません。</footer>
 
 <div style="margin-top:40px;"><style>
-  .wmtx { background:#0d1117; color:#e6edf3; font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif; padding:18px 40px; width:1000px; box-sizing:border-box; }
+  /* web fluid width (2026-12-22): the report column is responsive — never set a fixed px width here, or the block overflows phones and no longer matches the daily report's width. */
+  .wmtx { background:#0d1117; color:#e6edf3; font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif; padding:18px 40px; width:auto; box-sizing:border-box; }
   .wmtx h2.wmtx-title { font-size:40px; margin:0 0 6px 0; color:#ffffff; }
   .wmtx .wmtx-sub { font-size:22px; color:#9fb0c3; margin-bottom:14px; line-height:1.5; }
   .wmtx .wmtx-base { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:16px 22px; font-size:24px; line-height:1.6; margin-bottom:16px; }
@@ -825,6 +826,19 @@ aside.side {
   .wmtx .wmtx-box .wmtx-k { color:#7ee787; font-weight:bold; }
   .wmtx .wmtx-box b.wmtx-t13 { color:#ffd479; }
   .wmtx .wmtx-foot { font-size:19px; color:#8b98a9; line-height:1.55; }
+  @media (max-width:720px) {
+    .wmtx { padding:14px 12px; }
+    .wmtx h2.wmtx-title { font-size:23px; }
+    .wmtx .wmtx-sub { font-size:13px; }
+    .wmtx .wmtx-base { font-size:14px; padding:12px 14px; }
+    .wmtx .wmtx-note { font-size:12px; }
+    .wmtx th, .wmtx td { font-size:13px; padding:6px 3px; }
+    .wmtx th { font-size:11.5px; }
+    .wmtx td.wmtx-wcm { font-size:14px; }
+    .wmtx td small { font-size:10.5px; }
+    .wmtx .wmtx-box { font-size:13px; padding:10px 14px; }
+    .wmtx .wmtx-foot { font-size:11.5px; }
+  }
 </style>
 <div class="wmtx">
 <h2 class="wmtx-title">WCM 净值目标对照表（修正版）</h2>
@@ -884,7 +898,8 @@ aside.side {
 <footer>出典：<b>楽天証券</b>（基準価額 12/21・ファンドコード JP90C0002EX1）／ <b>Finnhub・ほか</b>（銘柄終値、12/21）／ <b>Invesco公式 月次運用レポート・みんかぶ</b>（組入上位 2026-11-30基準）／各社公式決算・専档整理（売上・純利益）｜ 取得：2026-12-22 07:00 JST（前日07:00→当日07:00 结算）<br>投資勧誘ではありません。</footer>
 </div>
 <div style="margin-top:40px;"><style>
-  .imtx { background:#0d1117; color:#e6edf3; font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif; padding:14px 40px; width:1000px; box-sizing:border-box; }
+  /* web fluid width (2026-12-22): the report column is responsive — never set a fixed px width here, or the block overflows phones and no longer matches the daily report's width. */
+  .imtx { background:#0d1117; color:#e6edf3; font-family:"Noto Sans CJK JP","Hiragino Sans",sans-serif; padding:14px 40px; width:auto; box-sizing:border-box; }
   .imtx h2.imtx-title { font-size:40px; margin:0 0 6px 0; color:#ffffff; }
   .imtx .imtx-sub { font-size:22px; color:#9fb0c3; margin-bottom:10px; line-height:1.5; }
   .imtx .imtx-base { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:14px 22px; font-size:24px; line-height:1.6; margin-bottom:12px; }
@@ -902,6 +917,19 @@ aside.side {
   .imtx .imtx-box .imtx-k { color:#7ee787; font-weight:bold; }
   .imtx .imtx-box b.imtx-t9 { color:#ffd479; }
   .imtx .imtx-foot { font-size:19px; color:#8b98a9; line-height:1.48; }
+  @media (max-width:720px) {
+    .imtx { padding:12px 12px; }
+    .imtx h2.imtx-title { font-size:23px; }
+    .imtx .imtx-sub { font-size:13px; }
+    .imtx .imtx-base { font-size:14px; padding:12px 14px; }
+    .imtx .imtx-note { font-size:12px; }
+    .imtx th, .imtx td { font-size:13px; padding:6px 3px; }
+    .imtx th { font-size:11.5px; }
+    .imtx td.imtx-inv { font-size:14px; }
+    .imtx td small { font-size:10.5px; }
+    .imtx .imtx-box { font-size:13px; padding:10px 14px; }
+    .imtx .imtx-foot { font-size:11.5px; }
+  }
 </style>
 <div class="imtx">
 <h2 class="imtx-title">Invesco 净值目标对照表</h2>
