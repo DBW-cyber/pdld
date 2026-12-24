@@ -1,37 +1,17 @@
 {
  "artist": "FunnyKitten",
- "generated": "2026-12-22",
+ "generated": "2026-12-24",
  "albums": [
   {
-   "fk": 36,
-   "title": "晴天の静けさ",
-   "romaji": "Seiten no Shizukesa",
+   "fk": 37,
+   "title": "陽だまりの庭",
+   "romaji": "Hidamari no Niwa",
    "type": "album",
-   "release": "2026-12-22",
-   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
-   "cover": "covers/fk036.jpg",
+   "release": "2026-12-24",
+   "spotify": "https://open.spotify.com/album/2wqneiPGkYG70bzEi1r9ot",
+   "cover": "covers/fk037.jpg",
    "status": "released",
    "badge": "New"
-  },
-  {
-   "fk": 36,
-   "title": "晴天の静けさ",
-   "romaji": "Seiten no Shizukesa",
-   "type": "album",
-   "release": "2026-12-22",
-   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
-   "cover": "covers/fk036.jpg",
-   "status": "released"
-  },
-  {
-   "fk": 36,
-   "title": "晴天の静けさ",
-   "romaji": "Seiten no Shizukesa",
-   "type": "album",
-   "release": "2026-12-22",
-   "spotify": "https://open.spotify.com/album/6HZxiLXJGL61HgsZzm7868",
-   "cover": "covers/fk036.jpg",
-   "status": "released"
   },
   {
    "fk": 36,
