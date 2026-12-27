@@ -94,6 +94,12 @@ footer{background:#252526 !important;color:#9da3ad !important}
   <h1 id="pageTitle">レポートリンク集</h1>
   <div class="sub" id="pageSub">外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。</div>
 
+  <a class="card" id="card13" href="reports/ai-fukugyo-jigyo-keikaku-2026-12.html">
+    <div class="ttl" id="r13ttl">大阪発・AIデジタル副業 実践事業計画書 2026年12月版</div>
+    <div class="meta" id="r13meta"><span class="tag">レポート</span>2026年12月27日 · AIリサーチレポート（ユーザー提供）</div>
+    <div class="desc" id="r13desc">Museを使って複数の収益源を構築する実践事業計画書の全文。ポイントサイト、クラウド受注、大阪の地元企業向け日中バイリンガルサービス、SNS運用代行、デジタル商品、AI音楽、ウェブサイトとアフィリエイト、AI自動化サービスまで、収益モデル全体像、ルート別の実践方法、各プラットフォームの現行手数料（ココナラ22%、ランサーズ19.8%等）と実際の手取り計算、30日実践計画、経営台帳、在留資格・確定申告・AI著作権の注意点、優先順位の判断と次の一手までを収録。中日混在の原稿を省略なしで全文日本語に翻訳したもの。</div>
+  </a>
+
   <a class="card" id="card12" href="reports/mike-wilson-report-2026-12-13.html">
     <div class="ttl" id="r12ttl">Mike Wilson「S&amp;P 500 は 8,700 へ」牛市判断の検証レポート</div>
     <div class="meta" id="r12meta"><span class="tag">レポート</span>2026年12月13日 · Muse</div>
@@ -175,6 +181,10 @@ var I18N = {
     docTitle: "レポートリンク集",
     pageTitle: "レポートリンク集",
     sub: "外部リサーチレポートの保管場所です。各カードから全文（日本語・中国語・英語）を読めます。",
+        r13href: "reports/ai-fukugyo-jigyo-keikaku-2026-12.html",
+    r13ttl: "大阪発・AIデジタル副業 実践事業計画書 2026年12月版",
+    r13meta: '<span class="tag">レポート</span>2026年12月27日 · AIリサーチレポート（ユーザー提供）',
+    r13desc: "Museを使って複数の収益源を構築する実践事業計画書の全文。ポイントサイト、クラウド受注、大阪の地元企業向け日中バイリンガルサービス、SNS運用代行、デジタル商品、AI音楽、ウェブサイトとアフィリエイト、AI自動化サービスまで、収益モデル全体像、ルート別の実践方法、各プラットフォームの現行手数料（ココナラ22%、ランサーズ19.8%等）と実際の手取り計算、30日実践計画、経営台帳、在留資格・確定申告・AI著作権の注意点、優先順位の判断と次の一手までを収録。中日混在の原稿を省略なしで全文日本語に翻訳したもの。",
         r12href: "reports/mike-wilson-report-2026-12-13.html",
     r12ttl: "Mike Wilson「S&P 500 は 8,700 へ」牛市判断の検証レポート",
     r12meta: '<span class="tag">レポート</span>2026年12月13日 · Muse',
@@ -229,6 +239,10 @@ var I18N = {
     docTitle: "报告链接集",
     pageTitle: "报告链接集",
     sub: "这里存放外部研究报告。点开任意卡片即可阅读全文（日文・中文・英文）。",
+        r13href: "reports/ai-fukugyo-jigyo-keikaku-2026-12.html",
+    r13ttl: "大阪発・AIデジタル副業 実践事業計画書 2026年12月版",
+    r13meta: '<span class="tag">报告</span>2026年12月27日 · AI调研报告（用户提供）',
+    r13desc: "用 Muse 构建多个收入来源的实践事业计划书全文：收益模型全景、各渠道实践方法、平台现行手续费与实际到手计算、30天实操计划、经营账本、法律税务注意事项与优先级判断。中日混排原稿无删减全文日译，日文版。",
         r12href: "reports/mike-wilson-report-2026-12-13.html",
     r12ttl: "Mike Wilson 标普500 8,700点牛市判断核查报告",
     r12meta: '<span class="tag">报告</span>2026年12月13日 · Muse',
@@ -283,6 +297,10 @@ var I18N = {
     docTitle: "Report Index",
     pageTitle: "Report Index",
     sub: "An archive of external research reports. Open any card to read the full text (Japanese / Chinese / English).",
+        r13href: "reports/ai-fukugyo-jigyo-keikaku-2026-12.html",
+    r13ttl: "大阪発・AIデジタル副業 実践事業計画書 2026年12月版",
+    r13meta: '<span class="tag">Report</span>December 27, 2026 | AI research report (user-provided)',
+    r13desc: "Full business plan for building multiple income streams with Muse from Osaka: revenue-model overview, channel-by-channel playbooks, current platform fees and real take-home math, a 30-day action plan, a business ledger, legal and tax notes, and priority calls. Complete, unabridged Japanese translation of the mixed Chinese-Japanese original.",
         r12href: "reports/mike-wilson-report-2026-12-13.html",
     r12ttl: "Fact-Check: Mike Wilson's S&P 500 8,700 Bull Call",
     r12meta: '<span class="tag">Report</span>December 13, 2026 · Muse',
@@ -340,7 +358,7 @@ function setLang(lang) {
   document.title = t.docTitle;
   document.getElementById("pageTitle").textContent = t.pageTitle;
   document.getElementById("pageSub").textContent = t.sub;
-  [["r12", "card12"], ["r11", "card11"], ["r10", "card10"], ["r9", "card9"], ["r8", "card8"], ["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
+  [["r13", "card13"], ["r12", "card12"], ["r11", "card11"], ["r10", "card10"], ["r9", "card9"], ["r8", "card8"], ["r7", "card7"], ["r6", "card6"], ["r5", "card5"], ["r1", "card1"], ["r2", "card2"], ["r3", "card3"], ["r4", "card4"]].forEach(function (pair) {
     var k = pair[0];
     var card = document.getElementById(pair[1]);
     card.href = t[k + "href"];
