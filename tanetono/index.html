@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たねとの TANETONO｜旋律シード工房</title>
+<meta name="description" content="旋律シード工房「たねとの」TANETONO — AI音楽クリエイターのための旋律シード生成ツール。パラメータ・言葉・口ずさみから、完全オリジナルの旋律の種を育てます。おととの OTONO の姉妹プロダクト。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c1c1e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D90Q74HSCT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D90Q74HSCT');
+</script>
+<style>
+  :root{
+    --bg:#1c1c1e; --panel:#2c2c2e; --panel2:#242426; --line:#48484a;
+    --ink:#f5f5f7; --sub:#aeaeb2; --accent:#ff9f0a; --accent-ink:#241a05;
+    --danger:#ff6b60; --radius:14px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    font-size:17px; line-height:1.55; }
+  .wrap{ max-width:880px; margin:0 auto; padding:18px 16px 56px; }
+  header.top{ text-align:center; padding:14px 0 6px; }
+  .brand{ font-size:14px; letter-spacing:.35em; color:var(--accent); font-weight:700; }
+  .brand b{ font-size:34px; letter-spacing:.1em; color:var(--ink); display:block; margin-top:2px; }
+  .tagline{ color:var(--sub); font-size:15px; margin-top:4px; }
+  .status{ text-align:center; color:var(--sub); font-size:15px; min-height:1.5em; margin:8px 0 2px; }
+  .status b{ color:var(--accent); font-weight:700; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; margin-top:14px; }
+  .card h2{ font-size:19px; margin:0 0 8px; padding-left:9px; border-left:4px solid var(--accent); line-height:1.35; }
+  .card p.note{ color:var(--sub); font-size:14.5px; margin:6px 0 10px; }
+  .tabs{ display:flex; gap:8px; margin-top:14px; }
+  .tabs button{ flex:1; padding:13px 6px; border-radius:999px; border:2px solid var(--line);
+    background:var(--panel2); color:var(--ink); font-size:16.5px; font-weight:700; cursor:pointer; }
+  .tabs button.on{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+  label.f{ display:block; font-size:14.5px; color:var(--sub); margin-bottom:4px; }
+  select, input[type="text"], textarea{ width:100%; padding:11px 12px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel2); color:var(--ink); font-size:16.5px; }
+  textarea{ min-height:88px; resize:vertical; }
+  input[type="range"]{ width:100%; accent-color:var(--accent); height:32px; }
+  .bpmrow{ display:flex; align-items:center; gap:10px; }
+  .bpmrow output{ font-weight:800; font-size:19px; min-width:3.2em; text-align:right; color:var(--accent); }
+  .btn{ display:inline-block; padding:12px 20px; border:none; border-radius:999px;
+    background:var(--accent); color:var(--accent-ink); font-size:16.5px; font-weight:800; cursor:pointer; }
+  .btn:active{ filter:brightness(.88); }
+  .btn.ghost{ background:transparent; color:var(--accent); border:2px solid var(--accent); }
+  .btn.small{ padding:8px 14px; font-size:14.5px; }
+  .btn:disabled{ opacity:.45; cursor:default; }
+  .btnrow{ display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+  .err{ color:var(--danger); font-size:15px; min-height:1.4em; margin-top:8px; }
+  canvas.roll{ width:100%; height:150px; display:block; background:var(--panel2);
+    border:1px solid var(--line); border-radius:10px; }
+  .np{ font-size:18px; font-weight:800; margin:2px 0 4px; }
+  .npmeta{ color:var(--sub); font-size:14.5px; }
+  ul.seeds{ list-style:none; margin:10px 0 0; padding:0; }
+  ul.seeds li{ border:1px solid var(--line); border-radius:12px; padding:11px 12px; margin-top:9px;
+    background:var(--panel2); }
+  ul.seeds li.sel{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  ul.seeds .nm{ font-weight:800; font-size:16.5px; }
+  ul.seeds .mt{ color:var(--sub); font-size:13.5px; margin-top:1px; }
+  ul.seeds .ops{ display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; align-items:center; }
+  ul.seeds .ops .btn{ padding:7px 12px; font-size:13.5px; }
+  ul.seeds label.pick{ display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--sub);
+    border:1px solid var(--line); border-radius:999px; padding:6px 11px; cursor:pointer; }
+  ul.seeds label.pick input{ accent-color:var(--accent); width:17px; height:17px; }
+  .kbd{ display:flex; gap:2px; margin-top:8px; overflow-x:auto; padding-bottom:4px; }
+  .kbd div{ flex:0 0 auto; border-radius:5px; padding:5px 7px; font-size:13px; text-align:center;
+    background:var(--panel); border:1px solid var(--line); min-width:44px; }
+  .kbd div b{ display:block; font-size:14.5px; color:var(--accent); }
+  footer{ color:var(--sub); font-size:13.5px; margin-top:22px; line-height:1.7; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">TANETONO<b>たねとの</b></div>
+    <div class="tagline">旋律シード工房 ― 生成の前に、旋律の種を育てる</div>
+  </header>
+  <p class="status" id="status" aria-live="polite">状態：読み込み中です</p>
+
+  <div class="tabs" role="tablist" aria-label="入力方式">
+    <button id="tab-param" class="on" type="button">パラメータで作る</button>
+    <button id="tab-words" type="button">言葉で作る</button>
+    <button id="tab-hum" type="button">口ずさみで作る</button>
+  </div>
+
+  <!-- パラメータ -->
+  <section class="card" id="panel-param">
+    <h2>パラメータで作る</h2>
+    <p class="note">5つのパラメータで種の個性が決まります。選んで「種を生成」を押すと、その場で試聴できます。</p>
+    <div id="param-form"></div>
+    <div class="btnrow">
+      <button class="btn" id="gen-one" type="button">種を生成</button>
+    </div>
+    <p class="err" id="param-err"></p>
+  </section>
+
+  <!-- 言葉 -->
+  <section class="card hidden" id="panel-words">
+    <h2>言葉で作る</h2>
+    <p class="note">「雨の夜に、ゆっくり沈んでいく感じ」のような自由な言葉から、パラメータを読み取って候補を作ります。言葉はこの端末の中だけで処理され、外へ送られることはありません。</p>
+    <label class="f" for="w-text">作りたい種の説明（母語の自由文でかまいません）</label>
+    <textarea id="w-text" placeholder="例：雨の夜、静かに沈んでいくような、ゆっくりした旋律"></textarea>
+    <div class="btnrow">
+      <button class="btn" id="w-extract" type="button">言葉からパラメータを読み取る</button>
+    </div>
+    <p class="note" id="w-summary" aria-live="polite"></p>
+    <div id="words-form"></div>
+    <div class="grid" style="margin-top:12px">
+      <div>
+        <label class="f" for="w-count">候補の数</label>
+        <select id="w-count">
+          <option value="3">3点</option>
+          <option value="4" selected>4点</option>
+          <option value="5">5点</option>
+        </select>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="w-generate" type="button">候補を生成</button>
+    </div>
+    <p class="err" id="words-err"></p>
+  </section>
+
+  <!-- 口ずさみ -->
+  <section class="card hidden" id="panel-hum">
+    <h2>口ずさみで作る</h2>
+    <p class="note">頭に浮かんだ旋律を声に出すだけで、種の原型になります。対象は単旋律（単音のメロディ）のみです。録音はこの端末の中だけで処理され、外へ送られることはありません。</p>
+    <div class="btnrow" style="margin-top:2px">
+      <button class="btn" id="hum-record" type="button">● 録音開始</button>
+      <button class="btn ghost" id="hum-play-raw" type="button" disabled>元の録音を再生</button>
+    </div>
+    <div style="margin-top:12px">
+      <label class="f" for="hum-file">録音済みの音声ファイルから読み込む</label>
+      <input type="file" id="hum-file" accept="audio/*">
+    </div>
+    <p class="note" id="hum-state" aria-live="polite">状態：まだ音声がありません</p>
+    <div class="grid">
+      <div>
+        <label class="f" for="h-mode">調式（自動推定・変更できます）</label>
+        <select id="h-mode"></select>
+      </div>
+      <div>
+        <label class="f" for="h-root">主音</label>
+        <select id="h-root"></select>
+      </div>
+      <div>
+        <label class="f" for="h-bpm">テンポ BPM（量子化の物差し）</label>
+        <div class="bpmrow"><input type="range" id="h-bpm" min="40" max="100" step="1" value="60"><output id="h-bpm-out">60</output></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="hum-quantize" type="button" disabled>音符に取り込む（量子化）</button>
+      <button class="btn ghost" id="hum-play-q" type="button" disabled>取り込んだ旋律を再生</button>
+      <button class="btn ghost" id="hum-confirm" type="button" disabled>種として確定</button>
+    </div>
+    <div class="kbd" id="hum-notes" aria-label="取り込んだ音符"></div>
+    <p class="err" id="hum-err"></p>
+  </section>
+
+  <!-- 候補 -->
+  <section class="card hidden" id="candidates-wrap">
+    <h2>候補の種</h2>
+    <p class="note">聴き比べて、気に入ったものを「種にする」で種の一覧へ移してください。選ばなかった候補もここに残ります。</p>
+    <ul class="seeds" id="candidate-list"></ul>
+  </section>
+
+  <!-- プレーヤー -->
+  <section class="card" id="player-card">
+    <h2>試聴と書き出し</h2>
+    <p class="np" id="np-title">（種が選択されていません）</p>
+    <p class="npmeta" id="np-meta">種の一覧から種を選ぶと、ここで試聴と書き出しができます。</p>
+    <canvas class="roll" id="roll-canvas" width="800" height="150" aria-label="旋律のピアノロール表示"></canvas>
+    <div class="btnrow">
+      <button class="btn" id="play-btn" type="button" disabled>▶ 再生</button>
+      <button class="btn ghost" id="stop-btn" type="button" disabled>■ 停止</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost small" id="exp-wav" type="button" disabled>WAVで書き出す</button>
+      <button class="btn ghost small" id="exp-mp3" type="button" disabled>MP3で書き出す</button>
+      <button class="btn ghost small" id="exp-midi" type="button" disabled>MIDIで書き出す</button>
+    </div>
+    <p class="note">WAVは生成プラットフォームの「参考音源」入力へそのまま渡せます。MIDIはDAWでの継続加工用、MP3は試聴と共有用です。</p>
+    <p class="err" id="play-err"></p>
+  </section>
+
+  <!-- 種の一覧 -->
+  <section class="card" id="library-card">
+    <h2>種の一覧</h2>
+    <p class="note">作った種はこの端末に保存され、ページを更新しても消えません。2つの種に「親にする」チェックを付けると交配（育種）ができます。</p>
+    <div class="btnrow" style="margin-top:2px">
+      <button class="btn" id="breed-btn" type="button" disabled>選んだ2つを交配する</button>
+    </div>
+    <ul class="seeds" id="seed-list"></ul>
+    <p class="note" id="library-empty">まだ種がありません。上のいずれかの方法で最初の種を作ってください。</p>
+  </section>
+
+  <footer>
+    <p>たねとの TANETONO は、AI音楽クリエイターのための旋律シード生成ツールです（おととの／OTONO の姉妹プロダクト）。生成される旋律は、調式・輪郭・動機の規則に基づく完全オリジナルで、既存曲の引用は一切行いません。既存曲の旋律を口ずさんで取り込む使い方は想定範囲外です。音声・文章・パラメータはすべてこの端末の中で処理され、外部へアップロードされません（アクセス解析の Google Analytics のみ動作します）。</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   たねとの TANETONO ― 旋律シード生成エンジン＋UI
+   処理はすべてこの端末内で完結します（アップロードなし）。
+   ============================================================ */
+
+/* ---------- 定数：5パラメータ ---------- */
+var MODES = {
+  yu:     { name:'羽調式',         intervals:[0,2,3,5,7,8,10],  defRoot:62, family:'minor' },
+  miya:   { name:'宮調式',         intervals:[0,2,4,5,7,9,11],  defRoot:60, family:'major' },
+  dorian: { name:'ドリアン',       intervals:[0,2,3,5,7,9,10],  defRoot:55, family:'minor' },
+  lydian: { name:'リディアン',     intervals:[0,2,4,6,7,9,11],  defRoot:53, family:'major' },
+  mixo:   { name:'ミクソリディアン', intervals:[0,2,4,5,7,9,10], defRoot:55, family:'major' }
+};
+var ROOTS = [ {midi:53,name:'F'}, {midi:55,name:'G'}, {midi:57,name:'A'}, {midi:58,name:'B♭'},
+              {midi:60,name:'C'}, {midi:62,name:'D'}, {midi:64,name:'E'} ];
+var CONTOURS = {
+  descend: { name:'下行・嘆息' },
+  arch:    { name:'アーチ形' },
+  wave:    { name:'波浪' },
+  rise:    { name:'緩やかな上昇' },
+  widearch:{ name:'幅広いアーチ形' }
+};
+var REGISTERS = {
+  low:     { name:'低',                 off:-6, half:5 },
+  midlow:  { name:'中低',               off:-3, half:5 },
+  mid:     { name:'中',                 off:0,  half:5 },
+  midhigh: { name:'中高',               off:3,  half:5 },
+  high:    { name:'高',                 off:6,  half:5 },
+  traverse:{ name:'低域から高域への横断', off:0,  half:9 }
+};
+var REGISTER_ORDER = ['low','midlow','mid','midhigh','high','traverse'];
+var DENSITIES = {
+  sparse:  { name:'極めて疎', patterns:[[4],[2,2]] },
+  low:     { name:'疎',       patterns:[[2,2],[4],[2,1,1]] },
+  mid:     { name:'標準',     patterns:[[2,2],[2,1,1],[1,1,2],[3,1]] },
+  high:    { name:'やや密',   patterns:[[2,1,1],[1,1,2],[1,2,1],[2,2]] },
+  flow:    { name:'流れる',   patterns:[[1,1,1,1],[1,1,2],[2,1,1],[1,2,1]] }
+};
+var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function noteName(m){ return NOTE_NAMES[((m%12)+12)%12] + (Math.floor(m/12)-1); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function pick(arr, rng){ return arr[Math.floor(rng()*arr.length)]; }
+
+/* ---------- 決定的乱数（同じ種子からは同じ方向の個体） ---------- */
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function randomSeedInt(){ return Math.floor(Math.random()*2147483646)+1; }
+
+/* ---------- 音階ラダー ---------- */
+function ladderFor(modeKey, root){
+  var iv = MODES[modeKey].intervals, notes = [], o, i, m;
+  for(o=-1; o<=2; o++){ for(i=0; i<iv.length; i++){ m = root + o*12 + iv[i]; if(m>=36 && m<=96) notes.push(m); } }
+  notes.sort(function(a,b){return a-b;});
+  return notes.filter(function(v,idx){ return idx===0 || v!==notes[idx-1]; });
+}
+function nearestInLadder(lad, midi){
+  var best=lad[0], bd=1e9, i, d;
+  for(i=0; i<lad.length; i++){ d=Math.abs(lad[i]-midi); if(d<bd){ bd=d; best=lad[i]; } }
+  return best;
+}
+
+/* ---------- 輪郭ターゲット（0..1） ---------- */
+function contourTarget(t, c){
+  var v;
+  switch(c){
+    case 'descend': v = Math.pow(1-t, 0.8); break;
+    case 'arch':    v = Math.pow(Math.sin(Math.PI*clamp(t,0,1)), 0.9); break;
+    case 'wave':    v = 0.5 + 0.45*Math.sin(2*Math.PI*2*t); break;
+    case 'rise':    v = Math.pow(t, 0.85) - 0.12*Math.sin(2*Math.PI*t)*(1-t); break;
+    case 'widearch':v = Math.pow(Math.sin(Math.PI*clamp(t,0,1)), 0.7); break;
+    default:        v = 0.5;
+  }
+  return clamp(v, 0, 1);
+}
+
+/* ---------- 動機（モチーフ） ---------- */
+function makeMotif(rng){
+  var rhythms = [[2,1,1],[1,1,2],[1,2,1],[2,2],[3,1],[1,3]];
+  var rhythm = pick(rhythms, rng).slice();
+  var deg = [0], steps = [-2,-1,-1,0,1,1,2], i, s;
+  for(i=1; i<rhythm.length; i++){ s = pick(steps, rng); deg.push(clamp(deg[i-1]+s, -4, 4)); }
+  return { rhythm:rhythm, deg:deg };
+}
+
+/* ---------- 和声（1小節1和音・定番進行） ---------- */
+function generateChords(modeKey, root, bars){
+  var fam = MODES[modeKey].family;
+  var base = fam==='minor' ? [0,5,2,6,0,5,3,6,5,0] : [0,3,4,5,0,3,5,4,3,0];
+  var lad = ladderFor(modeKey, root);
+  var lowIdx = lad.indexOf(root-12);
+  if(lowIdx < 0) lowIdx = 7;
+  var out = [], b, ri;
+  for(b=0; b<bars; b++){
+    ri = clamp(lowIdx + base[b % base.length], 0, lad.length-5);
+    out.push([lad[ri], lad[ri+2], lad[ri+4]]);
+  }
+  return out;
+}
+
+/* ---------- 旋律生成（パラメータ→種） ---------- */
+var BARS = 10;
+function generateMelody(params, rngSeed){
+  var rng = mulberry32(rngSeed);
+  var lad = ladderFor(params.mode, params.root);
+  var tonicIdx = lad.indexOf(params.root);
+  if(tonicIdx < 0) tonicIdx = Math.floor(lad.length/2);
+  var reg = REGISTERS[params.register];
+  var center = tonicIdx + reg.off, half = reg.half;
+  var motif = makeMotif(rng);
+  var density = DENSITIES[params.density];
+  var events = [], bar, i, slots, beat, t, deg, target, step, base;
+  var prevDeg = center + Math.round((contourTarget(0, params.contour)-0.5)*2*half);
+  prevDeg = clamp(prevDeg, 0, lad.length-1);
+  for(bar=0; bar<BARS; bar++){
+    var isFinal = (bar === BARS-1);
+    if(bar===0 || bar===4) slots = motif.rhythm.slice();
+    else if(bar===8){
+      var head = motif.rhythm.slice(0,2), rest = 4 - head.reduce(function(a,b){return a+b;},0);
+      slots = rest > 0 ? head.concat([rest]) : head;
+    }
+    else slots = pick(density.patterns, rng).slice();
+    if(isFinal) slots = [4];
+    beat = 0;
+    for(i=0; i<slots.length; i++){
+      t = (bar*4 + beat) / (BARS*4);
+      if(isFinal){
+        deg = tonicIdx;
+      } else if((bar===0 || bar===4) && i < motif.deg.length){
+        if(bar===0){ base = (i===0) ? prevDeg : center + Math.round((contourTarget(0,params.contour)-0.5)*2*half); deg = base + motif.deg[i]; if(i===0) deg = prevDeg; }
+        else { base = center + Math.round((contourTarget(bar/BARS, params.contour)-0.5)*2*half); deg = base + motif.deg[i] + (rng()<0.4 ? (rng()<0.5?1:-1) : 0); }
+      } else {
+        target = center + (contourTarget(t, params.contour)-0.5)*2*half;
+        step = pick([-2,-1,-1,0,1,1,2,2], rng);
+        deg = Math.round(prevDeg + step + (target - prevDeg)*0.35);
+      }
+      deg = clamp(deg, center-half-2, center+half+2);
+      deg = clamp(deg, 0, lad.length-1);
+      if(isFinal) deg = tonicIdx;
+      events.push([bar, beat, lad[deg], slots[i]]);
+      prevDeg = deg; beat += slots[i];
+    }
+  }
+  return { melody: events, motif: motif };
+}
+
+/* ---------- 種オブジェクト ---------- */
+var seedCounter = 0;
+function makeSeed(params, rngSeed, source, extra){
+  var g = generateMelody(params, rngSeed);
+  var s = {
+    id: 'seed-' + Date.now().toString(36) + '-' + (seedCounter++),
+    name: '',
+    source: source,               /* param | words | hum | breed */
+    params: { mode:params.mode, root:params.root, contour:params.contour,
+              register:params.register, bpm:params.bpm, density:params.density },
+    rngSeed: rngSeed,
+    melody: g.melody,
+    chords: generateChords(params.mode, params.root, BARS),
+    bars: BARS,
+    createdAt: Date.now()
+  };
+  if(extra){ for(var k in extra) s[k] = extra[k]; }
+  s.name = defaultSeedName(s);
+  return s;
+}
+function defaultSeedName(s){
+  var p = s.params;
+  var src = { param:'', words:'言葉の種：', hum:'口ずさみの種：', breed:'交配の種：' }[s.source] || '';
+  return src + MODES[p.mode].name + '・' + CONTOURS[p.contour].name + 'の種';
+}
+function seedMetaText(s){
+  var p = s.params;
+  var rootName = '-'; for(var i=0;i<ROOTS.length;i++) if(ROOTS[i].midi===p.root) rootName = ROOTS[i].name;
+  return rootName + ' ' + MODES[p.mode].name + '／' + CONTOURS[p.contour].name + '／音域：' + REGISTERS[p.register].name +
+         '／BPM ' + p.bpm + '／密度：' + DENSITIES[p.density].name + '／' + s.bars + '小節・' + s.melody.length + '音';
+}
+function seedDurationSec(s){ return s.bars * 4 * 60 / s.params.bpm; }
+
+/* ---------- 育種：度数への変換と交配・変異 ---------- */
+function toDegrees(seed){
+  var lad = ladderFor(seed.params.mode, seed.params.root);
+  var ti = lad.indexOf(seed.params.root); if(ti<0) ti = 0;
+  return seed.melody.map(function(e){ var idx = lad.indexOf(e[2]); return [e[0], e[1], (idx<0? ti : idx) - ti, e[3]]; });
+}
+function fromDegrees(params, degEvents, bars){
+  var lad = ladderFor(params.mode, params.root);
+  var ti = lad.indexOf(params.root); if(ti<0) ti = Math.floor(lad.length/2);
+  return degEvents.map(function(e){ return [e[0], e[1], lad[clamp(ti + e[2], 0, lad.length-1)], e[3]]; });
+}
+function breedSeeds(a, b, rngSeed){
+  var rng = mulberry32(rngSeed);
+  var params = {
+    mode:     rng()<0.5 ? a.params.mode : b.params.mode,
+    root:     0,
+    contour:  rng()<0.5 ? a.params.contour : b.params.contour,
+    register: rng()<0.5 ? a.params.register : b.params.register,
+    bpm:      Math.round((a.params.bpm + b.params.bpm)/2),
+    density:  rng()<0.5 ? a.params.density : b.params.density
+  };
+  params.root = MODES[params.mode].defRoot;
+  /* 子の土台を生成し、前半フレーズを親A・後半を親Bの度数列で置き換える */
+  var base = makeSeed(params, rngSeed, 'breed');
+  var degA = toDegrees(a), degB = toDegrees(b);
+  var childDeg = toDegrees(base);
+  function splice(srcDeg, fromBar, toBar){
+    var byBar = {};
+    srcDeg.forEach(function(e){ if(e[0]>=fromBar && e[0]<toBar){ (byBar[e[0]] = byBar[e[0]] || []).push(e); } });
+    childDeg = childDeg.filter(function(e){ return !(e[0]>=fromBar && e[0]<toBar && byBar[e[0]]); });
+    Object.keys(byBar).forEach(function(k){ byBar[k].forEach(function(e){ childDeg.push(e); }); });
+  }
+  splice(degA, 0, 4);
+  splice(degB, 5, 9);
+  /* 変異：各音を低確率で±1度ずらす */
+  childDeg = childDeg.map(function(e){
+    if(e[0] === base.bars-1) return e;
+    if(rng() < 0.15) return [e[0], e[1], e[2] + (rng()<0.5?-1:1), e[3]];
+    return e;
+  });
+  childDeg.sort(function(x,y){ return (x[0]-y[0]) || (x[1]-y[1]); });
+  base.melody = fromDegrees(params, childDeg, base.bars);
+  /* 最終小節は主音で締める */
+  base.melody = base.melody.filter(function(e){ return e[0] !== base.bars-1; });
+  var lad = ladderFor(params.mode, params.root);
+  base.melody.push([base.bars-1, 0, lad[lad.indexOf(params.root)], 4]);
+  base.chords = generateChords(params.mode, params.root, base.bars);
+  base.parents = [a.name, b.name];
+  base.name = '交配の種：' + a.name + ' × ' + b.name;
+  return base;
+}
+
+/* ============================================================
+   音響エンジン（Web Audio ピアノ系シンセ＋低速パッド）
+   ライブ再生とオフライン書き出しで同じ合成関数を使う。
+   ============================================================ */
+function midiFreq(m){ return 440 * Math.pow(2, (m-69)/12); }
+
+function pianoTone(ctx, dest, freq, t, dur, vel){
+  var partials = [[1,1.0],[2,0.52],[3,0.30],[4,0.17],[5,0.10],[6,0.055],[7,0.03]];
+  var g = ctx.createGain(); g.connect(dest);
+  var tau = clamp(3.0 * Math.pow(110/freq, 0.5), 1.1, 3.8);
+  var peak = 0.22 * vel;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + 0.008);
+  g.gain.setTargetAtTime(0.0001, t + Math.min(dur, 0.4), tau/3.2);
+  var B = 0.00025, i, k, f, o, og;
+  for(i=0; i<partials.length; i++){
+    k = partials[i][0]; f = k * freq * Math.sqrt(1 + B*k*k);
+    if(f > 12000) break;
+    o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    og = ctx.createGain(); og.gain.value = partials[i][1];
+    o.connect(og); og.connect(g);
+    o.start(t); o.stop(t + dur + tau*1.6);
+  }
+  return g;
+}
+function padTone(ctx, dest, freq, t, dur){
+  var g = ctx.createGain(); g.connect(dest);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.045, t + Math.min(1.2, dur*0.3));
+  g.gain.setValueAtTime(0.045, t + Math.max(0, dur - 1.2));
+  g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
+  [[1,1.0],[2,0.25]].forEach(function(pr){
+    var o = ctx.createOscillator(); o.type='sine'; o.frequency.value = freq*pr[0];
+    var og = ctx.createGain(); og.gain.value = pr[1];
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.5);
+  });
+}
+function buildGraph(ctx){
+  var master = ctx.createGain(); master.gain.value = 0.9;
+  var delay = ctx.createDelay(1.0); delay.delayTime.value = 0.27;
+  var fb = ctx.createGain(); fb.gain.value = 0.24;
+  var wet = ctx.createGain(); wet.gain.value = 0.14;
+  master.connect(ctx.destination);
+  master.connect(delay); delay.connect(fb); fb.connect(delay);
+  delay.connect(wet); wet.connect(ctx.destination);
+  return master;
+}
+function scheduleSeed(ctx, dest, seed, startAt){
+  var spb = 60 / seed.params.bpm, i, e, t;
+  for(i=0; i<seed.melody.length; i++){
+    e = seed.melody[i];
+    t = startAt + (e[0]*4 + e[1]) * spb;
+    pianoTone(ctx, dest, midiFreq(e[2]), t, e[3]*spb, 0.85);
+  }
+  for(i=0; i<seed.chords.length; i++){
+    t = startAt + i*4*spb;
+    seed.chords[i].forEach(function(m){ padTone(ctx, dest, midiFreq(m), t, 4*spb); });
+  }
+  return seedDurationSec(seed);
+}
+
+/* ---------- ライブ再生 ---------- */
+var liveCtx = null, liveNodes = [], playing = false, playTimer = null, onPlayEnd = null;
+function ensureCtx(){
+  if(!liveCtx) liveCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(liveCtx.state === 'suspended') liveCtx.resume();
+  return liveCtx;
+}
+function playSeed(seed, done){
+  stopPlayback();
+  var ctx = ensureCtx();
+  var master = buildGraph(ctx);
+  liveNodes.push(master);
+  var dur = scheduleSeed(ctx, master, seed, ctx.currentTime + 0.08);
+  playing = true; onPlayEnd = done || null;
+  playTimer = setTimeout(function(){ playing = false; if(onPlayEnd) onPlayEnd(); refreshPlayButtons(); }, (dur + 1.6) * 1000);
+  refreshPlayButtons();
+  return dur;
+}
+function stopPlayback(){
+  if(playTimer){ clearTimeout(playTimer); playTimer = null; }
+  if(liveCtx){
+    liveNodes.forEach(function(n){ try{ n.disconnect(); }catch(e){} });
+    liveNodes = [];
+  }
+  var was = playing; playing = false;
+  if(was && onPlayEnd){ var f = onPlayEnd; onPlayEnd = null; }
+  refreshPlayButtons();
+}
+function refreshPlayButtons(){
+  var has = !!currentSeed;
+  document.getElementById('play-btn').disabled = !has || playing;
+  document.getElementById('stop-btn').disabled = !playing;
+}
+
+/* ---------- オフライン描画 → WAV / MP3 ---------- */
+function renderOffline(seed){
+  var sr = 44100;
+  var dur = seedDurationSec(seed) + 2.2;
+  var off = new OfflineAudioContext(2, Math.ceil(sr*dur), sr);
+  var master = off.createGain(); master.gain.value = 0.9; master.connect(off.destination);
+  scheduleSeed(off, master, seed, 0.05);
+  return off.startRendering();
+}
+function audioBufferToWav(buf){
+  var nCh = 2, sr = buf.sampleRate, len = buf.length;
+  var inter = new Float32Array(len * nCh), ch0 = buf.getChannelData(0), ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0;
+  for(var i=0; i<len; i++){ inter[i*2] = ch0[i]; inter[i*2+1] = ch1[i]; }
+  var bytes = 44 + len * nCh * 2, ab = new ArrayBuffer(bytes), v = new DataView(ab);
+  function ws(off, s){ for(var i=0;i<s.length;i++) v.setUint8(off+i, s.charCodeAt(i)); }
+  ws(0,'RIFF'); v.setUint32(4, bytes-8, true); ws(8,'WAVE'); ws(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,nCh,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*nCh*2,true); v.setUint16(32,nCh*2,true); v.setUint16(34,16,true);
+  ws(36,'data'); v.setUint32(40, len*nCh*2, true);
+  var off2 = 44;
+  for(var j=0; j<inter.length; j++){ var s = clamp(inter[j], -1, 1); v.setInt16(off2, s<0 ? s*0x8000 : s*0x7FFF, true); off2 += 2; }
+  return new Blob([ab], { type:'audio/wav' });
+}
+var lameLoading = null;
+function loadLame(){
+  if(window.Mp3Encoder) return Promise.resolve(true);
+  if(lameLoading) return lameLoading;
+  lameLoading = new Promise(function(res){
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';
+    s.onload = function(){ res(!!window.Mp3Encoder); };
+    s.onerror = function(){ res(false); };
+    document.head.appendChild(s);
+  });
+  return lameLoading;
+}
+function audioBufferToMp3(buf){
+  var enc = new window.Mp3Encoder(2, buf.sampleRate, 192);
+  var left = buf.getChannelData(0), right = buf.numberOfChannels > 1 ? buf.getChannelData(1) : left;
+  function to16(f){ var o = new Int16Array(f.length); for(var i=0;i<f.length;i++){ var s = clamp(f[i],-1,1); o[i] = s<0 ? s*0x8000 : s*0x7FFF; } return o; }
+  var L = to16(left), R = to16(right), parts = [], i, d;
+  for(i=0; i<L.length; i += 1152){ d = enc.encodeBuffer(L.subarray(i, i+1152), R.subarray(i, i+1152)); if(d.length) parts.push(new Int8Array(d)); }
+  d = enc.flush(); if(d.length) parts.push(new Int8Array(d));
+  return new Blob(parts, { type:'audio/mpeg' });
+}
+function downloadBlob(blob, filename){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function safeFilename(name){ return name.replace(/[\\\/:*?"<>|]/g, '_').slice(0, 60) || 'tanetono-seed'; }
+
+/* ---------- MIDI 書き出し（SMF format 0、FK-040 と同形式） ---------- */
+function vlqBytes(n){ var out=[n & 0x7F]; n >>= 7; while(n){ out.unshift(0x80 | (n & 0x7F)); n >>= 7; } return out; }
+function seedToMidi(seed){
+  var tpq = 480, ev = [], i, e, t0, t1;
+  var uspq = Math.round(60000000 / seed.params.bpm);
+  ev.push([0, 0, [0xFF, 0x51, 0x03, (uspq>>16)&0xFF, (uspq>>8)&0xFF, uspq&0xFF]]);
+  seed.melody.forEach(function(m){
+    t0 = Math.round((m[0]*4 + m[1]) * tpq); t1 = Math.round(t0 + m[3]*tpq*0.95);
+    ev.push([t0, 1, [0x90, m[2], 84]]); ev.push([t1, 2, [0x80, m[2], 0]]);
+  });
+  seed.chords.forEach(function(ch, bar){
+    t0 = bar*4*tpq; t1 = Math.round(t0 + 4*tpq*0.98);
+    ch.forEach(function(m){ ev.push([t0, 1, [0x91, m, 40]]); ev.push([t1, 2, [0x81, m, 0]]); });
+  });
+  ev.sort(function(a,b){ return (a[0]-b[0]) || (a[1]-b[1]); });
+  var track = [], last = 0;
+  ev.forEach(function(en){ track = track.concat(vlqBytes(en[0]-last), en[2]); last = en[0]; });
+  track = track.concat([0x00, 0xFF, 0x2F, 0x00]);
+  var head = [0x4D,0x54,0x68,0x64, 0,0,0,6, 0,0, 0,1, (tpq>>8)&0xFF, tpq&0xFF];
+  var trkHead = [0x4D,0x54,0x72,0x6B, (track.length>>>24)&0xFF, (track.length>>>16)&0xFF, (track.length>>>8)&0xFF, track.length&0xFF];
+  return new Blob([new Uint8Array(head.concat(trkHead, track))], { type:'audio/midi' });
+}
+
+/* ============================================================
+   言葉の説明 → パラメータ抽出（端末内キーワード対応表）
+   ============================================================ */
+var WORD_RULES = [
+  { keys:['沈む','沈ん','下が','下降','落ち','沈','降','落','sink','fall','down'], field:'contour', value:'descend', label:'輪郭は下行・嘆息' },
+  { keys:['上が','上昇','昇る','登る','昇','rise','up'], field:'contour', value:'rise', label:'輪郭は緩やかな上昇' },
+  { keys:['波','うねり','揺れ','ゆら','揺','wave','波浪','荡'], field:'contour', value:'wave', label:'輪郭は波浪' },
+  { keys:['虹','アーチ','弧','山な','arch','rainbow'], field:'contour', value:'arch', label:'輪郭はアーチ形' },
+  { keys:['広が','大きく','壮大','横断','wide','広','大'], field:'contour', value:'widearch', label:'輪郭は幅広いアーチ形' },
+  { keys:['雨','夜','暗','寂し','悲し','哀','憂','rain','night','dark','深夜','静か'], field:'mode', value:'yu', label:'調式は羽調式寄り' },
+  { keys:['晴','明る','朝','光','太陽','sun','bright','陽','阳光'], field:'mode', value:'miya', label:'調式は宮調式寄り' },
+  { keys:['霧','夢','浮','霞','fog','dream','梦','朦'], field:'mode', value:'dorian', label:'調式はドリアン寄り' },
+  { keys:['風','空','軽','透明','浮遊','wind','sky','飘'], field:'mode', value:'lydian', label:'調式はリディアン寄り' },
+  { keys:['夕','懐かし','黄昏','温か','夕阳','温暖'], field:'mode', value:'mixo', label:'調式はミクソリディアン寄り' },
+  { keys:['低い','深い','低沉','深','low'], field:'register', value:'low', label:'音域は低め' },
+  { keys:['高い','高く','軽やか','high','轻盈'], field:'register', value:'high', label:'音域は高め' },
+  { keys:['まばら','疎','少ない','余白','留白','sparse','稀疏','少'], field:'density', value:'sparse', label:'密度は極めて疎' },
+  { keys:['やや密','少し多'], field:'density', value:'high', label:'密度はやや密' },
+  { keys:['流れ','たくさん','密','flow','流动','多'], field:'density', value:'flow', label:'密度は流れる' }
+];
+var BPM_RULES = [
+  { keys:['とてもゆっくり','非常にゆっくり','极慢'], bpm:50, label:'テンポはとてもゆっくり（BPM 50）' },
+  { keys:['ゆっくり','ゆったり','緩やか','遅い','slow','慢','缓慢'], bpm:56, label:'テンポはゆっくり（BPM 56）' },
+  { keys:['少し速','やや速'], bpm:66, label:'テンポは少し速め（BPM 66）' },
+  { keys:['速い','速く','fast','快'], bpm:72, label:'テンポは速め（BPM 72）' }
+];
+function extractFromWords(text){
+  var patch = {}, notes = [], used = {}, i, j, r, hit;
+  for(i=0; i<WORD_RULES.length; i++){
+    r = WORD_RULES[i];
+    if(used[r.field]) continue;
+    hit = null;
+    for(j=0; j<r.keys.length; j++){ if(text.indexOf(r.keys[j]) >= 0){ hit = r.keys[j]; break; } }
+    if(hit){ patch[r.field] = r.value; used[r.field] = true; notes.push('「' + hit + '」→ ' + r.label); }
+  }
+  for(i=0; i<BPM_RULES.length; i++){
+    r = BPM_RULES[i]; hit = null;
+    for(j=0; j<r.keys.length; j++){ if(text.indexOf(r.keys[j]) >= 0){ hit = r.keys[j]; break; } }
+    if(hit){ patch.bpm = r.bpm; notes.push('「' + hit + '」→ ' + r.label); break; }
+  }
+  return { patch: patch, notes: notes };
+}
+
+/* ============================================================
+   口ずさみ：音高抽出と量子化（すべて端末内）
+   ============================================================ */
+function autoCorrelate(buf, sr){
+  var SIZE = buf.length, rms = 0, i, j;
+  for(i=0; i<SIZE; i++) rms += buf[i]*buf[i];
+  rms = Math.sqrt(rms/SIZE);
+  if(rms < 0.012) return -1;
+  var minLag = Math.floor(sr/700), maxLag = Math.ceil(sr/55);
+  var bestLag = -1, bestCorr = -1, prevCorr = 1, found = false;
+  for(var lag = minLag; lag <= maxLag && lag < SIZE-16; lag++){
+    var corr = 0;
+    for(j=0; j<SIZE-lag; j += 2) corr += buf[j]*buf[j+lag];
+    if(corr > 0.9 && prevCorr > 0.9 && corr < prevCorr && !found){ found = true; break; }
+    if(corr > bestCorr){ bestCorr = corr; bestLag = lag; }
+    prevCorr = corr;
+  }
+  if(bestLag <= 0) return -1;
+  var freq = sr / bestLag;
+  if(freq < 50 || freq > 750) return -1;
+  return freq;
+}
+function detectNotes(channelData, sr){
+  /* 2倍ダウンサンプルで解析を軽くする */
+  var ds = 2, n = Math.floor(channelData.length/ds), buf = new Float32Array(n), i;
+  for(i=0; i<n; i++) buf[i] = channelData[i*ds];
+  var dsr = sr/ds, frameSize = 2048, hop = 1024;
+  var frames = [], pos, f, seg;
+  for(pos=0; pos+frameSize<=n; pos+=hop){
+    seg = buf.subarray(pos, pos+frameSize);
+    f = autoCorrelate(seg, dsr);
+    frames.push(f > 0 ? 69 + 12*Math.log2(f/440) : null);
+  }
+  /* メディアンフィルタ（幅5） */
+  var med = frames.map(function(v, idx){
+    var w = [], k;
+    for(k=-2; k<=2; k++){ var x = frames[idx+k]; if(x !== null && x !== undefined) w.push(x); }
+    if(!w.length) return null;
+    w.sort(function(a,b){return a-b;}); return w[Math.floor(w.length/2)];
+  });
+  var hopSec = hop/dsr, notes = [], cur = null;
+  function close(endIdx){
+    if(cur && cur.count >= 3){
+      var dur = (endIdx - cur.start) * hopSec;
+      if(dur >= 0.09) notes.push({ start: cur.start*hopSec, dur: dur, midi: Math.round(cur.sum/cur.count) });
+    }
+    cur = null;
+  }
+  for(i=0; i<med.length; i++){
+    var m = med[i];
+    if(m === null){ if(cur && i - cur.last > 3) close(i); continue; }
+    if(!cur){ cur = { start:i, last:i, sum:m, count:1, ref:m }; continue; }
+    if(Math.abs(m - cur.ref) < 0.6){ cur.sum += m; cur.count++; cur.last = i; }
+    else { close(i); cur = { start:i, last:i, sum:m, count:1, ref:m }; }
+  }
+  close(med.length);
+  return notes;
+}
+function suggestModeRoot(rawNotes){
+  var best = null, cnt, tot;
+  var pcs = rawNotes.map(function(n){ return ((n.midi%12)+12)%12; });
+  var lastPc = pcs[pcs.length-1];
+  var freq = {}; pcs.forEach(function(p){ freq[p] = (freq[p]||0)+1; });
+  Object.keys(MODES).forEach(function(mk){
+    ROOTS.forEach(function(rt){
+      var scalePcs = MODES[mk].intervals.map(function(iv){ return (((rt.midi+iv)%12)+12)%12; });
+      cnt = 0;
+      pcs.forEach(function(p){ if(scalePcs.indexOf(p) >= 0) cnt++; });
+      tot = pcs.length ? cnt/pcs.length : 0;
+      /* 同点のときは、最後の音＝主音、次いで最頻の音＝主音を優先する */
+      var bonus = 0;
+      if(((rt.midi%12)+12)%12 === lastPc) bonus += 0.02;
+      bonus += (freq[((rt.midi%12)+12)%12] || 0) * 0.002;
+      var score = tot + bonus;
+      if(!best || score > best.score) best = { mode:mk, root:rt.midi, score:score };
+    });
+  });
+  return best;
+}
+function estimateParams(rawNotes, mode, root, bpm){
+  var lad = ladderFor(mode, root), ti = lad.indexOf(root); if(ti<0) ti = 10;
+  var midis = rawNotes.map(function(n){ return n.midi; });
+  var third = Math.max(1, Math.floor(midis.length/3));
+  function mean(a){ return a.reduce(function(x,y){return x+y;},0)/Math.max(1,a.length); }
+  var f = mean(midis.slice(0,third)), m = mean(midis.slice(third, third*2)), l = mean(midis.slice(-third));
+  var contour = 'wave';
+  if(l < f - 1.5 && m <= f + 1) contour = 'descend';
+  else if(l > f + 1.5) contour = 'rise';
+  else if(m > f + 1.5 && m > l + 1) contour = 'arch';
+  var sorted = midis.slice().sort(function(a,b){return a-b;});
+  var medianDeg = lad.indexOf(nearestInLadder(lad, sorted[Math.floor(sorted.length/2)])) - ti;
+  var register = medianDeg <= -5 ? 'low' : medianDeg <= -2 ? 'midlow' : medianDeg <= 2 ? 'mid' : medianDeg <= 5 ? 'midhigh' : 'high';
+  var totalSec = rawNotes.length ? (rawNotes[rawNotes.length-1].start + rawNotes[rawNotes.length-1].dur) : 0;
+  var barsEst = Math.max(1, Math.round(totalSec / (4*60/bpm)));
+  var perBar = rawNotes.length / barsEst;
+  var density = perBar <= 1.2 ? 'sparse' : perBar <= 1.8 ? 'low' : perBar <= 2.6 ? 'mid' : perBar <= 3.4 ? 'high' : 'flow';
+  return { contour:contour, register:register, density:density };
+}
+function quantizeHum(rawNotes, mode, root, bpm){
+  var spb = 60/bpm, lad = ladderFor(mode, root);
+  var ev = rawNotes.map(function(n){
+    var onset = Math.round((n.start/spb)*2)/2;
+    var dur = Math.max(0.5, Math.round((n.dur/spb)*2)/2);
+    return [Math.floor(onset/4), Math.round((onset%4)*2)/2, nearestInLadder(lad, n.midi), dur];
+  });
+  ev.sort(function(a,b){ return (a[0]-b[0]) || (a[1]-b[1]); });
+  /* 重なりの除去 */
+  var out = [], i, endPrev = -1, endCur;
+  for(i=0; i<ev.length; i++){
+    var startAbs = ev[i][0]*4 + ev[i][1];
+    if(startAbs < endPrev) continue;
+    endCur = startAbs + ev[i][3];
+    out.push(ev[i]); endPrev = endCur;
+  }
+  var bars = out.length ? Math.min(16, out[out.length-1][0] + 1) : 0;
+  return { melody: out, bars: bars };
+}
+
+/* ============================================================
+   状態管理・保存（localStorage：更新しても消えない）
+   ============================================================ */
+var LS_KEY = 'tanetono_seeds_v1';
+var library = [], candidates = [], currentSeed = null;
+var checkedParents = {};
+function saveAll(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({ library:library, candidates:candidates })); }catch(e){}
+  updateStatus();
+}
+function loadAll(){
+  try{
+    var d = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if(d){ library = d.library || []; candidates = d.candidates || []; }
+  }catch(e){}
+}
+function updateStatus(extra){
+  var st = document.getElementById('status');
+  var msg = '状態：種の一覧に ' + library.length + ' 個' + (candidates.length ? '、候補 ' + candidates.length + ' 点' : '') + 'あります';
+  if(currentSeed) msg += '／選択中：' + currentSeed.name;
+  if(extra) msg += '／' + extra;
+  st.innerHTML = '';
+  var b = document.createElement('b'); b.textContent = msg; st.appendChild(b);
+}
+
+/* ============================================================
+   パラメータフォーム（共通部品）
+   ============================================================ */
+function buildParamForm(containerId, prefix){
+  var c = document.getElementById(containerId);
+  function opts(obj, sel){ return Object.keys(obj).map(function(k){ return '<option value="' + k + '"' + (k===sel?' selected':'') + '>' + obj[k].name + '</option>'; }).join(''); }
+  var rootOpts = ROOTS.map(function(r){ return '<option value="' + r.midi + '">' + r.name + '</option>'; }).join('');
+  c.innerHTML =
+    '<div class="grid">' +
+    '<div><label class="f" for="' + prefix + '-mode">1. 調式</label><select id="' + prefix + '-mode">' + opts(MODES,'yu') + '</select></div>' +
+    '<div><label class="f" for="' + prefix + '-root">主音</label><select id="' + prefix + '-root">' + rootOpts + '</select></div>' +
+    '<div><label class="f" for="' + prefix + '-contour">2. 旋律の輪郭</label><select id="' + prefix + '-contour">' + opts(CONTOURS,'descend') + '</select></div>' +
+    '<div><label class="f" for="' + prefix + '-register">4. 音域</label><select id="' + prefix + '-register">' + opts(REGISTERS,'mid') + '</select></div>' +
+    '<div><label class="f" for="' + prefix + '-density">5. 密度</label><select id="' + prefix + '-density">' + opts(DENSITIES,'low') + '</select></div>' +
+    '<div><label class="f" for="' + prefix + '-bpm">5. 速度 BPM（50〜80）</label><div class="bpmrow"><input type="range" id="' + prefix + '-bpm" min="50" max="80" step="1" value="56"><output id="' + prefix + '-bpm-out">56</output></div></div>' +
+    '</div>' +
+    '<p class="note">3. 動機（3〜5音のコア）は生成のたびにエンジンが提示し、種の中で反復・変奏します。</p>';
+  var modeSel = document.getElementById(prefix + '-mode');
+  var rootSel = document.getElementById(prefix + '-root');
+  rootSel.value = '62';
+  modeSel.addEventListener('change', function(){ rootSel.value = String(MODES[modeSel.value].defRoot); });
+  var bpm = document.getElementById(prefix + '-bpm'), out = document.getElementById(prefix + '-bpm-out');
+  bpm.addEventListener('input', function(){ out.textContent = bpm.value; });
+}
+function readParams(prefix){
+  return {
+    mode: document.getElementById(prefix + '-mode').value,
+    root: parseInt(document.getElementById(prefix + '-root').value, 10),
+    contour: document.getElementById(prefix + '-contour').value,
+    register: document.getElementById(prefix + '-register').value,
+    density: document.getElementById(prefix + '-density').value,
+    bpm: parseInt(document.getElementById(prefix + '-bpm').value, 10)
+  };
+}
+function applyParams(prefix, p){
+  if(p.mode){ var ms = document.getElementById(prefix + '-mode'); ms.value = p.mode; document.getElementById(prefix + '-root').value = String(MODES[p.mode].defRoot); }
+  if(p.root) document.getElementById(prefix + '-root').value = String(p.root);
+  if(p.contour) document.getElementById(prefix + '-contour').value = p.contour;
+  if(p.register) document.getElementById(prefix + '-register').value = p.register;
+  if(p.density) document.getElementById(prefix + '-density').value = p.density;
+  if(p.bpm){ var b = document.getElementById(prefix + '-bpm'); b.value = String(p.bpm); document.getElementById(prefix + '-bpm-out').textContent = String(p.bpm); }
+}
+
+/* ============================================================
+   ピアノロール描画
+   ============================================================ */
+function drawRoll(seed){
+  var cv = document.getElementById('roll-canvas');
+  var w = cv.clientWidth || 800, h = 150, dpr = window.devicePixelRatio || 1;
+  cv.width = w * dpr; cv.height = h * dpr;
+  var g = cv.getContext('2d'); g.scale(dpr, dpr);
+  g.clearRect(0, 0, w, h);
+  if(!seed){ g.fillStyle = '#aeaeb2'; g.font = '14px sans-serif'; g.fillText('種を選ぶと旋律がここに表示されます', 12, 24); return; }
+  var all = seed.melody.map(function(e){return e[2];}).concat([seed.params.root]);
+  var lo = Math.min.apply(null, all) - 2, hi = Math.max.apply(null, all) + 2;
+  var totalBeats = seed.bars * 4;
+  var x = function(beat){ return 8 + (w-16) * beat / totalBeats; };
+  var y = function(m){ return 8 + (h-24) * (1 - (m - lo) / Math.max(1, hi - lo)); };
+  g.strokeStyle = '#48484a'; g.lineWidth = 1;
+  for(var b=0; b<=seed.bars; b++){ g.beginPath(); g.moveTo(x(b*4), 6); g.lineTo(x(b*4), h-16); g.stroke(); }
+  g.fillStyle = 'rgba(255,159,10,0.13)';
+  seed.chords.forEach(function(ch, bar){ var yy = y(Math.max.apply(null, ch)); g.fillRect(x(bar*4), yy, (w-16)*4/totalBeats, h-16-yy); });
+  g.fillStyle = '#ff9f0a';
+  seed.melody.forEach(function(e){
+    var nx = x(e[0]*4 + e[1]), nw = Math.max(5, (w-16) * e[3] / totalBeats - 2), ny = y(e[2]);
+    g.beginPath();
+    if(g.roundRect) g.roundRect(nx, ny-5, nw, 10, 5); else g.rect(nx, ny-5, nw, 10);
+    g.fill();
+  });
+  g.fillStyle = '#aeaeb2'; g.font = '11px sans-serif';
+  g.fillText(noteName(hi-2) + ' 〜 ' + noteName(lo+2) + '／' + seed.bars + '小節', 8, h-3);
+}
+
+/* ============================================================
+   一覧の描画・選択・操作
+   ============================================================ */
+function selectSeed(seed){
+  currentSeed = seed;
+  document.getElementById('np-title').textContent = seed ? seed.name : '（種が選択されていません）';
+  document.getElementById('np-meta').textContent = seed ? seedMetaText(seed) : '種の一覧から種を選ぶと、ここで試聴と書き出しができます。';
+  ['exp-wav','exp-mp3','exp-midi'].forEach(function(id){ document.getElementById(id).disabled = !seed; });
+  refreshPlayButtons();
+  drawRoll(seed);
+  renderLibrary(); renderCandidates();
+  updateStatus();
+}
+function findSeed(list, id){ for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]; return null; }
+function opsButton(label, cls){ var b = document.createElement('button'); b.type='button'; b.className = 'btn small' + (cls ? ' ' + cls : ''); b.textContent = label; return b; }
+function renderList(ulId, list, isLibrary){
+  var ul = document.getElementById(ulId);
+  ul.innerHTML = '';
+  list.forEach(function(s){
+    var li = document.createElement('li');
+    if(currentSeed && currentSeed.id === s.id) li.className = 'sel';
+    var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = s.name;
+    var mt = document.createElement('div'); mt.className = 'mt'; mt.textContent = seedMetaText(s);
+    li.appendChild(nm); li.appendChild(mt);
+    var ops = document.createElement('div'); ops.className = 'ops';
+    var bPlay = opsButton('▶ 試聴');
+    bPlay.addEventListener('click', function(){ selectSeed(s); playSeed(s); });
+    ops.appendChild(bPlay);
+    var bSel = opsButton('選択', 'ghost');
+    bSel.addEventListener('click', function(){ selectSeed(s); });
+    ops.appendChild(bSel);
+    if(isLibrary){
+      var bVar = opsButton('変奏', 'ghost');
+      bVar.addEventListener('click', function(){
+        var v = makeSeed(s.params, randomSeedInt(), s.source);
+        v.name = s.name + '（変奏）';
+        library.unshift(v); saveAll(); renderLibrary(); selectSeed(v);
+        updateStatus('変奏を作りました');
+      });
+      ops.appendChild(bVar);
+      var bUp = opsButton('音域↑', 'ghost');
+      bUp.addEventListener('click', function(){ shiftRegister(s, 1); });
+      ops.appendChild(bUp);
+      var bDn = opsButton('音域↓', 'ghost');
+      bDn.addEventListener('click', function(){ shiftRegister(s, -1); });
+      ops.appendChild(bDn);
+      var bRen = opsButton('名前', 'ghost');
+      bRen.addEventListener('click', function(){
+        var n = prompt('種の名前', s.name);
+        if(n){ s.name = n; saveAll(); renderLibrary(); if(currentSeed && currentSeed.id===s.id) selectSeed(s); }
+      });
+      ops.appendChild(bRen);
+      var lab = document.createElement('label'); lab.className = 'pick';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!checkedParents[s.id];
+      cb.addEventListener('change', function(){ checkedParents[s.id] = cb.checked; refreshBreedBtn(); });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode('親にする'));
+      ops.appendChild(lab);
+    } else {
+      var bAdopt = opsButton('種にする');
+      bAdopt.addEventListener('click', function(){
+        candidates = candidates.filter(function(x){ return x.id !== s.id; });
+        library.unshift(s); saveAll(); renderCandidates(); renderLibrary(); selectSeed(s);
+        updateStatus('候補を種の一覧へ移しました');
+      });
+      ops.appendChild(bAdopt);
+    }
+    var bDel = opsButton('削除', 'ghost');
+    bDel.addEventListener('click', function(){
+      if(isLibrary){ library = library.filter(function(x){ return x.id !== s.id; }); delete checkedParents[s.id]; }
+      else candidates = candidates.filter(function(x){ return x.id !== s.id; });
+      if(currentSeed && currentSeed.id === s.id) currentSeed = null;
+      saveAll(); renderLibrary(); renderCandidates(); selectSeed(currentSeed);
+      updateStatus('削除しました');
+    });
+    ops.appendChild(bDel);
+    li.appendChild(ops);
+    ul.appendChild(li);
+  });
+}
+function renderLibrary(){
+  renderList('seed-list', library, true);
+  document.getElementById('library-empty').style.display = library.length ? 'none' : '';
+  document.getElementById('candidates-wrap').classList.toggle('hidden', candidates.length === 0);
+  refreshBreedBtn();
+}
+function renderCandidates(){
+  renderList('candidate-list', candidates, false);
+  document.getElementById('candidates-wrap').classList.toggle('hidden', candidates.length === 0);
+}
+function refreshBreedBtn(){
+  var n = Object.keys(checkedParents).filter(function(k){ return checkedParents[k] && findSeed(library, k); }).length;
+  document.getElementById('breed-btn').disabled = n !== 2;
+}
+function shiftRegister(s, dir){
+  var idx = REGISTER_ORDER.indexOf(s.params.register);
+  var ni = clamp(idx + dir, 0, REGISTER_ORDER.length - 1);
+  if(ni === idx) return;
+  var p = { mode:s.params.mode, root:s.params.root, contour:s.params.contour,
+            register:REGISTER_ORDER[ni], bpm:s.params.bpm, density:s.params.density };
+  var v = makeSeed(p, s.rngSeed, s.source);
+  v.name = s.name + '（音域' + (dir>0?'↑':'↓') + '）';
+  library.unshift(v); saveAll(); renderLibrary(); selectSeed(v);
+  updateStatus('音域をずらした個体を作りました');
+}
+
+/* ============================================================
+   書き出し
+   ============================================================ */
+function setErr(id, msg){ document.getElementById(id).textContent = msg || ''; }
+function bindExports(){
+  document.getElementById('exp-wav').addEventListener('click', function(){
+    if(!currentSeed) return;
+    setErr('play-err', 'WAVを作成しています…');
+    renderOffline(currentSeed).then(function(buf){
+      downloadBlob(audioBufferToWav(buf), safeFilename(currentSeed.name) + '.wav');
+      setErr('play-err', '');
+      updateStatus('WAVを書き出しました');
+    }).catch(function(){ setErr('play-err', 'WAVの作成に失敗しました'); });
+  });
+  document.getElementById('exp-mp3').addEventListener('click', function(){
+    if(!currentSeed) return;
+    setErr('play-err', 'MP3を作成しています…');
+    loadLame().then(function(ok){
+      if(!ok){ setErr('play-err', 'MP3エンコーダを読み込めませんでした（オンラインのときに再試行してください）。WAV／MIDIはそのまま使えます。'); return; }
+      return renderOffline(currentSeed).then(function(buf){
+        downloadBlob(audioBufferToMp3(buf), safeFilename(currentSeed.name) + '.mp3');
+        setErr('play-err', '');
+        updateStatus('MP3を書き出しました');
+      });
+    }).catch(function(){ setErr('play-err', 'MP3の作成に失敗しました'); });
+  });
+  document.getElementById('exp-midi').addEventListener('click', function(){
+    if(!currentSeed) return;
+    downloadBlob(seedToMidi(currentSeed), safeFilename(currentSeed.name) + '.mid');
+    updateStatus('MIDIを書き出しました');
+  });
+  document.getElementById('play-btn').addEventListener('click', function(){ if(currentSeed) playSeed(currentSeed); });
+  document.getElementById('stop-btn').addEventListener('click', function(){ stopPlayback(); });
+}
+
+/* ============================================================
+   口ずさみ UI
+   ============================================================ */
+var humBuffer = null, humRawNotes = [], humDraft = null, mediaRecorder = null, recChunks = [], recStream = null;
+function setHumState(msg){ document.getElementById('hum-state').textContent = '状態：' + msg; }
+function humAnalyze(buffer){
+  humBuffer = buffer;
+  setHumState('音高を解析しています…');
+  setTimeout(function(){
+    var data = buffer.getChannelData(0);
+    humRawNotes = detectNotes(data, buffer.sampleRate);
+    if(!humRawNotes.length){
+      setHumState('音符を検出できませんでした。静かな場所で、はっきりと単旋律を口ずさんで再試行してください');
+      document.getElementById('hum-quantize').disabled = true;
+      return;
+    }
+    var sug = suggestModeRoot(humRawNotes);
+    if(sug){
+      document.getElementById('h-mode').value = sug.mode;
+      document.getElementById('h-root').value = String(sug.root);
+    }
+    document.getElementById('hum-quantize').disabled = false;
+    document.getElementById('hum-play-raw').disabled = false;
+    setHumState(humRawNotes.length + ' 個の音符のもとを検出しました（約 ' + buffer.duration.toFixed(1) + ' 秒）。「音符に取り込む（量子化）」を押してください');
+    humQuantize();
+  }, 30);
+}
+function humQuantize(){
+  if(!humRawNotes.length) return;
+  var mode = document.getElementById('h-mode').value;
+  var root = parseInt(document.getElementById('h-root').value, 10);
+  var bpm = parseInt(document.getElementById('h-bpm').value, 10);
+  var q = quantizeHum(humRawNotes, mode, root, bpm);
+  if(!q.bars){ setErr('hum-err', '量子化できる音符がありませんでした'); return; }
+  var est = estimateParams(humRawNotes, mode, root, bpm);
+  var params = { mode:mode, root:root, contour:est.contour, register:est.register, bpm:bpm, density:est.density };
+  humDraft = {
+    id: 'seed-hum-' + Date.now().toString(36), name: '', source: 'hum', params: params,
+    rngSeed: 0, melody: q.melody, chords: generateChords(mode, root, q.bars), bars: q.bars, createdAt: Date.now()
+  };
+  humDraft.name = defaultSeedName(humDraft);
+  var box = document.getElementById('hum-notes');
+  box.innerHTML = '';
+  humDraft.melody.forEach(function(e){
+    var d = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = noteName(e[2]);
+    d.appendChild(b); d.appendChild(document.createTextNode(e[3] + '拍'));
+    box.appendChild(d);
+  });
+  document.getElementById('hum-play-q').disabled = false;
+  document.getElementById('hum-confirm').disabled = false;
+  setErr('hum-err', '');
+  setHumState('取り込みました：' + q.bars + ' 小節・' + q.melody.length + ' 音（調式 ' + MODES[mode].name + '）。試聴して、よければ「種として確定」してください');
+}
+function bindHum(){
+  var modeOpts = Object.keys(MODES).map(function(k){ return '<option value="' + k + '">' + MODES[k].name + '</option>'; }).join('');
+  document.getElementById('h-mode').innerHTML = modeOpts;
+  document.getElementById('h-root').innerHTML = ROOTS.map(function(r){ return '<option value="' + r.midi + '">' + r.name + '</option>'; }).join('');
+  document.getElementById('h-mode').value = 'yu';
+  document.getElementById('h-root').value = '62';
+  var bpm = document.getElementById('h-bpm');
+  bpm.addEventListener('input', function(){ document.getElementById('h-bpm-out').textContent = bpm.value; });
+  ['h-mode','h-root'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ if(humRawNotes.length) humQuantize(); }); });
+  bpm.addEventListener('change', function(){ if(humRawNotes.length) humQuantize(); });
+  document.getElementById('hum-quantize').addEventListener('click', humQuantize);
+  document.getElementById('hum-play-q').addEventListener('click', function(){ if(humDraft) playSeed(humDraft); });
+  document.getElementById('hum-confirm').addEventListener('click', function(){
+    if(!humDraft) return;
+    library.unshift(humDraft);
+    var s = humDraft; humDraft = null;
+    document.getElementById('hum-confirm').disabled = true;
+    saveAll(); renderLibrary(); selectSeed(s);
+    updateStatus('口ずさみの種を確定しました');
+    setHumState('種として確定し、種の一覧へ保存しました');
+  });
+  document.getElementById('hum-play-raw').addEventListener('click', function(){
+    if(!humBuffer) return;
+    var ctx = ensureCtx();
+    var src = ctx.createBufferSource(); src.buffer = humBuffer; src.connect(ctx.destination); src.start();
+  });
+  document.getElementById('hum-file').addEventListener('change', function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if(!f) return;
+    setHumState('ファイルを読み込んでいます…');
+    f.arrayBuffer().then(function(ab){
+      return ensureCtx().decodeAudioData(ab);
+    }).then(function(buffer){
+      humAnalyze(buffer);
+    }).catch(function(){ setHumState('音声ファイルを読み込めませんでした'); });
+  });
+  var recBtn = document.getElementById('hum-record');
+  recBtn.addEventListener('click', function(){
+    if(mediaRecorder && mediaRecorder.state === 'recording'){
+      mediaRecorder.stop(); return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setErr('hum-err', 'このブラウザではマイク録音が使えません。音声ファイルの読み込みをお使いください。');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+      recStream = stream; recChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = function(e){ if(e.data.size) recChunks.push(e.data); };
+      mediaRecorder.onstop = function(){
+        recBtn.textContent = '● 録音開始';
+        if(recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream = null; }
+        var blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+        blob.arrayBuffer().then(function(ab){ return ensureCtx().decodeAudioData(ab); })
+          .then(function(buffer){ humAnalyze(buffer); })
+          .catch(function(){ setHumState('録音を読み込めませんでした'); });
+      };
+      mediaRecorder.start();
+      recBtn.textContent = '■ 録音停止';
+      setHumState('録音中です。単旋律を口ずさんでください');
+      setErr('hum-err', '');
+    }).catch(function(){ setErr('hum-err', 'マイクの使用が許可されませんでした'); });
+  });
+}
+
+/* ============================================================
+   タブ・生成・交配の配線と初期化
+   ============================================================ */
+function bindTabs(){
+  var tabs = { param:'panel-param', words:'panel-words', hum:'panel-hum' };
+  Object.keys(tabs).forEach(function(k){
+    document.getElementById('tab-' + k).addEventListener('click', function(){
+      Object.keys(tabs).forEach(function(k2){
+        document.getElementById('tab-' + k2).classList.toggle('on', k2 === k);
+        document.getElementById(tabs[k2]).classList.toggle('hidden', k2 !== k);
+      });
+    });
+  });
+}
+function init(){
+  buildParamForm('param-form', 'p');
+  buildParamForm('words-form', 'w');
+  bindTabs(); bindHum(); bindExports();
+  document.getElementById('gen-one').addEventListener('click', function(){
+    var s = makeSeed(readParams('p'), randomSeedInt(), 'param');
+    library.unshift(s); saveAll(); renderLibrary(); selectSeed(s);
+    playSeed(s);
+    updateStatus('種を生成しました');
+  });
+  document.getElementById('w-extract').addEventListener('click', function(){
+    var text = document.getElementById('w-text').value.trim();
+    if(!text){ setErr('words-err', 'まず説明の文を入力してください'); return; }
+    setErr('words-err', '');
+    var cur = readParams('w');
+    var ex = extractFromWords(text);
+    var merged = { mode: ex.patch.mode || cur.mode, root: ex.patch.mode ? MODES[ex.patch.mode].defRoot : cur.root,
+                   contour: ex.patch.contour || cur.contour, register: ex.patch.register || cur.register,
+                   density: ex.patch.density || cur.density, bpm: ex.patch.bpm || cur.bpm };
+    applyParams('w', merged);
+    document.getElementById('w-summary').textContent = ex.notes.length
+      ? '読み取り結果：' + ex.notes.join('／') + '。下のパラメータで確認・修正してから「候補を生成」を押してください。'
+      : '対応するキーワードが見つかりませんでした。下のパラメータを直接選んで「候補を生成」を押してください。';
+  });
+  document.getElementById('w-generate').addEventListener('click', function(){
+    var n = parseInt(document.getElementById('w-count').value, 10);
+    var params = readParams('w');
+    for(var i=0; i<n; i++) candidates.unshift(makeSeed(params, randomSeedInt(), 'words'));
+    saveAll(); renderCandidates(); renderLibrary();
+    updateStatus('候補を ' + n + ' 点生成しました');
+    document.getElementById('candidates-wrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  document.getElementById('breed-btn').addEventListener('click', function(){
+    var ids = Object.keys(checkedParents).filter(function(k){ return checkedParents[k] && findSeed(library, k); });
+    if(ids.length !== 2) return;
+    var child = breedSeeds(findSeed(library, ids[0]), findSeed(library, ids[1]), randomSeedInt());
+    library.unshift(child); saveAll(); renderLibrary(); selectSeed(child);
+    updateStatus('交配で新しい種が生まれました');
+  });
+  window.addEventListener('resize', function(){ drawRoll(currentSeed); });
+  loadAll();
+  renderLibrary(); renderCandidates();
+  if(library.length) selectSeed(library[0]); else { drawRoll(null); refreshPlayButtons(); }
+  updateStatus();
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
