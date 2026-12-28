@@ -5,6 +5,8 @@ base = pathlib.Path.home() / "workspace/pdld-site/reports"
 md = (base / "muse-hand-report-2026-12.ja.md").read_text(encoding="utf-8")
 body = markdown.markdown(md, extensions=["tables", "fenced_code"])
 body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+# 2026-12-28 user request: note-style cover image at the very front
+body = '<p class="cover-wrap"><img alt="MacBookのそばに置かれたロボットハンド" src="assets-musehand/cover.jpg" /></p>\n' + body
 
 tpl = (base / "chatgpt-dataforce-report-2026-12-01.html").read_text(encoding="utf-8")
 title = "プログラミング経験ゼロが挑んだ「Muse Hand」開発記録"
@@ -27,6 +29,8 @@ h1{font-size:34px}
 h2{font-size:25px}
 h3{font-size:20px}
 .subtitle{font-size:18px}
+.content img{max-width:100%;max-height:72vh;width:auto;height:auto;display:block;margin:14px auto;border-radius:10px}
+.cover-wrap{margin:6px 0 4px}
 </style>
 </head>"""
 tpl = tpl.replace("</head>", boost, 1)
