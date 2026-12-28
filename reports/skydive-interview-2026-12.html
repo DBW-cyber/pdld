@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硅谷101 E265 访谈要点：Skydive 与 GPT-6.3 Astra</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+<style id="pdld-dark-theme">
+/* Dark theme (VS Code style) - user request 2026-12-02 */
+:root{
+  --navy:#e8ecf3; --blue:#4da3ff; --ink:#d4d4d4; --muted:#9da3ad;
+  --line:#3c3c3c; --paper:#252526; --bg:#1e1e1e; --gold:#d7ba7d;
+  --green:#89d185; --red:#f48771;
+}
+html,body{background:#1e1e1e !important;color:#d4d4d4 !important}
+main,article,.content,.wrap,.container,.paper{background-color:#252526 !important}
+header{background:linear-gradient(125deg,#252526,#2d2d30) !important;color:#ffffff !important}
+h1,h2,h3,h4,h5,h6{color:#ffffff !important;border-color:#3c3c3c !important}
+p,li,td,span,div{color:inherit}
+a{color:#3794ff !important}
+blockquote,.notice,.callout,.warning,.note,.alert{background:#2d2d30 !important;color:#d4d4d4 !important;border-color:#4da3ff !important}
+table{border-color:#3c3c3c !important}
+th{background:#333337 !important;color:#ffffff !important;border-color:#3c3c3c !important}
+td{border-color:#3c3c3c !important;color:#d4d4d4 !important}
+tr:nth-child(even) td{background:#2a2a2c !important}
+tr:nth-child(odd) td{background:transparent !important}
+code,pre{background:#111111 !important;color:#ce9178 !important;border-color:#3c3c3c !important}
+hr{border-color:#3c3c3c !important}
+img{border-color:#3c3c3c !important}
+input,select,textarea{background:#3c3c3c !important;color:#ffffff !important;border-color:#555555 !important}
+button{background:#0e639c !important;color:#ffffff !important;border-color:#0e639c !important}
+.eyebrow,.subtitle,.meta,.small{color:#9da3ad !important}
+footer{background:#252526 !important;color:#9da3ad !important}
+</style>
+<style id="pdld-font-boost">
+body{font-size:17.5px}
+.content p,.content li{font-size:17.5px}
+table{font-size:15.5px}
+h1{font-size:34px}
+h2{font-size:25px}
+h3{font-size:20px}
+.subtitle{font-size:18px}
+.content img{max-width:100%;max-height:72vh;width:auto;height:auto;display:block;margin:14px auto;border-radius:10px}
+.cover-wrap{margin:6px 0 4px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>硅谷101 E265 访谈要点：Skydive 与 GPT-6.3 Astra</h1>
+  <div class="subtitle">OpenAI 的桌面操控 Agent 为何快 17～26 倍，以及它与 Muse Hand 撞上的同一道权限墙</div>
+  <div class="meta">日期：2026年12月28日　｜　播客访谈要点整理（中文）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：中国語（簡体字）</div>
+</div>
+
+<p>本要点整理自播客《硅谷101》第 E265 期《AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型》，节目于2026年12月21日发布（录制于12月17日），主播泓君，嘉宾为黄东旭（Llama Ventures 合伙人、PingCAP 联合创始人兼 CTO）与 Henry Yin（MoE Capital 创始合伙人）。本文件为要点整理，非节目原文；原文与收听链接见文末。</p>
+<h2>先说清名字：是 Skydive</h2>
+<p>这期节目聊的那个能操作电脑的 OpenAI 产品，名字叫 <strong>Skydive</strong>——不是微软网盘的旧名 SkyDrive。它的来源是 OpenAI 在2025年收购的 Sky 团队，正式发布的桌面操控产品定名 Skydive，于2026年12月14日推出。</p>
+<h2>Skydive 是什么</h2>
+<p>Skydive 是一个看着你的屏幕、听你说话、直接替你操作 Mac 的桌面 Agent。Sam Altman 认为它给人机交互带来的改变，堪比2007年苹果的多点触控屏幕。它不再是一个弹出式的聊天窗口，而是把整个操作系统和显示器当作一块可以书写、批注和操控的画板。</p>
+<h2>它为什么快</h2>
+<p>嘉宾实测最强烈的感受是速度：Skydive 的操作响应比旧版 Computer Use 方案提升了 <strong>17～26 倍</strong>，而底层运行的只是中档模型 GPT-6.1 Terra。黄东旭结合自己正在亲手复刻这套系统的经验，给出的架构拆解有三点：</p>
+<ol>
+<li><strong>大小脑协同</strong>：前端「小脑」是特调的决策分类器，直接输出屏幕坐标、点击、轨迹等动作；复杂推理才异步交给后台大模型，结果再回插给前端执行。</li>
+<li><strong>非文本 Decoder</strong>：动作的本质是空间坐标而非语言，输出端不再逐字解码文本 Token，而是改造成直接吐出动作的分类器，这是低延迟的关键。</li>
+<li><strong>全双工流式推理</strong>：边听指令、边看画面、边执行、可随时打断，抛弃了「一问一答」的半双工模式。嘉宾预判这会成为推理引擎的新一轮技术竞赛，而复刻门槛最高的一环正是推理引擎本身。</li>
+</ol>
+<p>新用法也随之出现：躺着用语音翻论文、划重点存笔记；看外文漫画时让它把中文译文实时排在原文旁边；甚至在德州扑克里实时计算胜率——嘉宾调侃，这类游戏可能已经被 Agent「杀死了」。</p>
+<h2>与 Muse Hand 的关系：同一道权限的墙</h2>
+<p>Skydive 是彻底的本地产品，需要用户交出 macOS 辅助功能（Accessibility）等最高控制权——这正是个人项目 Muse Hand 卡住的那道门。区别在于：Skydive 是正规签名的原生应用，权限归属天然成立；而 Muse Hand 的启动器是脚本、实际干活的是系统 Python，系统设置里给出的授权落不到干活的进程上。差别不在功能清单，而在应用的身份与打包形态。</p>
+<p>权利者本人对此的看法是：Muse Hand 正是对标 OpenAI 的 Skydive 而做的一次尝试。OpenAI 能做到的事情，Muse 没有理由做不到；他也期待 Muse 在不久的将来推出同类的桌面操作功能。</p>
+<h2>隐私与风控</h2>
+<p>访谈中两位嘉宾的共识是：想让这类全权接管式 Agent 用得爽，就要让渡隐私——常驻登录的邮箱、微信等应用都在 Agent 的视野之内。一个具体细节是：微信桌面端一旦被这类 Agent 操作（甚至截图画面包含微信窗口），会触发风控、自动退出登录。黄东旭的应对是双轨物理隔离：最核心的敏感资产放在一台独立的 Linux 机器上处理，禁止任何云端 AI 介入；日常杂务则放开给云端 Agent。</p>
+<h2>GPT-6.3 Astra</h2>
+<p>本期另一半篇幅给了 OpenAI 同期发布的旗舰模型 GPT-6.3 Astra：它在20分钟内把经碎纸机粉碎的文档拼接还原，还能只看笔杆的晃动轨迹反推书写内容。其视频分析成本因流式切割与时间轴差分压缩等策略大幅下降，单次分析从数美元量级降到几十美分量级。</p>
+<h2>其他要点</h2>
+<ul>
+<li><strong>垂直模型被吃掉</strong>：OpenAI 解散了专门为机器人训练动作模型的团队——空间理解靠多模态预训练自然涌现，并未使用专门采购的遥操作数据。具身领域仅剩底层百赫兹级的关节动力学控制（System 0）还是专属壁垒。</li>
+<li><strong>任务分工框架</strong>：目标能精确定义、结果易验证的任务，适合交给 Coding Agent 后台批处理；艺术性、主观性强、标准难一次量化的任务，更依赖 Skydive 这类实时 GUI 协同。</li>
+<li><strong>OpenAI 的组织形态</strong>：Dots、Codex、Skydive 等产品入口彼此割裂，嘉宾问过内部人员，对方同样困惑——组织进化太快，普遍是「先发布再说」；但嘉宾判断终局会走向整合。</li>
+<li><strong>估值与年终盘点</strong>：OpenAI 新一轮融资后估值约1.25万亿美元，增长动能转向 To B 企业工作流替代；2026年的标志性事件包括纯数学被机器突破、DeepSeek V4 开源。</li>
+</ul>
+<h2>原文与收听链接</h2>
+<ul>
+<li>节目页（声湃）：<a href="https://wav.pub/e/WPTK_QSqJtqxrkJ5Y6vbc">https://wav.pub/e/WPTK_QSqJtqxrkJ5Y6vbc</a></li>
+<li>全文文字稿（读简）：<a href="https://www.dujian.net/content/8a35c401d?column=ai-featured-weekly&amp;issue=2026-W52&amp;entry=8a35c401d">https://www.dujian.net/content/8a35c401d?column=ai-featured-weekly&amp;issue=2026-W52&amp;entry=8a35c401d</a></li>
+<li>结构化详细简报（Stream Reducer）：<a href="https://reducer.xgoose.org/items/15990?from=%2Fbrowse&amp;workspace=1">https://reducer.xgoose.org/items/15990?from=%2Fbrowse&amp;workspace=1</a></li>
+<li>YouTube 视频版：<a href="https://www.youtube.com/watch?v=mh9vt-T2h9I">https://www.youtube.com/watch?v=mh9vt-T2h9I</a></li>
+</ul>
+<p>※本文件是访谈要点的整理，节目中的判断与数据均为节目嘉宾的观点，不保证准确性。</p>
+</div>
+<footer>
+<p>※本文件是访谈要点的整理，节目中的判断与数据均为节目嘉宾的观点，不保证准确性。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
