@@ -71,6 +71,16 @@
   ul.playlist li.failed .nm::after{ content:"（読み込み失敗・タップで再試行）"; color:var(--danger); font-size:14px; }
   footer{ text-align:center; color:var(--sub); font-size:14px; margin-top:28px; }
   .hidden{ display:none; }
+  /* sub controls: wake lock toggle / dim screen */
+  .subctl{ display:flex; gap:10px; margin-top:14px; }
+  .sbtn{ flex:1; padding:12px 8px; font-size:16px; font-weight:700; border-radius:12px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
+  .sbtn:active{ filter:brightness(.94); }
+  .sbtn[disabled]{ opacity:.55; cursor:default; }
+  #dimOverlay{ position:fixed; inset:0; background:#000; z-index:999;
+    display:none; align-items:center; justify-content:center; }
+  #dimOverlay.show{ display:flex; }
+  #dimOverlay span{ color:#2b2b2b; font-size:15px; }
 </style>
 </head>
 <body>
@@ -110,11 +120,17 @@
       <button class="tbtn" id="next">⏭<br>次へ</button>
     </div>
     <p class="note" style="text-align:center;">最後まで聴くと、最初に戻って再生が続きます（全曲ループ）。</p>
+    <div class="subctl">
+      <button class="sbtn" id="wakeBtn">画面オフ防止：オン</button>
+      <button class="sbtn" id="dimBtn">画面を暗くする</button>
+    </div>
     <ul class="playlist" id="playlist"></ul>
   </section>
 
   <footer>ききとの KIKITONO — 音源はあなたの Google Drive から直接再生されます。このページのサーバーには何もアップロードされません。</footer>
 </div>
+
+<div id="dimOverlay"><span>タップで戻る</span></div>
 
 <audio id="audio" preload="metadata"></audio>
 
@@ -179,13 +195,18 @@ function play(i, autoplay){
   if (autoplay) audio.play().catch(() => { $("status").textContent = "▶ を押してください"; });
 }
 
-audio.addEventListener("playing", () => { $("status").textContent = "再生中"; $("disc").classList.add("spin"); $("playBtn").textContent = "⏸"; });
-audio.addEventListener("pause", () => { $("disc").classList.remove("spin"); $("playBtn").textContent = "▶"; if (audio.currentTime > 0 && !audio.ended) $("status").textContent = "一時停止"; });
+audio.addEventListener("playing", () => { $("status").textContent = "再生中"; $("disc").classList.add("spin"); $("playBtn").textContent = "⏸";
+  if ("mediaSession" in navigator) { try{ navigator.mediaSession.playbackState = "playing"; }catch(e){} }
+  acquireWakeLock(); });
+audio.addEventListener("pause", () => { $("disc").classList.remove("spin"); $("playBtn").textContent = "▶"; if (audio.currentTime > 0 && !audio.ended) $("status").textContent = "一時停止";
+  if ("mediaSession" in navigator) { try{ navigator.mediaSession.playbackState = "paused"; }catch(e){} }
+  releaseWakeLock(); });
 audio.addEventListener("ended", () => play(idx + 1, true));
-audio.addEventListener("loadedmetadata", () => { $("dur").textContent = fmt(audio.duration); });
+audio.addEventListener("loadedmetadata", () => { $("dur").textContent = fmt(audio.duration); updatePositionState(); });
 audio.addEventListener("timeupdate", () => {
   $("cur").textContent = fmt(audio.currentTime);
   if (audio.duration) $("seek").value = Math.round(audio.currentTime / audio.duration * 1000);
+  updatePositionState();
 });
 audio.addEventListener("error", () => {
   const t = tracks[idx]; if (!t) return;
@@ -213,7 +234,62 @@ if ("mediaSession" in navigator){
   navigator.mediaSession.setActionHandler("seekforward", () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
   navigator.mediaSession.setActionHandler("play", () => audio.play().catch(()=>{}));
   navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+  try{ navigator.mediaSession.setActionHandler("seekto", d => {
+    if (d && typeof d.seekTime === "number" && audio.duration) audio.currentTime = d.seekTime;
+  }); }catch(e){ /* seekto unsupported */ }
 }
+
+/* Media Session: position state so the lock screen shows progress / seek bar */
+function updatePositionState(){
+  if (!("mediaSession" in navigator) || !("setPositionState" in navigator.mediaSession)) return;
+  const d = audio.duration;
+  if (!isFinite(d) || d <= 0) return;
+  try{
+    navigator.mediaSession.setPositionState({
+      duration: d,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(Math.max(0, audio.currentTime || 0), d)
+    });
+  }catch(e){ /* ignore */ }
+}
+
+/* Wake Lock: keep the screen from auto-sleeping while playing.
+   Unsupported browsers simply skip it. The user can turn it off with the toggle. */
+let wakeLock = null;
+let wakeLockWanted = true;
+const wakeSupported = "wakeLock" in navigator;
+function updateWakeBtn(){
+  const b = $("wakeBtn"); if (!b) return;
+  if (!wakeSupported){ b.textContent = "画面オフ防止：非対応"; b.disabled = true; return; }
+  b.textContent = "画面オフ防止：" + (wakeLockWanted ? "オン" : "オフ");
+}
+async function acquireWakeLock(){
+  if (!wakeSupported || !wakeLockWanted || wakeLock) return;
+  try{
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; });
+  }catch(e){ /* not visible / denied: stay silent */ }
+}
+async function releaseWakeLock(){
+  if (!wakeLock) return;
+  try{ await wakeLock.release(); }catch(e){ /* ignore */ }
+  wakeLock = null;
+}
+$("wakeBtn").addEventListener("click", () => {
+  wakeLockWanted = !wakeLockWanted;
+  if (!wakeLockWanted) releaseWakeLock();
+  else if (!audio.paused && idx >= 0) acquireWakeLock();
+  updateWakeBtn();
+});
+document.addEventListener("visibilitychange", () => {
+  /* Wake locks are released automatically when the page is hidden; re-acquire on return. */
+  if (document.visibilityState === "visible" && !audio.paused && idx >= 0) acquireWakeLock();
+});
+updateWakeBtn();
+
+/* Dim screen for night use: near-black overlay, tap to dismiss. Playback continues. */
+$("dimBtn").addEventListener("click", () => $("dimOverlay").classList.add("show"));
+$("dimOverlay").addEventListener("click", () => $("dimOverlay").classList.remove("show"));
 
 $("buildFromLinks").addEventListener("click", () => {
   const lines = $("links").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
