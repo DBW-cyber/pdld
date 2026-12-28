@@ -36,6 +36,11 @@
   .btn:active{ background:var(--moss-deep); }
   .btn.ghost{ background:transparent; color:var(--moss); border:2px solid var(--moss); }
   .err{ color:var(--danger); font-size:16px; min-height:1.4em; margin-top:8px; }
+  /* local file drop zone / share message */
+  .dropzone{ border:2px dashed var(--line); border-radius:14px; padding:18px 14px;
+    text-align:center; color:var(--sub); font-size:16px; margin-top:12px; }
+  .dropzone.over{ border-color:var(--moss); color:var(--moss); background:var(--bg); }
+  .sharemsg{ color:var(--sub); font-size:15px; min-height:1.4em; margin-top:8px; text-align:center; }
   /* player */
   .disc-wrap{ display:flex; justify-content:center; padding:8px 0 2px; }
   .disc{ width:172px; height:172px; border-radius:50%;
@@ -92,10 +97,17 @@
 
   <section class="card" id="loader">
     <h2>1. 音源を読み込む</h2>
-    <p class="note">Google Drive の<b>ファイル共有リンク</b>を、1行に1つずつ貼ってください（リンクを知っている全員が聴ける設定のファイルが再生できます）。mp3 など音源ファイルへの直接リンクも使えます。</p>
+    <p class="note">Google Drive の<b>ファイル共有リンク</b>を、1行に1つずつ貼ってください（リンクを知っている全員が聴ける設定のファイルが再生できます）。mp3 など音源ファイルへの直接リンクも使えます。<b>フォルダのリンクはここでは開けません</b>（フォルダの中身を並べるにはキーが必要です）。フォルダで受け取った場合は、ファイル単体のリンクを貼るか、下の「ファイルを選ぶ」をお使いください。</p>
     <textarea id="links" placeholder="https://drive.google.com/file/d/…………/view&#10;https://drive.google.com/file/d/…………/view"></textarea>
     <button class="btn" id="buildFromLinks">プレイリストを作る</button>
     <div class="err" id="linkErr"></div>
+
+    <h2 style="margin-top:26px;">端末のファイルから読み込む（おすすめ）</h2>
+    <p class="note">この端末にある音源ファイルを、そのまま読み込めます。ファイルは端末の外に出ません。キーもリンクも要りません。</p>
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg,.aac,.opus" multiple class="hidden">
+    <button class="btn" id="pickFiles">ファイルを選ぶ</button>
+    <div class="dropzone" id="dropZone">ここに音源ファイルをドラッグ＆ドロップしても読み込めます</div>
+    <div class="err" id="fileErr"></div>
 
     <h2 style="margin-top:26px;">フォルダから読み込む場合</h2>
     <p class="note">フォルダの中身を自動で並べるには、Google Drive API キーが必要です（お持ちの方のみ）。キーはこの端末の中にだけ保存され、外部に送信されません。</p>
@@ -124,10 +136,14 @@
       <button class="sbtn" id="wakeBtn">画面オフ防止：オン</button>
       <button class="sbtn" id="dimBtn">画面を暗くする</button>
     </div>
+    <div class="subctl">
+      <button class="sbtn" id="shareBtn">プレイリストのリンクをコピー</button>
+    </div>
+    <div class="sharemsg" id="shareMsg"></div>
     <ul class="playlist" id="playlist"></ul>
   </section>
 
-  <footer>ききとの KIKITONO — 音源はあなたの Google Drive から直接再生されます。このページのサーバーには何もアップロードされません。</footer>
+  <footer>ききとの KIKITONO — 音源はあなたの端末や Google Drive から直接再生されます。このページのサーバーには何もアップロードされません。</footer>
 </div>
 
 <div id="dimOverlay"><span>タップで戻る</span></div>
@@ -154,7 +170,10 @@ function srcFor(id){ return "https://drive.usercontent.google.com/download?id=" 
 function altFor(id){ return "https://drive.google.com/uc?export=download&id=" + id; }
 
 function setPlaylist(list){
+  /* Release object URLs of a previous local-file playlist before replacing it. */
+  tracks.forEach(t => { if (t.local && t.src){ try{ URL.revokeObjectURL(t.src); }catch(e){} } });
   tracks = list; idx = -1; triedAlt = false;
+  $("shareMsg").textContent = "";
   const ul = $("playlist"); ul.innerHTML = "";
   tracks.forEach((t, i) => {
     const li = document.createElement("li");
@@ -294,14 +313,97 @@ $("dimOverlay").addEventListener("click", () => $("dimOverlay").classList.remove
 $("buildFromLinks").addEventListener("click", () => {
   const lines = $("links").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
   const list = [];
+  let folderPasted = false;
   for (const line of lines){
+    /* A folder link cannot be opened without an API key: guide honestly instead of failing silently. */
+    if (/\/folders\//.test(line) || /drive\.google\.com\/drive\//.test(line)){ folderPasted = true; continue; }
     const id = driveIdFrom(line);
     if (id) list.push({ name: "Drive 音源 " + id.slice(0, 6) + "…", src: srcFor(id), alt: altFor(id), id });
     else if (/^https?:\/\//.test(line)) list.push({ name: line.split("/").pop() || line, src: line, alt: null });
   }
-  $("linkErr").textContent = list.length ? "" : "読み取れるリンクがありませんでした。ファイルの共有リンクを1行に1つ貼ってください。";
-  if (list.length) setPlaylist(list);
+  const folderNote = "フォルダのリンクはキーが無いと開けません。ファイル単体のリンクを貼るか、下の「ファイルを選ぶ」から読み込んでください。";
+  if (list.length){
+    $("linkErr").textContent = folderPasted ? folderNote : "";
+    setPlaylist(list);
+  } else {
+    $("linkErr").textContent = folderPasted ? folderNote
+      : "読み取れるリンクがありませんでした。ファイルの共有リンクを1行に1つ貼ってください。";
+  }
 });
+
+/* Local files: pick or drop audio files on this device. Nothing leaves the device;
+   playback uses object URLs, so anyone can use it with no key and no Drive. */
+function addLocalFiles(fileList){
+  const files = [...(fileList || [])].filter(f =>
+    (f.type || "").startsWith("audio/") || /\.(mp3|m4a|wav|flac|ogg|aac|opus)$/i.test(f.name || ""));
+  $("fileErr").textContent = "";
+  if (!files.length){ $("fileErr").textContent = "音源ファイルが見つかりませんでした。"; return; }
+  files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  const list = files.map(f => ({
+    name: (f.name || "").replace(/\.[^.]+$/, "") || f.name,
+    src: URL.createObjectURL(f), alt: null, local: true
+  }));
+  setPlaylist(list);
+}
+$("pickFiles").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", e => { addLocalFiles(e.target.files); e.target.value = ""; });
+const dropZone = $("dropZone");
+["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => {
+  e.preventDefault(); dropZone.classList.add("over");
+}));
+["dragleave", "drop"].forEach(ev => dropZone.addEventListener(ev, e => {
+  e.preventDefault(); dropZone.classList.remove("over");
+}));
+dropZone.addEventListener("drop", e => { if (e.dataTransfer) addLocalFiles(e.dataTransfer.files); });
+
+/* Share the current playlist as one link: the Drive file IDs (and names) ride in the
+   URL hash, so the receiver opens the link and the playlist is already built.
+   Local files cannot travel in a link (they never leave the device) and are left out. */
+function encodePlaylistUrl(){
+  const items = tracks.filter(t => t.id).map(t => ({ i: t.id, n: t.name }));
+  if (!items.length) return null;
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(items))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return location.origin + location.pathname + "#pl=" + b64;
+}
+$("shareBtn").addEventListener("click", async () => {
+  const msg = $("shareMsg");
+  const url = encodePlaylistUrl();
+  if (!url){
+    msg.textContent = "リンクで渡せるのは、Drive のファイルリンクで作ったプレイリストだけです（端末のファイルは渡せません）。";
+    return;
+  }
+  let copied = false;
+  try{ await navigator.clipboard.writeText(url); copied = true; }catch(e){ /* fall back below */ }
+  if (!copied){
+    const ta = document.createElement("textarea");
+    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ copied = document.execCommand("copy"); }catch(e){ /* ignore */ }
+    ta.remove();
+  }
+  const localCount = tracks.filter(t => t.local).length;
+  msg.textContent = (copied ? "プレイリストのリンクをコピーしました。開くとそのまま聴けます。"
+                            : "コピーできませんでした。もう一度お試しください。")
+    + (localCount ? "（端末のファイル " + localCount + " 曲はリンクに含まれません）" : "");
+});
+
+/* On open, if the URL carries a shared playlist (#pl=…), build it automatically.
+   Playback itself starts only when the listener presses play. */
+(function loadFromHash(){
+  const m = (location.hash || "").match(/#pl=([A-Za-z0-9_-]+)/);
+  if (!m) return;
+  try{
+    let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const items = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    const list = (items || [])
+      .filter(x => x && /^[A-Za-z0-9_-]{10,}$/.test(x.i || ""))
+      .map(x => ({ name: String(x.n || ("Drive 音源 " + x.i.slice(0, 6) + "…")),
+                   src: srcFor(x.i), alt: altFor(x.i), id: x.i }));
+    if (list.length) setPlaylist(list);
+  }catch(e){ /* a bad hash is ignored */ }
+})();
 
 /* Try to name tracks from Drive metadata when an API key is available (optional nicety). */
 async function nameTracks(list, key){
