@@ -92,6 +92,8 @@ h1{font-size:34px}
 h2{font-size:25px}
 h3{font-size:20px}
 .subtitle{font-size:18px}
+.content img{max-width:100%;max-height:72vh;width:auto;height:auto;display:block;margin:14px auto;border-radius:10px}
+.cover-wrap{margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -110,6 +112,7 @@ h3{font-size:20px}
   <div class="langline">言語：日本語</div>
 </div>
 
+<p class="cover-wrap"><img alt="MacBookのそばに置かれたロボットハンド" src="assets-musehand/cover.jpg" /></p>
 <p>プログラミングの経験はゼロです。コードは一行も書けません。</p>
 <p>それでも、自分のMacをAIに手伝わせるための小さな道具「Muse Hand（ミューズ・ハンド）」を、AIと二人三脚で作り始めました。要件を決める、設計の判断をする、実機でテストする、権限をどこまで与えるか決める——それが私の役目。コードを書くのはAIの役目です。</p>
 <p>道具そのものは完成の手前まで来ました。HTTPの応答も、認証も、アプリの起動も動きます。でも最後のところで、macOS 27の権限の仕組みに阻まれました。画面収録と「他のアプリの制御」の許可を、システム設定で確かに与えたはずなのに、プログラム側からは「許可されていない」と返ってくるのです。</p>
