@@ -1,0 +1,1134 @@
+#!/usr/bin/env python3
+"""
+Muse Hand for Mac - v1.4.1 (2026-12-27)
+
+A tiny, local helper that lets Muse operate native Mac apps:
+open an app, click, type, press named keys, read the frontmost
+app's accessibility (UI) tree as text, click elements by name,
+and return a screenshot.
+
+What changed in v1.4 (the v1.3 lesson): v1.3 ran inside
+MuseHand.app and macOS did recognise the app identity, but every
+real action was delegated to a separate `osascript` process, and
+the system refused to extend the app's Accessibility permission
+to that middleman (errors -25211 / 1002 naming osascript, and no
+"Muse Hand" entry ever appeared in the Accessibility pane).
+v1.4 therefore performs every action INSIDE this process:
+- UI tree / click-by-name use the Accessibility (AXUIElement)
+  APIs directly, via ctypes on ApplicationServices.
+- Clicks and keystrokes are posted as CoreGraphics events
+  (CGEvent) from this process.
+- open_app uses the plain `open -a` command (no AppleScript).
+- The screenshot still uses `screencapture`, but at startup the
+  process also calls CGRequestScreenCaptureAccess() so macOS
+  registers "Muse Hand" in the Screen Recording pane.
+The permission the user grants to "Muse Hand" now covers the
+very process that does the work. /health reports the live trust
+state (ax_trusted, screen_capture) to make diagnosis one call.
+
+What changed in v1.4.1: screenshots use a unique temporary file,
+are downscaled when either side exceeds 1568 pixels, and report
+both their pixel size and the main display's logical point size
+so callers can convert image coordinates to click coordinates.
+The HTTP listener prefers an explicit MUSE_HAND_BIND address or
+the Mac's Tailscale address over 0.0.0.0, request bodies are
+capped, token comparison is constant-time, actions are
+serialised, and the token file is created atomically at mode 600.
+
+Safety, built in from the first version (unchanged):
+- Token authentication on every request (token file next to this
+  program, re-read on every request).
+- A STOP file is the kill switch: if ~/Library/Application
+  Support/MuseHand/STOP exists, every action is refused (423).
+  /health still answers while stopped, so the state stays visible.
+- Every action is appended to an operation log on the Mac.
+- NO password entry, NO payment, NO file deletion code exists.
+- Only allow-listed apps can be opened: Finder, TextEdit,
+  Calculator, Notes, Calendar, Music, Preview, System Settings.
+- Typing is limited to 500 characters per request and refuses
+  strings that look like card/account numbers (long digit runs).
+- get_ui_tree is read-only and bounded (depth 6, at most 500
+  elements). click_element clicks only an element it actually
+  found by name in the frontmost app; on no match it clicks
+  nothing and reports sample names.
+- /key presses only named non-character keys (Return, Tab,
+  arrows, ...). ESC is deliberately NOT sendable: the triple-ESC
+  kill switch stays a physical, human-only switch.
+- Triple-ESC kill switch (v1.2): three ESC presses in a row
+  (each within 0.8s of the last, no other key between) create
+  the STOP file. The watch is a listen-only event tap - it never
+  swallows or alters a key. v1.4 retries tap creation until the
+  Accessibility permission exists, so granting the permission
+  later turns the watch on without a restart.
+
+Runs on macOS using only the standard library plus built-in
+system frameworks via ctypes; no third-party packages anywhere.
+"""
+import base64
+import hmac
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+APP_DIR = Path.home() / "Library" / "Application Support" / "MuseHand"
+TOKEN_FILE = APP_DIR / "token.txt"
+LOG_FILE = APP_DIR / "operations.log"
+STOP_FILE = APP_DIR / "STOP"
+PORT = int(os.environ.get("MUSE_HAND_PORT", "8765"))
+VERSION = "1.4.1"
+MAX_REQUEST_BODY = 65536
+SCREENSHOT_MAX_EDGE = 1568
+_ACTION_LOCK = threading.Lock()
+
+ALLOWED_APPS = {
+    "Finder", "TextEdit", "Calculator", "Notes", "Calendar",
+    "Music", "Preview", "System Settings",
+}
+
+DIGIT_RUN = re.compile(r"\d{12,}")
+
+# Named keys /key may press (macOS virtual keycodes). ESC (53) is
+# intentionally absent - see the docstring.
+KEYCODES = {
+    "return": 36, "enter": 76, "tab": 48, "space": 49,
+    "delete": 51, "forwarddelete": 117,
+    "left": 123, "right": 124, "down": 125, "up": 126,
+    "home": 115, "end": 119, "pageup": 116, "pagedown": 121,
+}
+
+
+def log(action: str, detail: str, ok: bool) -> None:
+    try:
+        APP_DIR.mkdir(parents=True, exist_ok=True)
+        line = (f"{time.strftime('%Y-%m-%d %H:%M:%S')} "
+                f"{'OK ' if ok else 'ERR'} {action} {detail}\n")
+        with LOG_FILE.open("a", encoding="utf-8") as f:
+            f.write(line)
+    except Exception:
+        pass
+
+
+def run(cmd, timeout=20):
+    return subprocess.run(cmd, capture_output=True, text=True,
+                          timeout=timeout)
+
+
+def _tailscale_bind_address():
+    """Return this Mac's first 100.64.0.0/10 address, if present."""
+    try:
+        result = run(["ifconfig"], timeout=5)
+    except Exception:
+        return None
+    if result.returncode != 0:
+        return None
+    network = ipaddress.ip_network("100.64.0.0/10")
+    for candidate in re.findall(r"\binet\s+(\d+(?:\.\d+){3})\b",
+                                result.stdout):
+        try:
+            address = ipaddress.ip_address(candidate)
+        except ValueError:
+            continue
+        if address in network:
+            return str(address)
+    return None
+
+
+def resolve_bind() -> str:
+    """Choose the HTTP bind address.
+
+    MUSE_HAND_BIND wins. Otherwise prefer the Tailscale interface:
+    Muse connects from another Tailscale device, so binding only
+    to 127.0.0.1 would make the service unreachable. Fall back to
+    0.0.0.0 only when no Tailscale address can be found, and make
+    that less-private fallback visible in both log and startup
+    output (the caller in main() prints the second warning).
+    """
+    explicit = os.environ.get("MUSE_HAND_BIND", "").strip()
+    if explicit:
+        log("startup", f"binding to MUSE_HAND_BIND={explicit}", True)
+        return explicit
+    address = _tailscale_bind_address()
+    if address:
+        log("startup", f"binding to Tailscale address {address}", True)
+        return address
+    log("startup",
+        "WARNING: no Tailscale address found; falling back to "
+        "0.0.0.0 on all network interfaces", False)
+    return "0.0.0.0"
+
+
+BIND_HOST = resolve_bind()
+
+
+# --- CoreFoundation / ApplicationServices / CoreGraphics --------
+# Loaded once at startup. If a load ever failed, the action
+# endpoints return a clear error instead of crashing the server.
+import ctypes
+from ctypes import (POINTER, byref, c_bool, c_char_p, c_double,
+                    c_float, c_int32, c_int64, c_long, c_uint16,
+                    c_uint32, c_ulong, c_void_p)
+
+CF = AS = CG = None
+_FW_OK = False
+try:
+    CF = ctypes.CDLL("/System/Library/Frameworks/"
+                     "CoreFoundation.framework/CoreFoundation")
+    AS = ctypes.CDLL("/System/Library/Frameworks/"
+                     "ApplicationServices.framework/ApplicationServices")
+    CG = ctypes.CDLL("/System/Library/Frameworks/"
+                     "CoreGraphics.framework/CoreGraphics")
+    _FW_OK = True
+except Exception as _e:  # pragma: no cover - macOS always has these
+    _FW_ERR = str(_e)
+
+
+class CGPoint(ctypes.Structure):
+    _fields_ = [("x", c_double), ("y", c_double)]
+
+
+class CGSize(ctypes.Structure):
+    _fields_ = [("width", c_double), ("height", c_double)]
+
+
+class CGRect(ctypes.Structure):
+    _fields_ = [("origin", CGPoint), ("size", CGSize)]
+
+
+if _FW_OK:
+    CF.CFStringCreateWithCString.restype = c_void_p
+    CF.CFStringCreateWithCString.argtypes = [c_void_p, c_char_p, c_uint32]
+    CF.CFStringGetLength.restype = c_long
+    CF.CFStringGetLength.argtypes = [c_void_p]
+    CF.CFStringGetMaximumSizeForEncoding.restype = c_long
+    CF.CFStringGetMaximumSizeForEncoding.argtypes = [c_long, c_uint32]
+    CF.CFStringGetCString.restype = c_bool
+    CF.CFStringGetCString.argtypes = [c_void_p, c_char_p, c_long, c_uint32]
+    CF.CFGetTypeID.restype = c_ulong
+    CF.CFGetTypeID.argtypes = [c_void_p]
+    CF.CFStringGetTypeID.restype = c_ulong
+    CF.CFArrayGetTypeID.restype = c_ulong
+    CF.CFNumberGetTypeID.restype = c_ulong
+    CF.CFBooleanGetTypeID.restype = c_ulong
+    CF.CFArrayGetCount.restype = c_long
+    CF.CFArrayGetCount.argtypes = [c_void_p]
+    CF.CFArrayGetValueAtIndex.restype = c_void_p
+    CF.CFArrayGetValueAtIndex.argtypes = [c_void_p, c_long]
+    CF.CFNumberGetValue.restype = c_bool
+    CF.CFNumberGetValue.argtypes = [c_void_p, c_long, c_void_p]
+    CF.CFBooleanGetValue.restype = c_bool
+    CF.CFBooleanGetValue.argtypes = [c_void_p]
+    CF.CFRetain.restype = c_void_p
+    CF.CFRetain.argtypes = [c_void_p]
+    CF.CFRelease.restype = None
+    CF.CFRelease.argtypes = [c_void_p]
+
+    AS.AXUIElementCreateSystemWide.restype = c_void_p
+    AS.AXUIElementCreateSystemWide.argtypes = []
+    AS.AXUIElementCopyAttributeValue.restype = c_int32
+    AS.AXUIElementCopyAttributeValue.argtypes = [c_void_p, c_void_p,
+                                                 POINTER(c_void_p)]
+    AS.AXUIElementCopyActionNames.restype = c_int32
+    AS.AXUIElementCopyActionNames.argtypes = [c_void_p, POINTER(c_void_p)]
+    AS.AXUIElementPerformAction.restype = c_int32
+    AS.AXUIElementPerformAction.argtypes = [c_void_p, c_void_p]
+    AS.AXUIElementSetMessagingTimeout.restype = c_int32
+    AS.AXUIElementSetMessagingTimeout.argtypes = [c_void_p, c_float]
+    AS.AXValueGetType.restype = c_long
+    AS.AXValueGetType.argtypes = [c_void_p]
+    AS.AXValueGetValue.restype = c_bool
+    AS.AXValueGetValue.argtypes = [c_void_p, c_long, c_void_p]
+    AS.AXValueGetTypeID.restype = c_ulong
+    AS.AXIsProcessTrusted.restype = c_bool
+    AS.AXIsProcessTrusted.argtypes = []
+
+    CG.CGEventCreateKeyboardEvent.restype = c_void_p
+    CG.CGEventCreateKeyboardEvent.argtypes = [c_void_p, c_uint16, c_bool]
+    CG.CGEventCreateMouseEvent.restype = c_void_p
+    CG.CGEventCreateMouseEvent.argtypes = [c_void_p, c_uint32,
+                                           CGPoint, c_uint32]
+    CG.CGEventPost.restype = None
+    CG.CGEventPost.argtypes = [c_uint32, c_void_p]
+    CG.CGEventSetIntegerValueField.restype = None
+    CG.CGEventSetIntegerValueField.argtypes = [c_void_p, c_int32, c_int64]
+    CG.CGEventKeyboardSetUnicodeString.restype = None
+    CG.CGEventKeyboardSetUnicodeString.argtypes = [c_void_p, c_long,
+                                                   POINTER(c_uint16)]
+    CG.CGPreflightScreenCaptureAccess.restype = c_bool
+    CG.CGPreflightScreenCaptureAccess.argtypes = []
+    CG.CGRequestScreenCaptureAccess.restype = c_bool
+    CG.CGRequestScreenCaptureAccess.argtypes = []
+    CG.CGMainDisplayID.restype = c_uint32
+    CG.CGMainDisplayID.argtypes = []
+    CG.CGDisplayBounds.restype = CGRect
+    CG.CGDisplayBounds.argtypes = [c_uint32]
+
+    _TID_STRING = CF.CFStringGetTypeID()
+    _TID_ARRAY = CF.CFArrayGetTypeID()
+    _TID_NUMBER = CF.CFNumberGetTypeID()
+    _TID_BOOL = CF.CFBooleanGetTypeID()
+    _TID_AXVALUE = AS.AXValueGetTypeID()
+
+UTF8 = 0x08000100
+
+_cf_cache = {}
+
+
+def _cfstr(s: str):
+    """Cached CFString (kept for the process lifetime on purpose)."""
+    r = _cf_cache.get(s)
+    if r is None:
+        r = CF.CFStringCreateWithCString(None, s.encode("utf-8"), UTF8)
+        _cf_cache[s] = r
+    return r
+
+
+def _cfstring_to_str(ref) -> str:
+    n = CF.CFStringGetLength(ref)
+    size = CF.CFStringGetMaximumSizeForEncoding(n, UTF8) + 1
+    buf = ctypes.create_string_buffer(size)
+    if CF.CFStringGetCString(ref, buf, size, UTF8):
+        return buf.value.decode("utf-8", "replace")
+    return ""
+
+
+def _cf_to_py(ref):
+    """Convert a scalar CF value to a Python value (no ownership
+    change). Arrays and AX elements return None here; callers that
+    need them use the dedicated helpers."""
+    if not ref:
+        return None
+    tid = CF.CFGetTypeID(ref)
+    if tid == _TID_STRING:
+        return _cfstring_to_str(ref)
+    if tid == _TID_NUMBER:
+        v = c_int64(0)
+        if CF.CFNumberGetValue(ref, 4, byref(v)):  # SInt64
+            return v.value
+        d = c_double(0)
+        if CF.CFNumberGetValue(ref, 13, byref(d)):  # Double
+            return d.value
+        return None
+    if tid == _TID_BOOL:
+        return bool(CF.CFBooleanGetValue(ref))
+    if tid == _TID_AXVALUE:
+        t = AS.AXValueGetType(ref)
+        if t == 1:  # CGPoint
+            pt = CGPoint()
+            if AS.AXValueGetValue(ref, 1, byref(pt)):
+                return (pt.x, pt.y)
+        elif t == 2:  # CGSize
+            sz = CGSize()
+            if AS.AXValueGetValue(ref, 2, byref(sz)):
+                return (sz.width, sz.height)
+        return None
+    return None
+
+
+def _attr(el, name):
+    """Copy one attribute. Returns an owned CF ref or None."""
+    out = c_void_p()
+    err = AS.AXUIElementCopyAttributeValue(el, _cfstr(name), byref(out))
+    if err != 0 or not out.value:
+        return None
+    return out.value
+
+
+def _attr_py(el, name):
+    ref = _attr(el, name)
+    if ref is None:
+        return None
+    try:
+        return _cf_to_py(ref)
+    finally:
+        CF.CFRelease(ref)
+
+
+def _attr_array(el, name):
+    """Copy an array attribute. Returns an owned CFArray or None."""
+    ref = _attr(el, name)
+    if ref is None:
+        return None
+    if CF.CFGetTypeID(ref) != _TID_ARRAY:
+        CF.CFRelease(ref)
+        return None
+    return ref
+
+
+def _element_info(el):
+    role = _attr_py(el, "AXRole")
+    name = _attr_py(el, "AXTitle")
+    if not name:
+        v = _attr_py(el, "AXValue")
+        if isinstance(v, str):
+            name = v
+    if not name:
+        name = _attr_py(el, "AXDescription")
+    info = {"role": role if isinstance(role, str) else "",
+            "name": name if isinstance(name, str) else ""}
+    return info
+
+
+def _element_geometry(el):
+    pos = _attr_py(el, "AXPosition")
+    size = _attr_py(el, "AXSize")
+    return (pos if isinstance(pos, tuple) else None,
+            size if isinstance(size, tuple) else None)
+
+
+def _focused_app():
+    """(app_element owned, app_name) for the frontmost app."""
+    syswide = AS.AXUIElementCreateSystemWide()
+    if not syswide:
+        return None, ""
+    try:
+        AS.AXUIElementSetMessagingTimeout(syswide, 2.0)
+        app = _attr(syswide, "AXFocusedApplication")
+        if app is None:
+            return None, ""
+        AS.AXUIElementSetMessagingTimeout(app, 2.0)
+        return app, _element_info(app)["name"]
+    finally:
+        CF.CFRelease(syswide)
+
+
+def ax_trusted() -> bool:
+    if not _FW_OK:
+        return False
+    try:
+        return bool(AS.AXIsProcessTrusted())
+    except Exception:
+        return False
+
+
+def screen_capture_ok() -> bool:
+    if not _FW_OK:
+        return False
+    try:
+        return bool(CG.CGPreflightScreenCaptureAccess())
+    except Exception:
+        return False
+
+
+# --- Actions ----------------------------------------------------
+
+def do_open_app(app: str):
+    if app not in ALLOWED_APPS:
+        return False, f"app not in allow-list: {app}"
+    r = run(["open", "-a", app])
+    ok = r.returncode == 0
+    if ok:
+        time.sleep(0.8)  # let it come to the front
+        return True, f"opened {app}"
+    return False, (r.stderr.strip() or f"open failed for {app}")
+
+
+# Mouse event types (CoreGraphics): left down/up, right down/up,
+# moved. Button: left=0, right=1. Click state field = 1.
+_MOUSE = {"left": (1, 2, 0), "right": (3, 4, 1)}
+
+
+def _post_mouse(etype, x, y, button, click_state=None):
+    ev = CG.CGEventCreateMouseEvent(None, etype,
+                                    CGPoint(float(x), float(y)), button)
+    if not ev:
+        return False
+    try:
+        if click_state is not None:
+            CG.CGEventSetIntegerValueField(ev, 1, click_state)
+        CG.CGEventPost(0, ev)  # kCGHIDEventTap
+        return True
+    finally:
+        CF.CFRelease(ev)
+
+
+def do_click(x: int, y: int, button: str = "left", clicks: int = 1):
+    if not _FW_OK:
+        return False, "frameworks not loaded"
+    if button not in _MOUSE:
+        return False, f"unknown button: {button}"
+    clicks = 2 if int(clicks) == 2 else 1
+    down_t, up_t, btn = _MOUSE[button]
+    # Human-like pacing: a short pause before the click.
+    time.sleep(0.6)
+    _post_mouse(5, x, y, btn)  # move first
+    time.sleep(0.05)
+    for i in range(1, clicks + 1):
+        _post_mouse(down_t, x, y, btn, i)
+        time.sleep(0.07)
+        _post_mouse(up_t, x, y, btn, i)
+        if i < clicks:
+            time.sleep(0.09)
+    return True, f"clicked {x},{y} ({button} x{clicks})"
+
+
+def _post_key(keycode: int, down: bool, unichars=None):
+    ev = CG.CGEventCreateKeyboardEvent(None, keycode, down)
+    if not ev:
+        return
+    try:
+        if unichars is not None:
+            CG.CGEventKeyboardSetUnicodeString(ev, len(unichars),
+                                               unichars)
+        CG.CGEventPost(0, ev)
+    finally:
+        CF.CFRelease(ev)
+
+
+def _type_char(ch: str):
+    if ch == "\n":
+        _post_key(36, True)
+        _post_key(36, False)
+        return
+    if ch == "\t":
+        _post_key(48, True)
+        _post_key(48, False)
+        return
+    raw = ch.encode("utf-16-le")
+    units = (c_uint16 * (len(raw) // 2)).from_buffer_copy(raw)
+    _post_key(0, True, units)
+    _post_key(0, False, units)
+
+
+def do_type(text: str):
+    if not _FW_OK:
+        return False, "frameworks not loaded"
+    if len(text) > 500:
+        return False, "text too long for one request (max 500 chars)"
+    if DIGIT_RUN.search(text.replace(" ", "").replace("-", "")):
+        return False, ("refused: looks like a card/account number "
+                       "(the hand never types those)")
+    for ch in text:
+        _type_char(ch)
+        time.sleep(0.012)
+    return True, f"typed {len(text)} chars"
+
+
+def do_key(name: str):
+    if not _FW_OK:
+        return False, "frameworks not loaded"
+    code = KEYCODES.get(str(name).lower())
+    if code is None:
+        return False, f"key not in allow-list: {name}"
+    _post_key(code, True)
+    time.sleep(0.05)
+    _post_key(code, False)
+    return True, f"pressed {name}"
+
+
+def _screen_point_size():
+    """Main display size in logical points, or (None, None)."""
+    if not _FW_OK:
+        return None, None
+    try:
+        bounds = CG.CGDisplayBounds(CG.CGMainDisplayID())
+        width = float(bounds.size.width)
+        height = float(bounds.size.height)
+        if width <= 0 or height <= 0:
+            return None, None
+        return (int(width) if width.is_integer() else width,
+                int(height) if height.is_integer() else height)
+    except Exception:
+        return None, None
+
+
+def _png_dimensions(path: Path):
+    """Read (width, height) from a PNG IHDR, or (None, None)."""
+    try:
+        with path.open("rb") as f:
+            header = f.read(24)
+    except Exception:
+        return None, None
+    if (len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n"
+            or header[12:16] != b"IHDR"):
+        return None, None
+    return (int.from_bytes(header[16:20], "big"),
+            int.from_bytes(header[20:24], "big"))
+
+
+def do_screenshot():
+    fd, raw_path = tempfile.mkstemp(prefix="musehand-shot-",
+                                    suffix=".png")
+    os.close(fd)
+    out = Path(raw_path)
+    try:
+        # Start from no file at all: a failed capture must never be
+        # able to return the previous screenshot as if it were new.
+        out.unlink(missing_ok=True)
+        started = time.time()
+        r = run(["screencapture", "-x", str(out)])
+        if r.returncode != 0 or not out.exists():
+            hint = ""
+            if _FW_OK and not screen_capture_ok():
+                hint = (" (Screen Recording permission for Muse Hand "
+                        "is not on yet)")
+            return False, (r.stderr.strip() or "could not create image "
+                            "from display") + hint
+        stat = out.stat()
+        if stat.st_size == 0 or stat.st_mtime < started - 1.0:
+            return False, "screencapture did not create a fresh image"
+
+        width, height = _png_dimensions(out)
+        if (width is not None and height is not None
+                and max(width, height) > SCREENSHOT_MAX_EDGE):
+            resized = run(["sips", "-Z", str(SCREENSHOT_MAX_EDGE),
+                           str(out)], timeout=30)
+            if resized.returncode != 0:
+                return False, (resized.stderr.strip()
+                               or "screenshot resize failed")
+            width, height = _png_dimensions(out)
+
+        screen_width, screen_height = _screen_point_size()
+        point_scale = None
+        if (screen_width is not None and width):
+            point_scale = float(screen_width) / float(width)
+        elif (screen_height is not None and height):
+            point_scale = float(screen_height) / float(height)
+
+        if screen_width is None or screen_height is None:
+            detail = ("screen point size unavailable from "
+                      "CoreGraphics; screen_width_points, "
+                      "screen_height_points and point_scale are null")
+        else:
+            detail = (f"screenshot {width}x{height}px; screen "
+                      f"{screen_width}x{screen_height} points")
+        return True, {
+            "image_png_base64": base64.b64encode(
+                out.read_bytes()).decode(),
+            "image_width_px": width,
+            "image_height_px": height,
+            "screen_width_points": screen_width,
+            "screen_height_points": screen_height,
+            "point_scale": point_scale,
+            "detail": detail,
+        }
+    finally:
+        out.unlink(missing_ok=True)
+
+
+# --- Accessibility (UI) tree ------------------------------------
+# Same output shape as v1.1-v1.3: one element per line, indent by
+# depth, then role, [name], position, size. Unnamed elements are
+# folded away (children still visited) except windows.
+TREE_MAX_DEPTH = 6
+TREE_MAX_COUNT = 500
+TREE_MAX_VISIT = 5000
+
+
+def _clean(text: str) -> str:
+    return " ".join(str(text).replace("\r", " ").split("\n")).strip()
+
+
+def do_get_ui_tree():
+    if not _FW_OK:
+        return False, {"error": "frameworks not loaded"}
+    app, app_name = _focused_app()
+    if app is None:
+        return False, {"error": "no focused application"}
+    lines = []
+    state = {"count": 0, "visited": 0, "truncated": False}
+
+    def walk(el, depth):
+        if state["truncated"]:
+            return
+        state["visited"] += 1
+        if (state["visited"] > TREE_MAX_VISIT
+                or state["count"] >= TREE_MAX_COUNT):
+            state["truncated"] = True
+            return
+        info = _element_info(el)
+        name = _clean(info["name"])
+        kids = _attr_array(el, "AXChildren")
+        try:
+            if name or info["role"] == "AXWindow":
+                pos, size = _element_geometry(el)
+                pos_s = (f"{int(pos[0])},{int(pos[1])}"
+                         if pos else "-")
+                size_s = (f"{int(size[0])}x{int(size[1])}"
+                          if size else "-")
+                lines.append("  " * depth
+                             + f"{info['role']} [{name}] @ {pos_s} {size_s}")
+                state["count"] += 1
+            if kids is not None:
+                if depth < TREE_MAX_DEPTH:
+                    n = CF.CFArrayGetCount(kids)
+                    for i in range(n):
+                        child = CF.CFArrayGetValueAtIndex(kids, i)
+                        if child:
+                            walk(child, depth + 1)
+                        if state["truncated"]:
+                            break
+                elif CF.CFArrayGetCount(kids) > 0:
+                    state["truncated"] = True
+        finally:
+            if kids is not None:
+                CF.CFRelease(kids)
+
+    try:
+        wins = _attr_array(app, "AXWindows")
+        if wins is not None and CF.CFArrayGetCount(wins) > 0:
+            try:
+                for i in range(CF.CFArrayGetCount(wins)):
+                    w = CF.CFArrayGetValueAtIndex(wins, i)
+                    if w:
+                        walk(w, 0)
+                    if state["truncated"]:
+                        break
+            finally:
+                CF.CFRelease(wins)
+        else:
+            if wins is not None:
+                CF.CFRelease(wins)
+            walk(app, 0)
+    finally:
+        CF.CFRelease(app)
+    return True, {"app": app_name,
+                  "tree_text": "\n".join(lines),
+                  "element_count": state["count"],
+                  "truncated": state["truncated"]}
+
+
+def _has_press(el) -> bool:
+    out = c_void_p()
+    if AS.AXUIElementCopyActionNames(el, byref(out)) != 0 or not out.value:
+        return False
+    try:
+        for i in range(CF.CFArrayGetCount(out.value)):
+            if _cf_to_py(CF.CFArrayGetValueAtIndex(out.value, i)) == "AXPress":
+                return True
+        return False
+    finally:
+        CF.CFRelease(out.value)
+
+
+def do_click_element(name: str, role: str = ""):
+    if not _FW_OK:
+        return False, {"error": "frameworks not loaded"}
+    name = _clean(name)
+    if not name:
+        return False, {"error": "name is required"}
+    app, _app_name = _focused_app()
+    if app is None:
+        return False, {"error": "no focused application"}
+    samples = []
+    matches = []  # (rank, retained element, info, pos, size)
+    state = {"visited": 0}
+
+    def rec(el, depth):
+        if state["visited"] > 3000:
+            return
+        state["visited"] += 1
+        info = _element_info(el)
+        nm = _clean(info["name"])
+        if nm and len(samples) < 20:
+            samples.append(nm)
+        if nm and (not role or info["role"] == role):
+            exact = nm == name
+            if exact or name in nm:
+                pos, size = _element_geometry(el)
+                press = _has_press(el)
+                rank = (0 if exact else 2) + (0 if press else 1)
+                CF.CFRetain(el)
+                matches.append((rank, el,
+                                {"role": info["role"], "name": nm},
+                                pos, size))
+        if depth < TREE_MAX_DEPTH:
+            kids = _attr_array(el, "AXChildren")
+            if kids is not None:
+                try:
+                    for i in range(CF.CFArrayGetCount(kids)):
+                        child = CF.CFArrayGetValueAtIndex(kids, i)
+                        if child:
+                            rec(child, depth + 1)
+                finally:
+                    CF.CFRelease(kids)
+
+    try:
+        rec(app, 0)
+    finally:
+        CF.CFRelease(app)
+    if not matches:
+        return False, {"error": f"no element named '{name}' in "
+                                "frontmost app",
+                       "samples": samples}
+    matches.sort(key=lambda m: m[0])
+    _rank, el, info, pos, size = matches[0]
+    for _r, other, _i, _p, _s in matches[1:]:
+        CF.CFRelease(other)
+    try:
+        # Human-like pacing: a short pause before the click.
+        time.sleep(0.6)
+        err = AS.AXUIElementPerformAction(el, _cfstr("AXPress"))
+        if err == 0:
+            return True, {"detail": f"clicked '{info['name']}' "
+                                    f"({info['role']}) via AXPress"}
+        if pos and size:
+            cx = int(pos[0] + size[0] / 2)
+            cy = int(pos[1] + size[1] / 2)
+            ok, _msg = do_click(cx, cy)
+            if ok:
+                return True, {"detail": f"clicked '{info['name']}' "
+                                        f"({info['role']}) via "
+                                        f"coordinates {cx},{cy}"}
+        return False, {"error": f"element '{info['name']}' found "
+                                 f"but not clickable (AX error {err})"}
+    finally:
+        CF.CFRelease(el)
+
+
+# --- Triple-ESC kill switch (v1.2, retry added in v1.4) ---------
+# A listen-only CoreGraphics event tap watches keyDown events. It
+# never swallows or changes a key, so ESC keeps its normal job in
+# every app; it only counts. Three fresh ESC presses in a row,
+# each within ESC_GAP seconds of the previous one and with no
+# other key in between, create the STOP file - the same switch
+# stop.sh uses. Key auto-repeat (holding ESC down) counts as one
+# press. The tap needs the Accessibility permission; v1.4 retries
+# creation every 15 seconds until it succeeds, so granting the
+# permission later turns the watch on without restarting the app.
+ESC_KEYCODE = 53        # kVK_Escape
+ESC_NEEDED = 3          # presses in a row
+ESC_GAP = 0.8           # max seconds between presses
+
+_esc_state = {"count": 0, "last": 0.0}
+_esc_lock = threading.Lock()
+
+
+def _esc_note(keycode: int) -> None:
+    """Feed one fresh (non-auto-repeat) keyDown into the counter."""
+    now = time.monotonic()
+    tripped = False
+    with _esc_lock:
+        if keycode == ESC_KEYCODE:
+            if now - _esc_state["last"] <= ESC_GAP:
+                _esc_state["count"] += 1
+            else:
+                _esc_state["count"] = 1
+            _esc_state["last"] = now
+            tripped = _esc_state["count"] >= ESC_NEEDED
+            if tripped:
+                _esc_state["count"] = 0
+                _esc_state["last"] = 0.0
+        else:
+            _esc_state["count"] = 0
+            _esc_state["last"] = 0.0
+    if tripped:
+        try:
+            APP_DIR.mkdir(parents=True, exist_ok=True)
+            STOP_FILE.touch()
+            log("esc-stop", f"{ESC_NEEDED}x ESC in a row -> STOP created",
+                True)
+        except Exception as e:
+            log("esc-stop", str(e), False)
+
+
+_esc_tap_port = None
+_esc_tap_callback = None
+
+
+def _esc_tap_callback(proxy, event_type, event, refcon):
+    try:
+        if event_type in (0xFFFFFFFE, 0xFFFFFFFF):
+            # kCGEventTapDisabledByTimeout / ByUserInput: re-enable.
+            if _esc_tap_port is not None:
+                CG.CGEventTapEnable(_esc_tap_port, True)
+            return event
+        if event_type == 10 and event:  # kCGEventKeyDown
+            # Field 8 = autorepeat (holding a key counts once);
+            # field 9 = keycode.
+            if CG.CGEventGetIntegerValueField(event, 8) == 0:
+                _esc_note(int(CG.CGEventGetIntegerValueField(event, 9)))
+    except Exception:
+        pass
+    return event
+
+
+def _esc_listener_main() -> None:
+    """Background thread: create the tap (retrying), run its loop.
+
+    Any failure is logged and ends only this thread; the HTTP
+    server keeps running and the file kill switch keeps working.
+    """
+    global _esc_tap_port, _esc_tap_callback
+    if not _FW_OK:
+        log("esc-listener", "frameworks not loaded; watch off", False)
+        return
+    try:
+        CG.CGEventTapCreate.restype = c_void_p
+        CG.CGEventTapCreate.argtypes = [c_uint32, c_uint32, c_uint32,
+                                        ctypes.c_uint64,
+                                        ctypes.c_void_p, c_void_p]
+        CG.CGEventGetIntegerValueField.restype = c_int64
+        CG.CGEventGetIntegerValueField.argtypes = [c_void_p, c_int32]
+        CG.CGEventTapEnable.argtypes = [c_void_p, c_bool]
+        CF.CFMachPortCreateRunLoopSource.restype = c_void_p
+        CF.CFMachPortCreateRunLoopSource.argtypes = [c_void_p, c_void_p,
+                                                     c_long]
+        CF.CFRunLoopGetCurrent.restype = c_void_p
+        CF.CFRunLoopAddSource.argtypes = [c_void_p, c_void_p, c_void_p]
+        CF.CFRunLoopRun.restype = None
+
+        callback_type = ctypes.CFUNCTYPE(c_void_p, c_void_p, c_uint32,
+                                         c_void_p, c_void_p)
+        _esc_tap_callback = callback_type(_esc_tap_callback)
+
+        attempt = 0
+        while True:
+            attempt += 1
+            # kCGSessionEventTap=1, kCGHeadInsertEventTap=0,
+            # kCGEventTapOptionListenOnly=1, mask = keyDown only.
+            port = CG.CGEventTapCreate(1, 0, 1, 1 << 10,
+                                       _esc_tap_callback, None)
+            if not port:
+                if attempt == 1 or attempt % 20 == 0:
+                    log("esc-listener",
+                        "event tap not created yet (Accessibility "
+                        "permission missing?); retrying", False)
+                time.sleep(15)
+                continue
+            _esc_tap_port = port
+            source = CF.CFMachPortCreateRunLoopSource(None, port, 0)
+            if not source:
+                log("esc-listener", "run loop source not created", False)
+                time.sleep(15)
+                continue
+            common_modes = c_void_p.in_dll(CF, "kCFRunLoopCommonModes")
+            CF.CFRunLoopAddSource(CF.CFRunLoopGetCurrent(), source,
+                                  common_modes)
+            log("esc-listener", "triple-ESC kill switch watching", True)
+            CF.CFRunLoopRun()
+            log("esc-listener", "run loop ended; recreating tap", False)
+            time.sleep(5)
+    except Exception as e:
+        log("esc-listener", str(e), False)
+
+
+# --- Startup permission requests --------------------------------
+
+def _ax_request_prompt() -> None:
+    """Ask macOS for the Accessibility permission at startup.
+
+    With the prompt option set, macOS shows its own dialog and
+    registers this process in the Accessibility pane under its
+    app identity ("Muse Hand"). Never raises.
+    """
+    if not _FW_OK:
+        return
+    try:
+        from ctypes import POINTER, addressof, c_char_p as _ccp
+
+        class KCB(ctypes.Structure):
+            _fields_ = [("version", c_long), ("retain", c_void_p),
+                        ("release", c_void_p),
+                        ("copyDescription", c_void_p),
+                        ("equal", c_void_p), ("hash", c_void_p)]
+
+        class VCB(ctypes.Structure):
+            _fields_ = [("version", c_long), ("retain", c_void_p),
+                        ("release", c_void_p),
+                        ("copyDescription", c_void_p),
+                        ("equal", c_void_p)]
+
+        CF.CFDictionaryCreate.restype = c_void_p
+        CF.CFDictionaryCreate.argtypes = [c_void_p, POINTER(c_void_p),
+                                          POINTER(c_void_p), c_long,
+                                          c_void_p, c_void_p]
+        AS.AXIsProcessTrustedWithOptions.restype = c_bool
+        AS.AXIsProcessTrustedWithOptions.argtypes = [c_void_p]
+
+        key = CF.CFStringCreateWithCString(
+            None, b"AXTrustedCheckOptionPrompt", UTF8)
+        tru = c_void_p.in_dll(CF, "kCFBooleanTrue")
+        kcb = KCB.in_dll(CF, "kCFTypeDictionaryKeyCallBacks")
+        vcb = VCB.in_dll(CF, "kCFTypeDictionaryValueCallBacks")
+        opts = CF.CFDictionaryCreate(None, (c_void_p * 1)(key),
+                                     (c_void_p * 1)(tru), 1,
+                                     addressof(kcb), addressof(vcb))
+        trusted = AS.AXIsProcessTrustedWithOptions(opts)
+        log("ax-permission", f"trusted={bool(trusted)}", True)
+    except Exception as e:
+        log("ax-permission", str(e), False)
+
+
+def _screen_capture_request() -> None:
+    """Register in the Screen Recording pane / ask at startup.
+
+    CGRequestScreenCaptureAccess() shows the system prompt while
+    the status is undetermined and simply returns the current
+    status afterwards, so calling it at every start is safe.
+    Never raises.
+    """
+    if not _FW_OK:
+        return
+    try:
+        ok = CG.CGRequestScreenCaptureAccess()
+        log("screen-permission", f"granted={bool(ok)}", True)
+    except Exception as e:
+        log("screen-permission", str(e), False)
+
+
+# --- HTTP server --------------------------------------------------
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):  # keep stdout quiet
+        pass
+
+    def _send(self, code, obj):
+        body = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    @staticmethod
+    def _token_ok(supplied) -> bool:
+        if not isinstance(supplied, str):
+            return False
+        try:
+            token = (TOKEN_FILE.read_text(encoding="utf-8").strip()
+                     if TOKEN_FILE.exists() else "")
+        except Exception:
+            return False
+        return bool(token) and hmac.compare_digest(
+            supplied.encode("utf-8"), token.encode("utf-8"))
+
+    def do_GET(self):
+        if self.path.strip("/") == "ping":
+            return self._send(200, {"ok": True, "app": "muse-hand",
+                                    "version": VERSION})
+        return self._send(404, {"ok": False, "error": "use POST"})
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except Exception:
+            return self._send(400, {"ok": False,
+                                    "error": "bad content-length"})
+        if length < 0:
+            return self._send(400, {"ok": False,
+                                    "error": "bad content-length"})
+        if length > MAX_REQUEST_BODY:
+            log("request",
+                f"oversize body rejected ({length} bytes)", False)
+            return self._send(413, {"ok": False,
+                                    "error": "request body too large"})
+        try:
+            req = json.loads(self.rfile.read(length) or b"{}")
+        except Exception as e:
+            return self._send(400, {"ok": False,
+                                    "error": f"bad json: {e}"})
+        if not isinstance(req, dict):
+            return self._send(400, {"ok": False,
+                                    "error": "json object required"})
+
+        if not self._token_ok(req.get("token")):
+            log("auth", self.path, False)
+            return self._send(403, {"ok": False, "error": "bad token"})
+
+        action = self.path.strip("/")
+        if action == "health":
+            return self._send(200, {
+                "ok": True, "app": "muse-hand", "version": VERSION,
+                "ax_trusted": ax_trusted(),
+                "screen_capture": screen_capture_ok(),
+                "stopped": STOP_FILE.exists(),
+            })
+
+        if STOP_FILE.exists():
+            log("blocked-stop", self.path, False)
+            return self._send(423, {"ok": False,
+                                    "error": "STOP switch is on"})
+
+        _ACTION_LOCK.acquire()
+        try:
+            if action == "screenshot":
+                ok, data = do_screenshot()
+                log("screenshot",
+                    data.get("detail", "") if ok else data, ok)
+                return self._send(200 if ok else 500,
+                                  {"ok": ok, **data} if ok
+                                  else {"ok": False, "error": data})
+            if action == "get_ui_tree":
+                ok, info = do_get_ui_tree()
+                log("get_ui_tree",
+                    f"{info.get('element_count', 0)} elements from "
+                    f"{info.get('app', '?')}", ok)
+                if ok:
+                    return self._send(200, {"ok": True, **info})
+                return self._send(500, {"ok": False, "error": info.get(
+                    "error", "ui tree failed")})
+            if action == "click_element":
+                ok, info = do_click_element(str(req.get("name", "")),
+                                            str(req.get("role", "")))
+                log("click_element",
+                    info.get("detail") or info.get("error", ""), ok)
+                return self._send(200 if ok else 400, {"ok": ok, **info})
+            if action == "open_app":
+                ok, msg = do_open_app(str(req.get("app", "")))
+            elif action == "click":
+                ok, msg = do_click(int(req["x"]), int(req["y"]),
+                                   str(req.get("button", "left")),
+                                   int(req.get("clicks", 1)))
+            elif action == "type":
+                ok, msg = do_type(str(req.get("text", "")))
+            elif action == "key":
+                ok, msg = do_key(str(req.get("key", "")))
+            else:
+                return self._send(404, {"ok": False,
+                                        "error": f"unknown action {action}"})
+            log(action, msg, ok)
+            return self._send(200 if ok else 400,
+                              {"ok": ok, "detail": msg})
+        except Exception as e:
+            log(action, str(e), False)
+            return self._send(500, {"ok": False, "error": str(e)})
+        finally:
+            _ACTION_LOCK.release()
+
+
+def main():
+    APP_DIR.mkdir(parents=True, exist_ok=True)
+    if not TOKEN_FILE.exists():
+        import secrets
+        try:
+            fd = os.open(TOKEN_FILE,
+                         os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            pass
+        else:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(secrets.token_urlsafe(32))
+    _ax_request_prompt()
+    _screen_capture_request()
+    print(f"Muse Hand v{VERSION} listening on {BIND_HOST}:{PORT} "
+          f"(token in {TOKEN_FILE})")
+    if BIND_HOST == "0.0.0.0":
+        warning = ("WARNING: binding to 0.0.0.0 exposes Muse Hand "
+                   "on all network interfaces")
+        print(warning)
+        log("startup", warning, False)
+    print(f"Kill switch: create {STOP_FILE} to block all actions, "
+          "or press ESC three times in a row.")
+    try:
+        threading.Thread(target=_esc_listener_main, name="esc-listener",
+                         daemon=True).start()
+    except Exception as e:
+        log("esc-listener", f"thread start failed: {e}", False)
+    ThreadingHTTPServer((BIND_HOST, PORT), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
