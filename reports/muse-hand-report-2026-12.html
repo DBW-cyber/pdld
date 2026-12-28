@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プログラミング経験ゼロが挑んだ「Muse Hand」開発記録</title>
+<style>
+:root{
+  --navy:#142b46; --blue:#265a86; --ink:#243346; --muted:#66758a;
+  --line:#dce4ed; --paper:#ffffff; --bg:#edf2f7; --gold:#b48735;
+  --green:#187450; --red:#ad3740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.9}
+main{max-width:1120px;margin:28px auto;background:var(--paper)}
+header{background:linear-gradient(125deg,#142b46,#285d87);color:white;padding:48px 46px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#c7d8e9}
+h1{font-size:32px;line-height:1.4;margin:14px 0}
+.subtitle{color:#d7e4ef;font-size:17px}
+.meta{margin-top:22px;font-size:14px;color:#d7e4ef;line-height:1.8}
+.content{padding:28px 46px 46px}
+section{margin:32px 0}
+h2{font-size:23px;color:var(--navy);padding-bottom:9px;border-bottom:2px solid var(--line);margin-top:38px}
+h3{font-size:18px;color:var(--blue);margin-top:23px}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+blockquote{padding:15px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+blockquote p{margin:6px 0}
+.notice,.callout,.warning{padding:17px 20px;margin:18px 0;border-left:4px solid var(--blue);background:#f0f5fa}
+.warning{border-color:var(--gold);background:#fff8e9}
+.callout{border-color:var(--green);background:#eff8f3}
+.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--navy);color:white;text-align:left;padding:11px 12px;vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fc}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 46px 34px;font-size:13px;color:var(--muted)}
+footer a{color:var(--blue)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#3f6ea6,#274b73);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.35);text-decoration:none;flex:0 0 auto}
+.backbtn svg{width:22px;height:22px;display:block}
+.langline{font-size:14px;color:var(--muted)}
+.langline a{color:var(--blue);text-decoration:none}
+@media(max-width:760px){
+  main{margin:0}
+  header{padding:30px 22px}
+  .content{padding:20px 22px}
+  footer{padding:18px 22px 28px}
+  h1{font-size:26px}
+  table{min-width:640px}
+}
+</style>
+<style id="pdld-dark-theme">
+/* Dark theme (VS Code style) - user request 2026-12-02 */
+:root{
+  --navy:#e8ecf3; --blue:#4da3ff; --ink:#d4d4d4; --muted:#9da3ad;
+  --line:#3c3c3c; --paper:#252526; --bg:#1e1e1e; --gold:#d7ba7d;
+  --green:#89d185; --red:#f48771;
+}
+html,body{background:#1e1e1e !important;color:#d4d4d4 !important}
+main,article,.content,.wrap,.container,.paper{background-color:#252526 !important}
+header{background:linear-gradient(125deg,#252526,#2d2d30) !important;color:#ffffff !important}
+h1,h2,h3,h4,h5,h6{color:#ffffff !important;border-color:#3c3c3c !important}
+p,li,td,span,div{color:inherit}
+a{color:#3794ff !important}
+blockquote,.notice,.callout,.warning,.note,.alert{background:#2d2d30 !important;color:#d4d4d4 !important;border-color:#4da3ff !important}
+table{border-color:#3c3c3c !important}
+th{background:#333337 !important;color:#ffffff !important;border-color:#3c3c3c !important}
+td{border-color:#3c3c3c !important;color:#d4d4d4 !important}
+tr:nth-child(even) td{background:#2a2a2c !important}
+tr:nth-child(odd) td{background:transparent !important}
+code,pre{background:#111111 !important;color:#ce9178 !important;border-color:#3c3c3c !important}
+hr{border-color:#3c3c3c !important}
+img{border-color:#3c3c3c !important}
+input,select,textarea{background:#3c3c3c !important;color:#ffffff !important;border-color:#555555 !important}
+button{background:#0e639c !important;color:#ffffff !important;border-color:#0e639c !important}
+.eyebrow,.subtitle,.meta,.small{color:#9da3ad !important}
+footer{background:#252526 !important;color:#9da3ad !important}
+</style>
+<style id="pdld-font-boost">
+body{font-size:17.5px}
+.content p,.content li{font-size:17.5px}
+table{font-size:15.5px}
+h1{font-size:34px}
+h2{font-size:25px}
+h3{font-size:20px}
+.subtitle{font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">レポートリンク集｜収録レポート</div>
+  <h1>プログラミング経験ゼロが挑んだ「Muse Hand」開発記録</h1>
+  <div class="subtitle">AIに自分のMacを手伝わせる仕組みと、macOS 27の権限の壁——構成・コード・失敗の全記録</div>
+  <div class="meta">日付：2026年12月28日　｜　個人プロジェクトの開発記録（助言募集中）</div>
+</header>
+<div class="content">
+<div class="toprow">
+  <a class="backbtn" href="../reports.html" aria-label="レポートリンク集に戻る">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 L7.5 12 L14.5 19.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="langline">言語：日本語</div>
+</div>
+
+<p>プログラミングの経験はゼロです。コードは一行も書けません。</p>
+<p>それでも、自分のMacをAIに手伝わせるための小さな道具「Muse Hand（ミューズ・ハンド）」を、AIと二人三脚で作り始めました。要件を決める、設計の判断をする、実機でテストする、権限をどこまで与えるか決める——それが私の役目。コードを書くのはAIの役目です。</p>
+<p>道具そのものは完成の手前まで来ました。HTTPの応答も、認証も、アプリの起動も動きます。でも最後のところで、macOS 27の権限の仕組みに阻まれました。画面収録と「他のアプリの制御」の許可を、システム設定で確かに与えたはずなのに、プログラム側からは「許可されていない」と返ってくるのです。</p>
+<p>この記録は、その開発の全過程を公開するものです。構成も、コードも、失敗も、セキュリティの考え方も、全部出します。行き詰まっている論点がはっきりしているので、詳しい方から実質的な助言をいただけたら、それがいちばんの収穫です。</p>
+<h2>はじめに：なぜ作ったか</h2>
+<p>私は大阪在住の個人で、AIアシスタント「Muse」を日常の作業全般に使っています。調べ物、文章の作成、定型作業の自動化。ただ、Museは原則としてブラウザとAPIの世界でしか動けません。Macのネイティブアプリを開く、画面を見て判断する、ボタンを押す——そういう「手」の部分は、最後は人間がやることになります。</p>
+<p>だったら、Mac側に小さな受け口を作ればいい。Mac上で小さなHTTPサーバーを動かし、Museがそこへ頼みごとを送る。サーバーは頼まれた操作だけを実行して、結果を返す。これがMuse Handの発想です。</p>
+<p>設計の優先順位は最初に決めました。無料であること、軽くて単純であること、消費するリソースが小さいこと。速度は最後でいい。</p>
+<p>そして安全側の線引きも先に決めました。対象は自分のMacだけ。パスワードの入力、支払い、ファイルの削除は、機能として存在させない。止めたくなったら即座に止められる仕組みを、最初から入れる。この線引きは最後まで変えていません。</p>
+<h2>Muse Handとは何か</h2>
+<p>全体像はこうです。</p>
+<p><strong>Muse（AI） → Tailscale（暗号化された私設ネットワーク） → Mac上のHTTPサーバー（server.py） → macOSのAPI（Accessibility / CoreGraphics） → アプリの操作</strong></p>
+<p>Museは別のマシンから、Tailscale経由でMacのサーバーにJSONを送ります。サーバーはトークンで相手を確認し、頼まれた操作を自分のプロセスの中で実行します。画面のPNG、画面要素の一覧（UIツリー）といった結果が、JSONで返ります。</p>
+<p>外部のライブラリは使っていません。Pythonの標準ライブラリと、ctypesで直接呼ぶmacOS標準フレームワーク（CoreFoundation、ApplicationServices、CoreGraphics）だけです。</p>
+<h3>API一覧</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>メソッド</th>
+<th>パス</th>
+<th>役割</th>
+<th>トークン</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>/ping</td>
+<td>生存確認。アプリ名とバージョンだけを返す</td>
+<td>不要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/health</td>
+<td>自己診断。権限の状態（後述）を含む</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/screenshot</td>
+<td>画面をPNGで取得。長辺1,568pxへ縮小し、ピクセル寸法とポイント寸法を併記</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/get_ui_tree</td>
+<td>最前面アプリのUIツリーをテキストで取得（読み取り専用）</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/click_element</td>
+<td>要素を名前で探してクリック。見つからなければ何も押さない</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/open_app</td>
+<td>許可リスト内のアプリだけを起動</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/click</td>
+<td>座標指定のクリック</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/type</td>
+<td>文字入力。1回500字まで。長い数字の並びは拒否</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/key</td>
+<td>名前付きキー（Return、Tab、矢印など）の押下。ESCは送信不可</td>
+<td>必要</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>（全パス）</td>
+<td>204を返す</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>/healthが返す権限状態が、このプロジェクトの主役になりました。<code>ax_trusted</code>（Accessibilityの信頼状態）と<code>screen_capture</code>（画面収録の許可状態）を、その場でOSに問い合わせて返すのです。おかげで診断は1回の呼び出しで済む設計になりました——皮肉なことに、その診断機能だけは最後まで完璧に動いています。</p>
+<h2>APPの構成</h2>
+<p>インストール後の姿はこうなっています。</p>
+<pre><code>~/Applications/
+└── MuseHand.app/
+    └── Contents/
+        ├── Info.plist        （bundle ID: jp.mlucky.musehand）
+        └── MacOS/
+            └── MuseHand      （shランチャ、全文6行）
+
+$HOME/Library/Application Support/MuseHand/
+├── server.py                 （本体、1,134行）
+├── token.txt                 （トークン。権限0600）
+├── operations.log            （操作ログ）
+├── server.out                （ランチャの出力先）
+└── STOP                      （このファイルがある間、全アクションを拒否）
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>コンポーネント</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MuseHand.app</td>
+<td>macOSに「アプリ」として認識されるための器。Info.plistにbundle IDと、権限の利用目的文言（NSAccessibilityUsageDescription等）を記載</td>
+</tr>
+<tr>
+<td>ランチャ（sh）</td>
+<td>アプリの実行ファイル。所定のフォルダへ移動し、システムのpython3でserver.pyを起動する。今回の問題の震源地（後述）</td>
+</tr>
+<tr>
+<td>server.py</td>
+<td>HTTPサーバー本体。全アクションを自プロセス内で実行する</td>
+</tr>
+<tr>
+<td>token.txt</td>
+<td>初回起動時に暗号論的乱数で生成されるトークン。すべてのリクエストで照合される</td>
+</tr>
+<tr>
+<td>STOPファイル</td>
+<td>緊急停止スイッチ。存在する間、アクションは423で拒否される。/healthだけは応答し続ける</td>
+</tr>
+<tr>
+<td>operations.log</td>
+<td>すべてのアクションの成否を、Macの中だけに記録する</td>
+</tr>
+<tr>
+<td>インストールスクリプト</td>
+<td>旧プロセスの停止、ファイルの配置、アプリの起動、起動後のヘルスチェックまでを案内する。トークンは変更しない</td>
+</tr>
+<tr>
+<td>停止スクリプト</td>
+<td>プロセスを止めるための小さなスクリプト。STOPファイルと三連ESCのスイッチは、これとは独立に働く</td>
+</tr>
+</tbody>
+</table></div>
+<p>配布はzipパッケージで、アプリ本体、サーバー、インストール用・停止用スクリプト、変更履歴（PATCH-NOTES）を同梱しています。インストールは本人がターミナルでスクリプトを実行する形で、所要は約1分です。</p>
+<h2>コード</h2>
+<p>要点だけを抜粋します。全文（server.py、v1.4.1、1,134行）はこちらに置きました。</p>
+<p><a href="assets-musehand/server_v141.py.txt">server.py 全文（v1.4.1）</a></p>
+<h3>ランチャ全文</h3>
+<p>アプリの実行ファイルは、この6行のシェルスクリプトです。</p>
+<pre><code class="language-sh">#!/bin/sh
+# Muse Hand launcher: run the helper with the system python3,
+# keeping its output in server.out next to the token file.
+DIR=&quot;$HOME/Library/Application Support/MuseHand&quot;
+mkdir -p &quot;$DIR&quot;
+exec /usr/bin/python3 &quot;$DIR/server.py&quot; &gt;&gt; &quot;$DIR/server.out&quot; 2&gt;&amp;1
+</code></pre>
+<p>最後の行の<code>exec</code>が曲者でした。プロセスの実体が、この行でpython3そのものに置き換わります。「アプリとして起動した」という身分は、ここで消える。これが第7章の話です。</p>
+<h3>トークンの照合</h3>
+<p>リクエストのたびにトークンファイルを読み直し、定数時間比較で照合します。ファイルが差し替われば、古いトークンはその場で無効になります。</p>
+<pre><code class="language-python">    @staticmethod
+    def _token_ok(supplied) -&gt; bool:
+        if not isinstance(supplied, str):
+            return False
+        try:
+            token = (TOKEN_FILE.read_text(encoding=&quot;utf-8&quot;).strip()
+                     if TOKEN_FILE.exists() else &quot;&quot;)
+        except Exception:
+            return False
+        return bool(token) and hmac.compare_digest(
+            supplied.encode(&quot;utf-8&quot;), token.encode(&quot;utf-8&quot;))
+</code></pre>
+<h3>トークンの生成</h3>
+<p>初回起動時だけ、権限0600で原子的に作ります。「作ってから権限を締める」のではなく、最初から0600で生やすのがv1.4.1の直しどころでした。</p>
+<pre><code class="language-python">    if not TOKEN_FILE.exists():
+        import secrets
+        try:
+            fd = os.open(TOKEN_FILE,
+                         os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            pass
+        else:
+            with os.fdopen(fd, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+                f.write(secrets.token_urlsafe(32))
+</code></pre>
+<h3>バインドアドレスの決定</h3>
+<p>待ち受けアドレスは、環境変数<code>MUSE_HAND_BIND</code>が最優先。次に<code>ifconfig</code>の出力から100.64.0.0/10（Tailscaleのアドレス帯）を探します。見つからなければ0.0.0.0にフォールバックしますが、その場合は操作ログと起動メッセージの両方に警告を出します。127.0.0.1を既定にしないのは、接続してくるのが別のTailscaleデバイスだからです。</p>
+<h3>リクエストの入口：サイズ上限、認証、/health、直列化</h3>
+<pre><code class="language-python">        if length &gt; MAX_REQUEST_BODY:
+            log(&quot;request&quot;,
+                f&quot;oversize body rejected ({length} bytes)&quot;, False)
+            return self._send(413, {&quot;ok&quot;: False,
+                                    &quot;error&quot;: &quot;request body too large&quot;})
+</code></pre>
+<pre><code class="language-python">        if not self._token_ok(req.get(&quot;token&quot;)):
+            log(&quot;auth&quot;, self.path, False)
+            return self._send(403, {&quot;ok&quot;: False, &quot;error&quot;: &quot;bad token&quot;})
+
+        action = self.path.strip(&quot;/&quot;)
+        if action == &quot;health&quot;:
+            return self._send(200, {
+                &quot;ok&quot;: True, &quot;app&quot;: &quot;muse-hand&quot;, &quot;version&quot;: VERSION,
+                &quot;ax_trusted&quot;: ax_trusted(),
+                &quot;screen_capture&quot;: screen_capture_ok(),
+                &quot;stopped&quot;: STOP_FILE.exists(),
+            })
+
+        if STOP_FILE.exists():
+            log(&quot;blocked-stop&quot;, self.path, False)
+            return self._send(423, {&quot;ok&quot;: False,
+                                    &quot;error&quot;: &quot;STOP switch is on&quot;})
+
+        _ACTION_LOCK.acquire()
+</code></pre>
+<p>リクエストボディは64KB（65,536バイト）まで。それを超えたら本体を読む前に413で断ります。認証を通り、緊急停止が掛かっていないことを確かめてから、グローバルなロックを取ってアクションを直列に実行します。同時に二つの操作が割り込んで、画面の状態が食い違うことを防ぐためです。</p>
+<h3>権限状態の自己診断</h3>
+<pre><code class="language-python">def ax_trusted() -&gt; bool:
+    if not _FW_OK:
+        return False
+    try:
+        return bool(AS.AXIsProcessTrusted())
+    except Exception:
+        return False
+
+
+def screen_capture_ok() -&gt; bool:
+    if not _FW_OK:
+        return False
+    try:
+        return bool(CG.CGPreflightScreenCaptureAccess())
+    except Exception:
+        return False
+</code></pre>
+<p>OSへの問い合わせそのものです。ここがfalseを返し続けた、というのが今回の症状でした。</p>
+<h3>スクリーンショットの縮小</h3>
+<p>撮った画像は、そのままでは大きすぎます。PNGのヘッダから実寸を読み、長辺が1,568pxを超えていたら<code>sips</code>で縮小します。あわせて画面のポイント寸法も返し、画像座標からクリック座標へ換算できるようにしています。</p>
+<pre><code class="language-python">        width, height = _png_dimensions(out)
+        if (width is not None and height is not None
+                and max(width, height) &gt; SCREENSHOT_MAX_EDGE):
+            resized = run([&quot;sips&quot;, &quot;-Z&quot;, str(SCREENSHOT_MAX_EDGE),
+                           str(out)], timeout=30)
+            if resized.returncode != 0:
+                return False, (resized.stderr.strip()
+                               or &quot;screenshot resize failed&quot;)
+            width, height = _png_dimensions(out)
+</code></pre>
+<p>一時ファイルは固定名ではなく都度ユニークに作り、撮影前に消し、終わったら必ず消します。失敗した撮影が、前回の画像を「新しいもの」として返す事故を防ぐためです。</p>
+<h2>開発の経緯</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日付</th>
+<th>版</th>
+<th>出来事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年12月23日</td>
+<td>v1</td>
+<td>本体を作成。トークン認証、STOPファイルによる緊急停止、操作ログ、開けるアプリの許可リスト（8つ）、長い数字列の入力拒否を最初から実装</td>
+</tr>
+<tr>
+<td>同日</td>
+<td>v1.1</td>
+<td>UIツリーの読み取り（get_ui_tree）と、名前で要素をクリックする機能（click_element）を追加</td>
+</tr>
+<tr>
+<td>同日</td>
+<td>v1.2</td>
+<td>三連ESCの緊急停止を追加。ESCを0.8秒以内の間隔で3回続けて押すとSTOPファイルが作られる。長押しの自動リピートは1回と数える</td>
+</tr>
+<tr>
+<td>12月23日 夜</td>
+<td>v1.2 実機</td>
+<td>初インストール。health、open_app（Calculator、TextEdit）、screenshotが動作。ただしscreenshotは画面収録をターミナル側に許可して通したもので、文字入力はosascript経由だったため拒否された。macOS 27でアクセシビリティ設定画面の仕様が変わっていることにも、この夜に直面した</td>
+</tr>
+<tr>
+<td>12月23日 深夜</td>
+<td>v1.3</td>
+<td>.app化（bundle ID: jp.mlucky.musehand）。エラーが「MuseHandには補助アクセスは許可されません（-25211）」とアプリ名を名指しするようになり、身分は認識された。ところが実際の動作を担うosascriptが名指しで拒否され続け、設定のアクセシビリティ一覧にMuse Handは最後まで現れなかった</td>
+</tr>
+<tr>
+<td>12月24日 未明</td>
+<td>v1.4</td>
+<td>教訓を受け、全アクションをプロセス内実装に書き換え。UIツリーと名前クリックはAXUIElement、クリックとキー入力はCGEventを、ctypesで直接呼ぶ形にした。実測ではhealthがfalseのまま、許可ダイアログも出なかった。署名（codesign）は正常だった。同日、検証コストの問題から、私がプロジェクトの一時停止を決めた</td>
+</tr>
+<tr>
+<td>12月27日</td>
+<td>v1.4.1</td>
+<td>別のAI（Claude）のレビューを起点にしたパッチ。スクリーンショット縮小と座標換算、一時ファイルの一意化、Tailscale優先バインド、定数時間のトークン照合、ボディ上限64KB、アクションの直列化、トークンファイルの原子的生成、トークン不要の/pingとOPTIONS 204——の8項目。アプリ本体とスクリプト類はv1.4のものをそのまま使い、インストール時のヘルスチェック先だけをTailscaleアドレスに直した</td>
+</tr>
+<tr>
+<td>12月27日</td>
+<td>v1.4.1 実機</td>
+<td>本人がインストール。Tailscaleアドレス上でhealthが応答し、バージョン1.4.1を確認。画面収録はMuseHandにON。制御の許可は、新方式の画面でGoogle Chromeだけに限定した。再起動と手動での再起動のあと、/pingの応答も確認</td>
+</tr>
+<tr>
+<td>12月27日 夜</td>
+<td>v1.4.1 実戦</td>
+<td>/health、トークン認証、open_appは動作。しかしscreenshotとget_ui_treeは失敗し、/healthはax_trusted:false、screen_capture:falseを返した。この夜、私はv1.5（後述）を作らず、一時停止を再確認した</td>
+</tr>
+<tr>
+<td>12月28日</td>
+<td>—</td>
+<td>Claudeによる外部分析を受け取る。本記録を公開。プロジェクトは一時停止中</td>
+</tr>
+</tbody>
+</table></div>
+<h2>macOS 27.3.1で起きたこと</h2>
+<h3>症状</h3>
+<p>実機はmacOS 27.3.1です。与えた許可は二つあります。</p>
+<ul>
+<li>画面収録：設定の一覧でMuseHandをONにした。</li>
+<li>他のアプリの制御：macOS 27の新しい方式「システムとアプリの保護の上書き」で、対象をGoogle Chromeだけに限定して許可した。全面的な上書きも提示されましたが、最小限に絞る判断で断りました。</li>
+</ul>
+<p>それでも/healthは<code>ax_trusted: false</code>、<code>screen_capture: false</code>を返し、screenshotとget_ui_treeは動きませんでした。一方で、権限の要らない/health自体、トークン認証、open_appの許可リスト判定は正常に動いています。サーバーが壊れているのではなく、許可が「届いていない」のです。</p>
+<h3>原因の分析</h3>
+<p>ランチャはシェルスクリプトで、最後に<code>exec /usr/bin/python3</code>を実行します。execの時点でプロセスの実体はpython3に置き換わり、MuseHand.appとしてのコード署名の身分はプロセスに残りません。</p>
+<p>macOSのTCC（Transparency, Consent, and Control）は、許可をプロセスの署名身分に紐づけて管理します。設定で許可を与えた相手はMuseHand.appでも、実際に画面収録やAccessibilityを要求しているプロセスは素のpython3です。許可が実行プロセスに届かない、というのが現在の分析です。</p>
+<p>12月に一部の機能が動いた時期があるのは、ターミナル経由など、別の帰属経路で許可が効いていたためだった可能性が高いと考えています。</p>
+<h3>外部レビューで分かったこと</h3>
+<p>2026年12月28日、別のAI（Claude）にこの問題を分析してもらいました。得られた知見は次の通りです。</p>
+<ol>
+<li>macOS 27.3は「他のアプリの制御」を、従来のアクセシビリティの枠から新しい設定ページへ分離した。</li>
+<li>対象を絞った授与（Choose Apps）でも、通常はAXIsProcessTrusted()はtrueを返すはずだ。私たちのfalseは、範囲の問題ではなく、帰属そのものが失敗している裏づけになる。</li>
+<li>現在の署名はad-hoc署名で、その指定要求はcdhashである。再ビルドのたびにハッシュが変わるため、許可はその都度失効する。安定した署名の身分（Apple Development証明書など）が要る。</li>
+<li>仮に帰属が直っても、上書きの対象に選んだアプリ以外はkAXErrorAPIDisabled（-25211）で拒否される。Chromeだけに絞った現状では、許可リストの他のアプリ（Finder、TextEditなど）は対象に入っていない。</li>
+<li>安価な中間策がある。Swift製のランチャがexecせず、Processでpythonを子プロセスとして起動し続ける方式なら、子プロセスの「責任プロセス」がランチャになり、帰属を救える可能性がある。</li>
+<li>長期的には、小さなコンパイル済みヘルパーとIPC（権限0600のUnixソケット）で分けるか、インタプリタを同梱してプロセス内に取り込むか、の二つが候補になる。</li>
+<li>切り分けの検証手順——実働プロセスのcodesign確認、TCCログの読み取り、ターミナルから同じコードを動かす対照実験——は、まだ実施していない。</li>
+</ol>
+<p>正直に書くと、5の方式には不安もあります。v1.3のとき、間に立ったosascriptへの帰属は認められませんでした。「子プロセスにすれば継承される」と「間に入った者は認められない」の、どちらが今回のケースに当てはまるのか。ここが最大の論点です。</p>
+<h2>セキュリティ設計</h2>
+<p>「AIに自分のMacの操作を頼む」道具なので、守りは最初から仕様に入れました。</p>
+<ul>
+<li><strong>トークン認証</strong>：初回起動時に暗号論的乱数で生成。全リクエストで照合し、比較は定数時間（hmac.compare_digest）。トークンファイルは権限0600で原子的に作られ、読み取りは持ち主のアカウントだけ。照合のたびにファイルを読み直すので、差し替えれば旧トークンは即座に失効する。</li>
+<li><strong>待ち受けの限定</strong>：Tailscaleのアドレスを優先して待ち受ける。0.0.0.0へのフォールバックは、警告をログと画面に出すときだけ。</li>
+<li><strong>リクエストボディ上限</strong>：64KBを超えるリクエストは、本体を読む前に413で拒否する。</li>
+<li><strong>アクションの直列化</strong>：グローバルなロックで、操作は一度に一つだけ。</li>
+<li><strong>緊急停止は三重</strong>：STOPファイルを置く（全アクションが423で拒否、/healthのみ応答）、ESC三連打（物理キーだけのスイッチ。APIからはESCを送れない設計にしてある）、プロセス自体の停止。</li>
+<li><strong>開けるアプリの許可リスト</strong>：Finder、TextEdit、Calculator、Notes、Calendar、Music、Preview、System Settingsの8つだけ。</li>
+<li><strong>入力の制限</strong>：文字入力は1回500字まで。空白とハイフンを除いて12桁以上の数字の並びは、カード番号や口座番号に見えるため入力を拒否する。</li>
+<li><strong>存在しない機能</strong>：パスワードの入力、支払い、ファイルの削除を行うコードは、そもそも書いていない。</li>
+<li><strong>読み取りの上限</strong>：UIツリーは読み取り専用で、深さ6、要素数500まで。</li>
+<li><strong>操作ログ</strong>：すべてのアクションの成否を、Mac内のファイルにだけ記録する。</li>
+<li><strong>/pingの最小性</strong>：トークンなしで答えるのは生存確認だけで、返すのはアプリ名とバージョンのみ。</li>
+<li><strong>権限の最小化</strong>：制御の許可はChromeだけに限定し、全面的な上書きは断った（本人の判断）。</li>
+<li><strong>秘密の扱い</strong>：トークンの実値は、本レポートを含む公開文書、コード、ログのいずれにも書かない。</li>
+</ul>
+<h2>コンプライアンスへの配慮</h2>
+<ul>
+<li>操作の対象は、本人の機器だけです。他人のコンピュータを操作する用途は想定していません。</li>
+<li>権限はすべて、本人がシステム設定の画面で明示的に与えたものだけを使います。</li>
+<li>TCCの回避、偽装、すり抜けはしません。許可が届かないなら届かないとして記録し、仕組みの側を直すのが筋だと考えています。プラットフォームから警告を受けた方式を、形を変えて続けるようなこともしない方針です。</li>
+<li>認証情報そのものを扱う機能（パスワード入力など）は作っていません。トークンはMac内のファイルにのみ置き、公開物には実値を残しません。</li>
+<li>ログはMacの外に出しません。</li>
+</ul>
+<h2>現在の状態と未解決の課題</h2>
+<p>プロジェクトは、2026年12月27日の本人の判断で一時停止しています。再開の条件は決めていません。</p>
+<p>残っている問いは、はっきりしています。</p>
+<ul>
+<li>execをやめ、ランチャが子プロセスとしてpythonを起動し続ける方式で、TCCの帰属は本当に救えるのか。v1.3のosascriptの経験は、悲観材料として残っています。</li>
+<li>ad-hoc署名から安定した署名へ移す実務の手順と、既に与えた許可の記録への影響はどうなるのか。</li>
+<li>「対象を絞った授与でもAXIsProcessTrusted()はtrueを返すはず」という外部分析を、実機でどう裏づければいいか。</li>
+<li>/healthにプロセスID、sys.executable、CGPreflightPostEventAccessの結果を足すと、切り分けはどこまで進むか。</li>
+<li>長期的に、コンパイル済みヘルパー＋IPCと、インタプリタ同梱のプロセス内蔵では、個人プロジェクトの保守にはどちらが向くか。</li>
+<li>macOS 27.3のTCCログで、許可の帰属先を読み取る具体的な方法。</li>
+</ul>
+<p>詳しい方へ、お願いです。上記のどれか一つでも、実務の知見をお持ちでしたら教えていただけると助かります。特に最初の問い——責任プロセスの継承がこのケースで効くのかどうか——は、再開するかどうかを決める分岐点になっています。</p>
+<h2>免責事項</h2>
+<ul>
+<li>本レポートは個人プロジェクトの開発記録であり、内容の正確性や、紹介したコードの動作を保証するものではありません。</li>
+<li>挙動はmacOSのバージョンに強く依存します。ここに書かれた結果はmacOS 27.3.1の個人環境での実験結果であり、他の環境に一般化はできません。</li>
+<li>本プロジェクトは個人の取り組みであり、Apple、Meta、その他のいかなる組織とも関係がありません。文中の製品名・サービス名は各権利者の商標です。</li>
+<li>コードの全文を公開していますが、利用は自己責任でお願いします。特に、認証や権限に関わる部分は、ご自身の環境と責任で評価してください。</li>
+<li>本レポートに、トークンなどの認証情報の実値は含まれていません。</li>
+</ul>
+</div>
+<footer>
+<p>※本レポートは個人プロジェクト「Muse Hand」の開発記録であり、内容の正確性や動作を保証するものではありません。</p>
+<p><a href="../reports.html">&larr; レポートリンク集へ戻る</a></p>
+</footer>
+</main>
+</body>
+</html>
