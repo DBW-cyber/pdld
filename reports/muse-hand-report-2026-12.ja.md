@@ -211,6 +211,70 @@ OSへの問い合わせそのものです。ここがfalseを返し続けた、�
 
 一時ファイルは固定名ではなく都度ユニークに作り、撮影前に消し、終わったら必ず消します。失敗した撮影が、前回の画像を「新しいもの」として返す事故を防ぐためです。
 
+### インストールスクリプト全文（install_v141.sh）
+
+Macの上で本人が実行する導入スクリプトです。旧プロセスの停止、server.pyの配置、アプリの設置と起動、起動後のヘルスチェックまでを1本で案内します。トークンは変更しません。なお冒頭のコメントには「アプリプロセスの中で処理する」というv1.4時点の設計意図が書かれていますが、実体はランチャの`exec`のままだった——この落差が第7章の問題につながります。
+
+```bash
+#!/bin/bash
+# Muse Hand v1.4.1.1 upgrade - run ON the Mac, by the user (~1 minute).
+# What changes vs v1.3: clicks, typing and UI reading now happen
+# inside the app process itself (no osascript middleman), so the
+# Accessibility permission granted to "Muse Hand" covers the
+# process that actually does the work. The token is NOT changed.
+set -e
+SRC="$(cd "$(dirname "$0")" && pwd)"
+DEST="$HOME/Library/Application Support/MuseHand"
+mkdir -p "$DEST" "$HOME/Applications"
+
+echo "1/4 Stopping the old helper..."
+pkill -f "MuseHand/server.py" 2>/dev/null || true
+sleep 1
+
+echo "2/4 Installing the new server code (token kept as is)..."
+cp "$SRC/server.py" "$DEST/server.py"
+rm -f "$DEST/STOP"
+
+echo "3/4 Installing MuseHand.app into ~/Applications..."
+rm -rf "$HOME/Applications/MuseHand.app"
+cp -R "$SRC/MuseHand.app" "$HOME/Applications/MuseHand.app"
+chmod +x "$HOME/Applications/MuseHand.app/Contents/MacOS/MuseHand"
+# This is our own build: clear the download quarantine and ad-hoc sign
+# it, so macOS gives it a stable identity for the permission lists.
+xattr -dr com.apple.quarantine "$HOME/Applications/MuseHand.app" 2>/dev/null || true
+codesign --force --deep --sign - "$HOME/Applications/MuseHand.app" 2>/dev/null || true
+
+echo "4/4 Launching Muse Hand as an app..."
+open "$HOME/Applications/MuseHand.app"
+sleep 2
+echo "Health check (ax_trusted / screen_capture show the permissions):"
+TSIP=$(ifconfig 2>/dev/null | awk '/inet 100\./{print $2; exit}'); curl -s -X POST http://${TSIP:-127.0.0.1}:8765/health -H 'Content-Type: application/json' \
+  -d "{\"token\": \"$(cat "$DEST/token.txt")\"}" || true
+echo
+echo "Next (user, one time only):"
+echo "- If a system dialog asked about controlling the computer, allow it."
+echo "- System Settings > Privacy & Security > Accessibility:"
+echo "  turn ON \"Muse Hand\"."
+echo "- System Settings > Privacy & Security > Screen Recording:"
+echo "  turn ON \"Muse Hand\" as well."
+echo "- No Mac restart is needed. If a switch was flipped after the"
+echo "  health check above, Muse can simply re-check from its side."
+echo "- Kill switches are unchanged: touch \"$DEST/STOP\","
+echo "  or press ESC three times in a row (once Accessibility is on)."
+```
+
+### 停止スクリプト全文（stop.sh）
+
+ヘルパーのプロセスを止めるための小さなスクリプトです。STOPファイルと三連ESCのスイッチは、これとは独立に働きます。
+
+```bash
+#!/bin/bash
+# Stop the Muse Hand helper process. (The STOP-file switch and the
+# triple-ESC switch keep working independently of this script.)
+pkill -f "MuseHand/server.py" 2>/dev/null && echo "Muse Hand stopped." \
+  || echo "Muse Hand was not running."
+```
+
 ## 開発の経緯
 
 | 日付 | 版 | 出来事 |
