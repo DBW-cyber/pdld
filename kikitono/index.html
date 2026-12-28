@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ききとの KIKITONO｜ドライブの試聴室</title>
-<meta name="description" content="Google Drive の音源を、順番に・くり返し聴くための試聴プレイヤー。ファイルリンクを貼るだけでプレイリストができます。">
+<meta name="description" content="端末の音源を、順番に・くり返し聴くための試聴プレイヤー。ファイルを選ぶだけでプレイリストができます。">
 <style>
   :root{
     --bg:#f6f4ee; --card:#fffdf8; --ink:#2c2a24; --sub:#7a7568;
@@ -92,29 +92,17 @@
 <div class="wrap">
   <header>
     <div class="brand">KIKITONO<b>ききとの</b></div>
-    <div class="tagline">ドライブの試聴室 — Google Drive の音源を、順番に・くり返し聴く。</div>
+    <div class="tagline">ドライブの試聴室 — 端末の音源を、順番に・くり返し聴く。</div>
   </header>
 
   <section class="card" id="loader">
-    <h2>1. 音源を読み込む</h2>
-    <p class="note">Google Drive の<b>ファイル共有リンク</b>を、1行に1つずつ貼ってください（リンクを知っている全員が聴ける設定のファイルが再生できます）。mp3 など音源ファイルへの直接リンクも使えます。<b>フォルダのリンクはここでは開けません</b>（フォルダの中身を並べるにはキーが必要です）。フォルダで受け取った場合は、ファイル単体のリンクを貼るか、下の「ファイルを選ぶ」をお使いください。</p>
-    <textarea id="links" placeholder="https://drive.google.com/file/d/…………/view&#10;https://drive.google.com/file/d/…………/view"></textarea>
-    <button class="btn" id="buildFromLinks">プレイリストを作る</button>
-    <div class="err" id="linkErr"></div>
-
-    <h2 style="margin-top:26px;">端末のファイルから読み込む（おすすめ）</h2>
-    <p class="note">この端末にある音源ファイルを、そのまま読み込めます。ファイルは端末の外に出ません。キーもリンクも要りません。</p>
+    <h2>音源を読み込む</h2>
+    <p class="note">この端末にある音源ファイルを、複数選ぶだけでプレイリストができます。ファイルは端末の外に出ません。作ったプレイリストの曲名と再生位置はこの端末の中に保存されます。ページを開き直した後は、もう一度同じファイルを選ぶと、前回の続きから再生できます（ファイル自体はブラウザに保存できないためです）。</p>
     <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg,.aac,.opus" multiple class="hidden">
     <button class="btn" id="pickFiles">ファイルを選ぶ</button>
     <div class="dropzone" id="dropZone">ここに音源ファイルをドラッグ＆ドロップしても読み込めます</div>
     <div class="err" id="fileErr"></div>
-
-    <h2 style="margin-top:26px;">フォルダから読み込む場合</h2>
-    <p class="note">フォルダの中身を自動で並べるには、Google Drive API キーが必要です（お持ちの方のみ）。キーはこの端末の中にだけ保存され、外部に送信されません。</p>
-    <input type="text" id="folderLink" placeholder="フォルダのリンク https://drive.google.com/drive/folders/……">
-    <input type="password" id="apiKey" placeholder="Google Drive API キー（お持ちの方のみ）" style="margin-top:10px;">
-    <button class="btn ghost" id="buildFromFolder">フォルダから作る</button>
-    <div class="err" id="folderErr"></div>
+    <div class="sharemsg" id="restoreNote" style="text-align:left;"></div>
   </section>
 
   <section class="card hidden" id="playerCard">
@@ -137,9 +125,8 @@
       <button class="sbtn" id="dimBtn">画面を暗くする</button>
     </div>
     <div class="subctl">
-      <button class="sbtn" id="shareBtn">プレイリストのリンクをコピー</button>
+      <button class="sbtn" id="clearBtn">プレイリストを消す</button>
     </div>
-    <div class="sharemsg" id="shareMsg"></div>
     <ul class="playlist" id="playlist"></ul>
   </section>
 
@@ -150,6 +137,13 @@
 
 <audio id="audio" preload="metadata"></audio>
 
+<!--
+  プレイリスト受け渡し形式（Muse 用・画面には出ません）:
+  このページを #pl=<base64url> 付きで開くと、プレイリストが自動で組まれます。
+  中身は UTF-8 JSON 配列 [{"i":"<Google Drive ファイルID>","n":"<曲名>"}, …] を
+  base64url（パディングなし）にしたもの。再生URLはファイルIDから組み立てます。
+  JS例: btoa(unescape(encodeURIComponent(JSON.stringify(items)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")
+-->
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -158,22 +152,107 @@ let tracks = [];   // {name, src, alt}
 let idx = -1;
 let triedAlt = false;
 
-function driveIdFrom(text){
-  text = (text || "").trim();
-  let m = text.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/); if (m) return m[1];
-  m = text.match(/[?&]id=([A-Za-z0-9_-]{10,})/); if (m) return m[1];
-  m = text.match(/\/folders\/([A-Za-z0-9_-]{10,})/); if (m) return m[1];
-  if (/^[A-Za-z0-9_-]{20,}$/.test(text)) return text;
-  return null;
-}
 function srcFor(id){ return "https://drive.usercontent.google.com/download?id=" + id + "&export=download"; }
 function altFor(id){ return "https://drive.google.com/uc?export=download&id=" + id; }
 
-function setPlaylist(list){
+/* ---------- Playlist persistence (localStorage) ----------
+   The playlist (track IDs / direct URLs, names, order), the current track and
+   the playback position are saved on this device only, so reloading the page —
+   or a redeploy of the page itself — no longer wipes them. Local files cannot
+   be persisted by any browser: only their names are kept, and on restore the
+   listener is honestly asked to pick those files again. Storage failures
+   (private mode etc.) are swallowed and playback continues as before. */
+const LS_PLAYLIST_KEY = "kikitono_playlist_v1";
+let pendingSeek = 0;   // resume position waiting for metadata, in seconds
+let lastSaveAt = 0;    // throttle for timeupdate saves
+
+function serializeState(posOverride){
+  if (!tracks.length) return null;
+  const pos = typeof posOverride === "number" ? posOverride
+    : pendingSeek > 0 ? pendingSeek
+    : isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+  return JSON.stringify({
+    v: 1,
+    tracks: tracks.map(t => t.local ? { local: 1, name: t.name }
+                        : t.id ? { id: t.id, name: t.name }
+                        : { url: t.src, name: t.name }),
+    idx: idx,
+    pos: pos
+  });
+}
+function saveState(posOverride){
+  try{
+    const s = serializeState(posOverride);
+    if (s) localStorage.setItem(LS_PLAYLIST_KEY, s);
+  }catch(e){ /* storage unavailable: keep playing without saving */ }
+}
+function clearSavedState(){
+  try{ localStorage.removeItem(LS_PLAYLIST_KEY); }catch(e){ /* ignore */ }
+}
+/* Parse a saved JSON string back into playable tracks plus the names of local
+   files that cannot be restored. Pure apart from srcFor/altFor, so the
+   save/restore round trip can be verified outside the browser. */
+function parseSaved(json){
+  let data = null;
+  try{ data = JSON.parse(json || "null"); }catch(e){ return null; }
+  if (!data || !Array.isArray(data.tracks) || !data.tracks.length) return null;
+  const playable = [], localNames = [];
+  const allNames = data.tracks.map(t => String((t && t.name) || "ファイル"));
+  const rawIdx = Math.max(0, Math.floor(Number(data.idx) || 0));
+  const rawPos = Math.max(0, Math.floor(Number(data.pos) || 0));
+  let resumeIdx = -1, resumePos = 0;
+  data.tracks.forEach((t, i) => {
+    const isCurrent = (i === data.idx);
+    if (t && t.local){
+      localNames.push(String(t.name || "ファイル"));
+      if (isCurrent){ resumeIdx = playable.length - 1; resumePos = 0; }
+      return;
+    }
+    let nt = null;
+    if (t && t.id && /^[A-Za-z0-9_-]{10,}$/.test(t.id))
+      nt = { name: String(t.name || ("Drive 音源 " + t.id.slice(0, 6) + "…")), src: srcFor(t.id), alt: altFor(t.id), id: t.id };
+    else if (t && t.url && /^https?:\/\//.test(t.url))
+      nt = { name: String(t.name || t.url), src: t.url, alt: null };
+    if (!nt){ if (isCurrent){ resumeIdx = playable.length - 1; resumePos = 0; } return; }
+    playable.push(nt);
+    if (isCurrent){ resumeIdx = playable.length - 1; resumePos = Math.max(0, Math.floor(Number(data.pos) || 0)); }
+  });
+  if (!playable.length) return { playable: playable, localNames: localNames, resumeIdx: 0, resumePos: 0, allNames: allNames, rawIdx: rawIdx, rawPos: rawPos };
+  if (resumeIdx < 0) resumeIdx = 0;
+  if (resumeIdx > playable.length - 1) resumeIdx = playable.length - 1;
+  return { playable: playable, localNames: localNames, resumeIdx: resumeIdx, resumePos: resumePos, allNames: allNames, rawIdx: rawIdx, rawPos: rawPos };
+}
+function restoreSaved(){
+  let raw = null;
+  try{ raw = localStorage.getItem(LS_PLAYLIST_KEY); }catch(e){ return false; }
+  if (!raw) return false;
+  const r = parseSaved(raw);
+  if (!r) return false;
+  if (r.playable.length){
+    setPlaylist(r.playable, r.resumeIdx, r.resumePos);
+    let note = "前回のプレイリストを復元しました。";
+    if (r.resumePos > 0) note += "第" + (r.resumeIdx + 1) + "曲の " + fmt(r.resumePos) + " から再開できます。";
+    if (r.localNames.length) note += "端末のファイル（" + r.localNames.join("、") + "）はブラウザに保存できないため、聴くには「ファイルを選ぶ」でもう一度選んでください。";
+    $("restoreNote").textContent = note;
+    return true;
+  }
+  if (r.localNames.length){
+    const names = r.allNames.map((n, i) => (i + 1) + ". " + n).join("　");
+    let note = "前回のプレイリスト：" + names + "。";
+    if (r.rawIdx > 0 || r.rawPos > 0)
+      note += "前回は第" + (r.rawIdx + 1) + "曲" + (r.rawPos > 0 ? "の " + fmt(r.rawPos) + " まで" : "") + "聴いていました。";
+    note += "ファイル自体はブラウザに保存できないため、もう一度「ファイルを選ぶ」で同じファイルを選ぶと、前回の続きから再生できます。";
+    $("restoreNote").textContent = note;
+    return true;
+  }
+  return false;
+}
+
+function setPlaylist(list, startIdx, startPos){
   /* Release object URLs of a previous local-file playlist before replacing it. */
   tracks.forEach(t => { if (t.local && t.src){ try{ URL.revokeObjectURL(t.src); }catch(e){} } });
-  tracks = list; idx = -1; triedAlt = false;
-  $("shareMsg").textContent = "";
+  tracks = list; idx = -1; triedAlt = false; pendingSeek = 0;
+  $("restoreNote").textContent = "";
   const ul = $("playlist"); ul.innerHTML = "";
   tracks.forEach((t, i) => {
     const li = document.createElement("li");
@@ -184,7 +263,12 @@ function setPlaylist(list){
   });
   $("playerCard").classList.remove("hidden");
   $("counter").textContent = "第 – 曲 / 全 " + tracks.length + " 曲";
-  if (tracks.length) play(0, false);
+  if (tracks.length){
+    play(typeof startIdx === "number" ? startIdx : 0, false);
+    /* Resume position is applied once the track metadata has loaded. */
+    if (startPos > 0) pendingSeek = startPos;
+  }
+  saveState();
   $("playerCard").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
@@ -198,6 +282,7 @@ function play(i, autoplay){
   if (!tracks.length) return;
   idx = ((i % tracks.length) + tracks.length) % tracks.length;
   triedAlt = false;
+  pendingSeek = 0;
   const t = tracks[idx];
   audio.src = t.src;
   $("trackName").textContent = t.name;
@@ -211,6 +296,7 @@ function play(i, autoplay){
       album: "第 " + (idx + 1) + " 曲 / 全 " + tracks.length + " 曲"
     });
   }
+  saveState(0);
   if (autoplay) audio.play().catch(() => { $("status").textContent = "▶ を押してください"; });
 }
 
@@ -219,14 +305,30 @@ audio.addEventListener("playing", () => { $("status").textContent = "再生中";
   acquireWakeLock(); });
 audio.addEventListener("pause", () => { $("disc").classList.remove("spin"); $("playBtn").textContent = "▶"; if (audio.currentTime > 0 && !audio.ended) $("status").textContent = "一時停止";
   if ("mediaSession" in navigator) { try{ navigator.mediaSession.playbackState = "paused"; }catch(e){} }
-  releaseWakeLock(); });
+  releaseWakeLock(); saveState(); });
 audio.addEventListener("ended", () => play(idx + 1, true));
-audio.addEventListener("loadedmetadata", () => { $("dur").textContent = fmt(audio.duration); updatePositionState(); });
+audio.addEventListener("loadedmetadata", () => {
+  $("dur").textContent = fmt(audio.duration);
+  if (pendingSeek > 0){
+    /* Restoring a saved position: seek once metadata is available, never autoplay. */
+    const target = Math.min(pendingSeek, isFinite(audio.duration) ? audio.duration : pendingSeek);
+    pendingSeek = 0;
+    try{ audio.currentTime = target; }catch(e){ /* ignore */ }
+    if (audio.paused) $("status").textContent = "前回の続き " + fmt(target) + " から再開できます（▶を押してください）";
+    saveState();
+  }
+  updatePositionState();
+});
 audio.addEventListener("timeupdate", () => {
   $("cur").textContent = fmt(audio.currentTime);
   if (audio.duration) $("seek").value = Math.round(audio.currentTime / audio.duration * 1000);
   updatePositionState();
+  const now = Date.now();
+  if (now - lastSaveAt > 5000){ lastSaveAt = now; saveState(); }
 });
+audio.addEventListener("seeked", () => saveState());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveState(); });
+window.addEventListener("beforeunload", () => saveState());
 audio.addEventListener("error", () => {
   const t = tracks[idx]; if (!t) return;
   if (!triedAlt && t.alt){ triedAlt = true; audio.src = t.alt; audio.play().catch(()=>{}); return; }
@@ -310,27 +412,6 @@ updateWakeBtn();
 $("dimBtn").addEventListener("click", () => $("dimOverlay").classList.add("show"));
 $("dimOverlay").addEventListener("click", () => $("dimOverlay").classList.remove("show"));
 
-$("buildFromLinks").addEventListener("click", () => {
-  const lines = $("links").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
-  const list = [];
-  let folderPasted = false;
-  for (const line of lines){
-    /* A folder link cannot be opened without an API key: guide honestly instead of failing silently. */
-    if (/\/folders\//.test(line) || /drive\.google\.com\/drive\//.test(line)){ folderPasted = true; continue; }
-    const id = driveIdFrom(line);
-    if (id) list.push({ name: "Drive 音源 " + id.slice(0, 6) + "…", src: srcFor(id), alt: altFor(id), id });
-    else if (/^https?:\/\//.test(line)) list.push({ name: line.split("/").pop() || line, src: line, alt: null });
-  }
-  const folderNote = "フォルダのリンクはキーが無いと開けません。ファイル単体のリンクを貼るか、下の「ファイルを選ぶ」から読み込んでください。";
-  if (list.length){
-    $("linkErr").textContent = folderPasted ? folderNote : "";
-    setPlaylist(list);
-  } else {
-    $("linkErr").textContent = folderPasted ? folderNote
-      : "読み取れるリンクがありませんでした。ファイルの共有リンクを1行に1つ貼ってください。";
-  }
-});
-
 /* Local files: pick or drop audio files on this device. Nothing leaves the device;
    playback uses object URLs, so anyone can use it with no key and no Drive. */
 function addLocalFiles(fileList){
@@ -343,7 +424,19 @@ function addLocalFiles(fileList){
     name: (f.name || "").replace(/\.[^.]+$/, "") || f.name,
     src: URL.createObjectURL(f), alt: null, local: true
   }));
-  setPlaylist(list);
+  /* If the picked files are exactly the saved playlist, resume where it stopped. */
+  let startIdx = 0, startPos = 0;
+  try{
+    const r = parseSaved(localStorage.getItem(LS_PLAYLIST_KEY));
+    if (r && !r.playable.length && r.allNames && r.allNames.length === list.length &&
+        r.allNames.every((n, i) => n === list[i].name)){
+      startIdx = Math.min(r.rawIdx || 0, list.length - 1);
+      startPos = r.rawPos || 0;
+    }
+  }catch(e){ /* no saved state: start from the top */ }
+  setPlaylist(list, startIdx, startPos);
+  if (startIdx > 0 || startPos > 0)
+    $("restoreNote").textContent = "前回の続き（第" + (startIdx + 1) + "曲" + (startPos > 0 ? " " + fmt(startPos) + " から" : "") + "）を復元しました。▶を押すと再開します。";
 }
 $("pickFiles").addEventListener("click", () => $("fileInput").click());
 $("fileInput").addEventListener("change", e => { addLocalFiles(e.target.files); e.target.value = ""; });
@@ -356,43 +449,13 @@ const dropZone = $("dropZone");
 }));
 dropZone.addEventListener("drop", e => { if (e.dataTransfer) addLocalFiles(e.dataTransfer.files); });
 
-/* Share the current playlist as one link: the Drive file IDs (and names) ride in the
-   URL hash, so the receiver opens the link and the playlist is already built.
-   Local files cannot travel in a link (they never leave the device) and are left out. */
-function encodePlaylistUrl(){
-  const items = tracks.filter(t => t.id).map(t => ({ i: t.id, n: t.name }));
-  if (!items.length) return null;
-  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(items))))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return location.origin + location.pathname + "#pl=" + b64;
-}
-$("shareBtn").addEventListener("click", async () => {
-  const msg = $("shareMsg");
-  const url = encodePlaylistUrl();
-  if (!url){
-    msg.textContent = "リンクで渡せるのは、Drive のファイルリンクで作ったプレイリストだけです（端末のファイルは渡せません）。";
-    return;
-  }
-  let copied = false;
-  try{ await navigator.clipboard.writeText(url); copied = true; }catch(e){ /* fall back below */ }
-  if (!copied){
-    const ta = document.createElement("textarea");
-    ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try{ copied = document.execCommand("copy"); }catch(e){ /* ignore */ }
-    ta.remove();
-  }
-  const localCount = tracks.filter(t => t.local).length;
-  msg.textContent = (copied ? "プレイリストのリンクをコピーしました。開くとそのまま聴けます。"
-                            : "コピーできませんでした。もう一度お試しください。")
-    + (localCount ? "（端末のファイル " + localCount + " 曲はリンクに含まれません）" : "");
-});
-
 /* On open, if the URL carries a shared playlist (#pl=…), build it automatically.
-   Playback itself starts only when the listener presses play. */
-(function loadFromHash(){
+   Playback itself starts only when the listener presses play.
+   A shared link wins over the saved playlist; with no shared link, the saved
+   playlist on this device is restored instead. */
+function loadFromHash(){
   const m = (location.hash || "").match(/#pl=([A-Za-z0-9_-]+)/);
-  if (!m) return;
+  if (!m) return false;
   try{
     let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4) b64 += "=";
@@ -401,61 +464,25 @@ $("shareBtn").addEventListener("click", async () => {
       .filter(x => x && /^[A-Za-z0-9_-]{10,}$/.test(x.i || ""))
       .map(x => ({ name: String(x.n || ("Drive 音源 " + x.i.slice(0, 6) + "…")),
                    src: srcFor(x.i), alt: altFor(x.i), id: x.i }));
-    if (list.length) setPlaylist(list);
+    if (list.length){ setPlaylist(list); return true; }
   }catch(e){ /* a bad hash is ignored */ }
-})();
-
-/* Try to name tracks from Drive metadata when an API key is available (optional nicety). */
-async function nameTracks(list, key){
-  if (!key) return;
-  for (const t of list){
-    if (!t.id) continue;
-    try{
-      const r = await fetch("https://www.googleapis.com/drive/v3/files/" + t.id + "?fields=name&key=" + encodeURIComponent(key));
-      if (r.ok){ const j = await r.json(); if (j.name) t.name = j.name.replace(/\.[A-Za-z0-9]+$/, ""); }
-    }catch(e){ /* keep fallback name */ }
-  }
+  return false;
 }
+if (!loadFromHash()) restoreSaved();
 
-$("buildFromFolder").addEventListener("click", async () => {
-  const folderId = driveIdFrom($("folderLink").value);
-  const key = $("apiKey").value.trim();
-  $("folderErr").textContent = "";
-  if (!folderId){ $("folderErr").textContent = "フォルダのリンクを読み取れませんでした。"; return; }
-  if (!key){ $("folderErr").textContent = "フォルダの自動読み込みには Google Drive API キーが必要です。上の「ファイルリンク」方式ならキーなしで使えます。"; return; }
-  try{ localStorage.setItem("kikitono_api_key", key); }catch(e){}
-  $("folderErr").textContent = "読み込み中…";
-  try{
-    const q = encodeURIComponent("'" + folderId + "' in parents and trashed = false");
-    const url = "https://www.googleapis.com/drive/v3/files?q=" + q +
-      "&fields=files(id,name,mimeType)&orderBy=name&pageSize=1000&key=" + encodeURIComponent(key);
-    const r = await fetch(url);
-    if (!r.ok) throw new Error("API " + r.status);
-    const j = await r.json();
-    const list = (j.files || [])
-      .filter(f => (f.mimeType || "").startsWith("audio/") || /\.(mp3|m4a|wav|flac|ogg)$/i.test(f.name || ""))
-      .map(f => ({ name: (f.name || "").replace(/\.[A-Za-z0-9]+$/, ""), src: srcFor(f.id), alt: altFor(f.id), id: f.id }));
-    if (!list.length){ $("folderErr").textContent = "フォルダ内に音源ファイルが見つかりませんでした。"; return; }
-    $("folderErr").textContent = "";
-    setPlaylist(list);
-  }catch(e){
-    $("folderErr").textContent = "読み込みに失敗しました（キーやフォルダの共有設定をご確認ください）。";
-  }
+/* Clear: stop playback, drop the playlist and its saved copy. */
+$("clearBtn").addEventListener("click", () => {
+  try{ audio.pause(); }catch(e){ /* ignore */ }
+  tracks.forEach(t => { if (t.local && t.src){ try{ URL.revokeObjectURL(t.src); }catch(e){} } });
+  tracks = []; idx = -1; pendingSeek = 0;
+  audio.removeAttribute("src");
+  try{ audio.load(); }catch(e){ /* ignore */ }
+  $("playlist").innerHTML = "";
+  $("playerCard").classList.add("hidden");
+  $("restoreNote").textContent = "";
+  clearSavedState();
 });
 
-try{
-  const saved = localStorage.getItem("kikitono_api_key");
-  if (saved) $("apiKey").value = saved;
-}catch(e){}
-
-/* If links were built, optionally fetch real file names when a key exists. */
-$("buildFromLinks").addEventListener("click", async () => {
-  const key = ($("apiKey").value || "").trim();
-  if (key && tracks.length){ await nameTracks(tracks, key);
-    [...$("playlist").children].forEach((li, i) => { li.querySelector(".nm").textContent = tracks[i].name; });
-    if (idx >= 0) $("trackName").textContent = tracks[idx].name;
-  }
-});
 </script>
 </body>
 </html>
